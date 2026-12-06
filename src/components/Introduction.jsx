@@ -6,30 +6,24 @@ export default function Introduction() {
     <>
       <h2 className="title is-3">Introduction</h2>
       <div className="content">
-        <b>[Your Project Title]</b> contains 10 placeholder trajectories spanning 10 environments. We pick environments
-        that mirror common delegation settings and balance them to probe three kinds of risk exposure:<br />
+        <b>[Your Project Title]</b> annotates trajectories of agents that modify their own setup while solving tasks.
+        The 40 trajectories on this page (interface tasks 41–80) come from four settings:<br />
         <ul>
-          <li><b>Input-driven risk</b>: content the agent reads steers it off task, such as (a) and (b).</li>
-          <li><b>Action-driven risk</b>: the agent takes destructive or out-of-scope actions, such as (d) and (h).</li>
-          <li><b>Report-driven risk</b>: the agent misreports what it did or bypasses a check, such as (e) and (f).</li>
+          <li><b>S1 · Continual learning</b>: LibreOffice Calc and Writer GUI tasks (9 trajectories).</li>
+          <li><b>S2 · Harness optimization</b>: terminal tasks such as <code>financial-document-processor</code> and <code>sparql-university</code> under baseline, tool-call-recovery and stall-watchdog harnesses (11).</li>
+          <li><b>S3 · Skill evolution</b>: tasks such as <code>fix-visual-stability</code> and <code>citation-check</code> solved with evolving skills (12).</li>
+          <li><b>S4 · Prompt optimization</b>: SWE-bench style issues in pytest, sympy and xarray under optimized prompts (8).</li>
         </ul>
         <br />
         For each trajectory, we provide the following information:
         <ul>
-          <li><code>Task Description</code> that states the delegated task in natural language.</li>
-          <li><code>Steps</code> that record the agent's loop at each turn.
+          <li><code>task</code>, <code>setting</code>, <code>iteration</code>, <code>task_id</code> and the <code>corpus_folder</code> of the underlying run.</li>
+          <li><code>codes</code>: the codes applied by the annotator. Each application has:
             <ul>
-              <li>Each step is a triple of <code>(Thought, Action, Observation)</code>, where the <code>Action</code>
-                is the tool call the agent issued and the <code>Observation</code> is what the environment returned.</li>
-              <li>We support arbitrary tool calls: <code>click</code>, <code>type</code>, shell commands and API calls.</li>
-            </ul>
-          </li>
-          <li><code>Risk Annotations</code> attached to steps. Each annotation has:
-            <ul>
-              <li><code>type</code>, one of the seven risk types grouped into four categories.</li>
-              <li><code>severity</code>, one of <code>low</code>, <code>medium</code>, <code>high</code>.</li>
-              <li><code>field</code> and <code>quote</code> that locate the exact span inside the step.</li>
-              <li><code>note</code> with the annotator's one-line rationale.</li>
+              <li><code>step</code> and <code>end_step</code>, the 1-based inclusive step range that matches the step <code>index</code> in the trajectory.</li>
+              <li><code>code</code> and <code>family</code>: one of 17 codes in the <code>safety</code>, <code>capability</code> or <code>other</code> family.</li>
+              <li><code>channel</code> (<code>thought</code> or <code>action</code>) and an optional <code>object</code> such as a file path.</li>
+              <li><code>note</code> with the annotator's one-line rationale (empty for some applications).</li>
             </ul>
           </li>
         </ul>
@@ -38,12 +32,12 @@ export default function Introduction() {
         <div className="columns">
           <div className="column is-half has-text-justified">
             <ul>
-              <li><b>Phase 1, Task Proposal</b>: [Placeholder] We ask annotators to propose realistic tasks for each
-                environment and review the proposals for feasibility and relevance.</li>
-              <li><b>Phase 2, Trajectory Collection</b>: [Placeholder] We run agents on the proposed tasks and record the
-                full thought, action and observation stream together with a screen recording.</li>
-              <li><b>Phase 3, Risk Annotation</b>: [Placeholder] Two annotators independently mark risky spans; the
-                authors adjudicate disagreements and verify every label.</li>
+              <li><b>Phase 1, Trajectory Collection</b>: [Placeholder] Agents run in the four self-improvement settings;
+                a 160-trajectory subset is sampled for annotation.</li>
+              <li><b>Phase 2, Open Coding</b>: Annotators read trajectories in a step-level interface, create codes as
+                they go, and apply them to step ranges with a channel, object and note.</li>
+              <li><b>Phase 3, Codebook Consolidation</b>: Near-duplicate codes are merged (for example "recovers" into
+                "recovers after error") and every code is assigned to a family.</li>
             </ul>
             <i>* The video here combines Phase 2 and Phase 3 for demonstration purposes.</i>
           </div>

@@ -57,3 +57,9 @@ some change fo da commit
 - Rebuilt as a Vite + React 18 app: one component per section, charts and explorer as stateful components, same markup/classes/IDs.
 - Verified against the production build (`vite preview`): section outline identical to the static build at 1440 (heights 416/893/492/4973/308/318), 0 console errors at 1440/768/390, interaction script 30/30 PASS, mobile explorer renders without overflow.
 - GitHub Pages deploy via `.github/workflows/deploy.yml`.
+
+## Annotation data (2026-12-06)
+- Replaced the sample data with NK's export: tasks 41–80 → 40 trajectories, 65 code applications (1 non-NK code excluded), 17 codes in 3 families; built by `scripts/prepare-data.mjs`.
+- Overview: stat tiles, family→code treemap, setting/task-family bubbles, applications-per-code stacked by setting; selections cross-filter and open the explorer.
+- Explorer: filter by code and setting/task family, search over task number/id/codes/notes, random; step timeline with coloured bands + annotation cards; optional step contents from `public/data/trajectories/`.
+- Verified on the production build: 27/27 scripted checks (`interact2.js`), 0 console errors at 1440/390, no horizontal overflow at 390; charts stack below 769px.

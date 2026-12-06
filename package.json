@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "data": "node scripts/prepare-data.mjs",
+    "predev": "node scripts/prepare-data.mjs",
+    "prebuild": "node scripts/prepare-data.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

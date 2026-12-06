@@ -38,11 +38,12 @@ export default function Teaser() {
         <div className="columns is-centered">
           <div className="column highlight is-8 content">
             <span style={{ fontWeight: 'bold' }}>
-              [Your Project Title] is a placeholder dataset of annotated agent trajectories for studying safety risks in
-              autonomous agents. It contains 10 sample trajectories from 10 environments spanning 3 domains that:<br />
+              [Your Project Title] is an open-coding study of self-improving agent trajectories. This page showcases
+              NK's annotations of trajectories 41–80: 40 trajectories from 4 self-improvement settings with 65 applied
+              codes drawn from 17 codes in 3 families that:<br />
               <ul>
-                <li>Reflect realistic, everyday tasks delegated to agents.</li>
-                <li>Carry step-level annotations of 7 risk types with severity labels.</li>
+                <li>Mark the exact step ranges where safety-relevant behaviour appears.</li>
+                <li>Separate safety codes from capability failures and recoveries.</li>
                 <li>Make risky behaviour easy to browse, compare and inspect.</li>
               </ul>
             </span>
