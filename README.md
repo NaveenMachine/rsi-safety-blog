@@ -1,17 +1,16 @@
-# [Your Project Title] — project page
+# RiskTrace — project page
 
 A React (Vite) project page whose design replicates the
 [Mind2Web](https://osu-nlp-group.github.io/Mind2Web/) project page, built around **NK's open-coding
 annotations of self-improving-agent trajectories 41–80** (`data/annotations/nk_annotations_2026-11-13`).
-Title, authors, abstract, videos and the comparison columns are still clearly marked placeholders.
+Author names, institution, "More Research" links and the comparison columns are made-up placeholders.
 
 ## What is on the page
 
-Top to bottom: navbar with a "More Research" dropdown · hero (title, authors, affiliation, link
-buttons) · highlight intro + 3×3 grid of captioned demo videos · abstract + updates · introduction
-with tutorial video · data statistics & comparison tables · **Data Overview** (interactive risk
-statistics) · **Data Explorer** (trajectory browser) · related work · disclaimer · BibTeX ·
-corresponding-author photos · footer with design credit.
+Top to bottom: navbar · hero (title, authors, link buttons) · **Examples**: a 3×3 gallery of the nine
+most heavily coded trajectories, each with a mini step timeline of its coded ranges, its codes and one
+annotator note (click to open in the explorer) · **Data Explorer** · **Data Overview** (stat tiles and
+charts) · data statistics & comparison table · disclaimer · BibTeX · corresponding authors · footer.
 
 ### Interactive pieces (driven by the annotation export)
 - **Data Overview**: stat tiles; (a) treemap of code families → codes sized by applications (click a
@@ -51,11 +50,9 @@ npm run preview    # serve the production build, http://localhost:4173/
 `./`, so the build works from a project-site sub-path.
 
 ## Replace the placeholders
-- `src/components/*.jsx`: one component per section (title/authors in `Hero.jsx`, text in
-  `Abstract.jsx`, `Introduction.jsx`, `RelatedWork.jsx`, BibTeX in `Citation.jsx`, photos in
-  `Authors.jsx`, comparison tables in `Statistics.jsx`).
-- `public/static/videos/*.webm`: placeholder clips generated in a browser; swap in your own (mp4 or
-  webm) and update `Teaser.jsx` / `Introduction.jsx`.
+- `src/components/*.jsx`: one component per section (title/authors in `Hero.jsx`, gallery in
+  `Examples.jsx`, BibTeX in `Citation.jsx`, photos in `Authors.jsx`, comparison tables in
+  `Statistics.jsx`).
 - `data/annotations/...`: point `scripts/prepare-data.mjs` at a new export to change the data.
 
 ## Credits

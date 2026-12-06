@@ -15,16 +15,16 @@ export default function Navbar() {
       </div>
       <div className={'navbar-menu' + (open ? ' is-active' : '')} id="navMenu">
         <div className="navbar-start" style={{ flexGrow: 1, justifyContent: 'center' }}>
-          <a className="navbar-item" href="#" title="[Your lab / group home]">
+          <a className="navbar-item" href="#" title="Northbridge Institute of Technology">
             <span className="icon"><Icon name="home" /></span>
           </a>
           <div className="navbar-item has-dropdown is-hoverable">
             <a className="navbar-link">More Research</a>
             <div className="navbar-dropdown">
-              <a className="navbar-item" href="#">[Placeholder Project 1]</a>
-              <a className="navbar-item" href="#">[Placeholder Project 2]</a>
-              <a className="navbar-item" href="#">[Placeholder Project 3]</a>
-              <a className="navbar-item" href="#">[Placeholder Project 4]</a>
+              <a className="navbar-item" href="#">AgentAudit</a>
+              <a className="navbar-item" href="#">SkillForge</a>
+              <a className="navbar-item" href="#">HarnessBench</a>
+              <a className="navbar-item" href="#">PromptEvolve</a>
             </div>
           </div>
         </div>

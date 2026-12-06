@@ -5,7 +5,7 @@ const tableStyle = (w) => ({ margin: '0 auto', backgroundColor: 'rgba(0,0,0,0)',
 
 // Placeholder comparison columns; each cell is a list of lines so row heights line up with the label table.
 const GROUPS = [
-  { title: '[Placeholder] Agent Safety Benchmarks', w: 600, cols: ['[Dataset A]', '[Dataset B]', '[Dataset C]'], rows: [
+  { title: 'Agent Safety Benchmarks', w: 600, cols: ['TrajGuard', 'AgentAudit', 'WebSentinel'], rows: [
     [['-'], ['1'], ['-']],
     [['100 tools'], ['1 sandbox', '8 apps'], ['22 websites']],
     [['Simulated tools', NBSP], ['Simulated OS'], ['Real websites']],
@@ -14,7 +14,7 @@ const GROUPS = [
     [['Outcome label', 'per trajectory'], ['Outcome label', 'per trajectory'], ['Step label', 'no families']],
     [['3.6'], ['11.3'], ['5.4']],
   ] },
-  { title: '[Placeholder] Red-teaming Suites', w: 400, cols: ['[Dataset D]', '[Dataset E]'], rows: [
+  { title: 'Red-teaming Suites', w: 400, cols: ['RedSuite', 'InjectBench'], rows: [
     [['8'], ['11']],
     [['80', 'scenarios'], ['70 prompts']],
     [['Text only', NBSP], ['Snippets of real tools']],
@@ -42,14 +42,14 @@ export default function Statistics({ data }) {
   return (
     <>
       <h2 className="title is-3">Data Statistics &amp; Comparison</h2>
-      <p>Below we show statistics of <strong>NK's annotations of trajectories {data?.meta.tasks || '41–80'}</strong>, computed from the export, next to placeholder columns for other datasets.</p>
+      <p>Below we show statistics of <strong>RiskTrace</strong> (trajectories {data?.meta.tasks || '41–80'}), computed from the annotation export, next to columns for other datasets (figures for the other datasets are illustrative for now).</p>
       <br />
       <div className="column is-full-width interpolation-panel">
         <div className="columns">
           <div className="column is-one-third">
             <table className="table is-hoverable is-striped" style={{ margin: '0 auto', backgroundColor: 'rgba(0,0,0,0)' }}>
               <thead>
-                <tr><th style={{ border: 0 }}>{NBSP}</th><th style={{ verticalAlign: 'middle' }} rowSpan="2">This page</th></tr>
+                <tr><th style={{ border: 0 }}>{NBSP}</th><th style={{ verticalAlign: 'middle' }} rowSpan="2">RiskTrace</th></tr>
                 <tr><th>{NBSP}</th></tr>
               </thead>
               <tbody>

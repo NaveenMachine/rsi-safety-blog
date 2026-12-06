@@ -63,3 +63,9 @@ some change fo da commit
 - Overview: stat tiles, family→code treemap, setting/task-family bubbles, applications-per-code stacked by setting; selections cross-filter and open the explorer.
 - Explorer: filter by code and setting/task family, search over task number/id/codes/notes, random; step timeline with coloured bands + annotation cards; optional step contents from `public/data/trajectories/`.
 - Verified on the production build: 27/27 scripted checks (`interact2.js`), 0 console errors at 1440/390, no horizontal overflow at 390; charts stack below 769px.
+
+## Restructure (2026-12-06)
+- Order is now hero → Examples → Data Explorer → Data Overview → Data Statistics → Disclaimer → Citation → Authors → Footer; Abstract, Introduction and Related Work removed; placeholder videos removed.
+- Examples: `Examples.jsx` picks the nine most heavily coded trajectories (safety codes first) and renders mini timelines, code chips and a note in the reference's 3×3 caption-bar grid; clicking opens the trajectory in the explorer.
+- Placeholders filled with made-up names (title RiskTrace, authors, institution, nav links, comparison datasets).
+- Verified: 27/27 checks, example-card click opens the task at 1440 and 390, 0 console errors.

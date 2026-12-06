@@ -1,8 +1,8 @@
 import React from 'react';
 
-const BIBTEX = `@misc{placeholder2026project,
-  title={[Your Project Title]: Annotated Agent Trajectories for Safety Research},
-  author={[Author One] and [Author Two] and [Author Three] and [Author Four] and [Author Five] and [Author Six] and [Author Seven] and [Author Eight]},
+const BIBTEX = `@misc{lindgren2026risktrace,
+  title={RiskTrace: Open-Coding Safety Risks in Self-Improving Agent Trajectories},
+  author={Maya Lindgren and Tomas Okafor and Priya Venkataraman and Jonas Reuter and Elena Castillo and Haruki Sato and Daniel Ferreira and Sofia Nakamura},
   year={2026},
   eprint={0000.00000},
   archivePrefix={arXiv},

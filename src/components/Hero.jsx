@@ -2,8 +2,8 @@ import React from 'react';
 import Icon from '../icons.jsx';
 
 const AUTHORS = [
-  ['[Author One]', '*,'], ['[Author Two]', ','], ['[Author Three]', ','], ['[Author Four]', ',', true],
-  ['[Author Five]', ','], ['[Author Six]', ','], ['[Author Seven]', '*,'], ['[Author Eight]', '*'],
+  ['Maya Lindgren', '*,'], ['Tomas Okafor', ','], ['Priya Venkataraman', ','], ['Jonas Reuter', ',', true],
+  ['Elena Castillo', ','], ['Haruki Sato', ','], ['Daniel Ferreira', '*,'], ['Sofia Nakamura', '*'],
 ];
 const LINKS = [
   ['arXiv', 'file'], ['Code', 'github'], ['Training Data', 'images'], ['Test Data (encrypted)', 'images'], ['Raw Dump', 'images'],
@@ -17,7 +17,7 @@ export default function Hero() {
           <div className="columns is-centered">
             <div className="column has-text-centered">
               <h1 className="title is-1 publication-title">
-                [Your Project Title]: Annotated Agent Trajectories for Safety Research
+                RiskTrace: Open-Coding Safety Risks in Self-Improving Agent Trajectories
               </h1>
               <div className="is-size-5 publication-authors">
                 {AUTHORS.map(([name, suffix, br]) => (
@@ -28,7 +28,7 @@ export default function Hero() {
                 ))}
               </div>
               <div className="is-size-5 publication-authors">
-                <span className="author-block">[Your Institution]</span>
+                <span className="author-block">Northbridge Institute of Technology</span>
               </div>
               <i style={{ fontSize: '15px' }}>*Corresponding Authors.</i>
               <div className="column has-text-centered">

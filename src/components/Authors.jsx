@@ -1,7 +1,7 @@
 import React from 'react';
 import { asset } from '../useData.js';
 
-const PEOPLE = [['[Author One]', 1], ['[Author Seven]', 2], ['[Author Eight]', 3]];
+const PEOPLE = [['Maya Lindgren', 1], ['Daniel Ferreira', 2], ['Sofia Nakamura', 3]];
 
 export default function Authors() {
   return (

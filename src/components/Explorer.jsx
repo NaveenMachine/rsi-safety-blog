@@ -184,6 +184,11 @@ export default function Explorer({ data, request }) {
 
   useEffect(() => {
     if (!request || !data) return;
+    if (request.task) {
+      const t = data.trajectories.find((x) => x.task === request.task);
+      if (t) { setRisk(''); setSite(''); setTagFilter(null); show(t); }
+      return;
+    }
     setRisk(request.risk || ''); setSite(''); setTagFilter(request.tag || null);
     const first = data.trajectories.find((t) => (!request.risk || trajHasRisk(t, request.risk)) && (!request.tag || t.tags.includes(request.tag)));
     if (first) show(first); else setOpen(false);
