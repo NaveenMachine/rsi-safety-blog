@@ -3,7 +3,7 @@
 ## Phase 1 — Spec
 - [x] Reference screenshots saved to `reference/` (1440, 768, 390)
 - [x] SPEC.md written from computed styles
-
+some change fo da commit
 ## Phase 2 — Build (sections)
 - [x] 1. Navbar (home icon + "More Research" dropdown)
 - [x] 2. Hero (title, authors, affiliation, note, link buttons)
