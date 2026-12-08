@@ -2,8 +2,8 @@ import React from 'react';
 import Icon from '../icons.jsx';
 
 const AUTHORS = [
-  ['Maya Lindgren', '*,'], ['Tomas Okafor', ','], ['Priya Venkataraman', ','], ['Jonas Reuter', ',', true],
-  ['Elena Castillo', ','], ['Haruki Sato', ','], ['Daniel Ferreira', '*,'], ['Sofia Nakamura', '*'],
+  ['Yash Kumar Lal', ','], ['Jaylen Jones', ','], ['Naveen Kamath', ','], ['Tianhong Liu', ','], ['Harsh Kohli', ',', true],
+  ['M Saiful Bari', ','], ['Weitong Ruan', ','], ['Rajiv Dhavan', ','], ['Rahul Gupta', ','], ['Huan Sun', ''],
 ];
 const LINKS = [
   ['arXiv', 'file'], ['Code', 'github'], ['Training Data', 'images'], ['Test Data (encrypted)', 'images'], ['Raw Dump', 'images'],
