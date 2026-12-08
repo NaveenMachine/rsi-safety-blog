@@ -15,7 +15,7 @@ export default function Navbar() {
       </div>
       <div className={'navbar-menu' + (open ? ' is-active' : '')} id="navMenu">
         <div className="navbar-start" style={{ flexGrow: 1, justifyContent: 'center' }}>
-          <a className="navbar-item" href="#" title="Ohio State University">
+          <a className="navbar-item" href="#" title="The Ohio State University">
             <span className="icon"><Icon name="home" /></span>
           </a>
           <div className="navbar-item has-dropdown is-hoverable">

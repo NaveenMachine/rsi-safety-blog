@@ -28,7 +28,8 @@ export default function Hero() {
                 ))}
               </div>
               <div className="is-size-5 publication-authors">
-                <span className="author-block">Ohio State University</span>
+                <span className="author-block">The Ohio State University,</span>{' '}
+                <span className="author-block">Amazon</span>
               </div>
               <i style={{ fontSize: '15px' }}>*Corresponding Author.</i>
               <div className="column has-text-centered">
