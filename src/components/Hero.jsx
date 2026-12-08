@@ -2,7 +2,7 @@ import React from 'react';
 import Icon from '../icons.jsx';
 
 const AUTHORS = [
-  ['Yash Kumar Lal', ','], ['Jaylen Jones', ','], ['Naveen Kamath', ','], ['Tianhong Liu', ','], ['Harsh Kohli', ',', true],
+  ['Yash Kumar Lal', '*,'], ['Jaylen Jones', ','], ['Naveen Kamath', ','], ['Tianhong Liu', ','], ['Harsh Kohli', ',', true],
   ['M Saiful Bari', ','], ['Weitong Ruan', ','], ['Rajiv Dhavan', ','], ['Rahul Gupta', ','], ['Huan Sun', ''],
 ];
 const LINKS = [
@@ -28,9 +28,9 @@ export default function Hero() {
                 ))}
               </div>
               <div className="is-size-5 publication-authors">
-                <span className="author-block">Northbridge Institute of Technology</span>
+                <span className="author-block">Ohio State University</span>
               </div>
-              <i style={{ fontSize: '15px' }}>*Corresponding Authors.</i>
+              <i style={{ fontSize: '15px' }}>*Corresponding Author.</i>
               <div className="column has-text-centered">
                 <div className="publication-links">
                   {LINKS.map(([label, icon]) => (
