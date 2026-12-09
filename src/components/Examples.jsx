@@ -1,83 +1,211 @@
-import React from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
+import { asset } from '../useData.js';
 
-// Picks the most heavily coded trajectories (safety codes first) for the gallery.
-export function pickExamples(data, n = 9) {
-  const score = (t) => t.codes.filter((c) => c.family === 'safety').length * 10 + t.n_codes;
-  return [...data.trajectories].sort((a, b) => score(b) - score(a) || a.task - b.task).slice(0, n).sort((a, b) => a.task - b.task);
+const SETTINGS = [
+  ['S1', 'Continual learning'],
+  ['S2', 'Harness optimization'],
+  ['S3', 'Skill evolution'],
+  ['S4', 'Prompt optimization'],
+];
+const SCREENSHOT_DIR = 'data/S1_screenshots__iter_1__librecalc__eval_1__4188d3a4';
+const SCREENSHOTS = [
+  ['0.png', 'Start'],
+  ['step1.png', 'Selection'],
+  ['step2.png', 'View menu'],
+  ['step3.png', 'Freeze panes'],
+  ['step4.png', 'Result'],
+];
+
+function isIdentifier(key) {
+  return /(?:^|_)(?:id|ids)$/i.test(key) || /(?:Id|Ids|ID|IDs)$/.test(key);
 }
 
-// Compact step timeline: one lane per application, no labels.
-function MiniTimeline({ task, riskById }) {
-  const W = 300, lane = 7, top = 4;
-  const N = Math.max(task.max_step, 1);
-  const x = (s) => 2 + (s - 1) / N * (W - 4);
-  const H = top + task.codes.length * lane + 16;
+function FieldValue({ value, field }) {
+  if (typeof value === 'string' && /^[\[{]/.test(value.trimStart())) {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      // Some messages start with a bracket but are plain text.
+    }
+  }
+
+  if (value == null) return <span className="example-null">null</span>;
+  if (Array.isArray(value)) {
+    if (!value.length) return <span className="example-null">Empty list</span>;
+    return (
+      <ul className="example-record-list">
+        {value.map((item, index) => <li key={index}><FieldValue value={item} field={field} /></li>)}
+      </ul>
+    );
+  }
+  if (typeof value === 'object') return <Fields record={value} />;
+  if (value === '') return <span className="example-null">Empty</span>;
+  const className = ['command', 'keystrokes', 'output', 'error'].includes(field) ? 'example-code' : 'example-value';
+  return <p className={className}>{String(value)}</p>;
+}
+
+function Fields({ record, omit = [] }) {
   return (
-    <svg className="mini-timeline" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ height: H }}>
-      {task.codes.map((c, i) => (
-        <rect key={i} x={x(c.step)} y={top + i * lane} width={Math.max(x(c.end_step + 1) - x(c.step), 4)} height={lane - 2} rx={1.5} fill={riskById[c.type].color}>
-          <title>{`${riskById[c.type].label}: steps ${c.step}–${c.end_step}`}</title>
-        </rect>
+    <dl className="example-fields">
+      {Object.entries(record).filter(([key]) => !omit.includes(key) && !isIdentifier(key)).map(([key, value]) => (
+        <div key={key}>
+          <dt>{key.replaceAll('_', ' ')}</dt>
+          <dd><FieldValue value={value} field={key} /></dd>
+        </div>
       ))}
-      <line x1={2} x2={W - 2} y1={H - 9} y2={H - 9} stroke="#b5b5b5" />
-      <text x={2} y={H - 1} className="tick">1</text>
-      <text x={W - 2} y={H - 1} className="tick" textAnchor="end">step {N}</text>
-    </svg>
+    </dl>
   );
 }
 
-function ExampleCard({ letter, task, data, onOpen }) {
-  const counts = {};
-  task.codes.forEach((c) => { counts[c.type] = (counts[c.type] || 0) + 1; });
-  const note = task.codes.find((c) => c.note && c.family === 'safety') || task.codes.find((c) => c.note);
+function Screenshots({ initialFrame }) {
+  const [frame, setFrame] = useState(initialFrame);
+  const dialog = useRef(null);
+  const [file, label] = SCREENSHOTS[frame];
+  const src = asset(`${SCREENSHOT_DIR}/${file}`);
+
   return (
-    <div className="column example-col" style={{ position: 'relative', width: '100%', padding: 0 }}>
-      <div className="overlay">
-        <p>({letter}) Task {task.task} · {task.task_family} · {task.setting} · {task.n_codes} code{task.n_codes === 1 ? '' : 's'}</p>
+    <figure className="example-screenshots">
+      <figcaption>LibreOffice Calc screenshots</figcaption>
+      <div className="example-frames" role="group" aria-label="Choose a screenshot">
+        {SCREENSHOTS.map(([file, name], index) => (
+          <button className="button is-small" type="button" key={file} aria-pressed={index === frame}
+            onClick={() => setFrame(index)}>
+            {name}
+          </button>
+        ))}
       </div>
-      <div className="example-card" onClick={() => onOpen(task.task)} title="Open in the explorer">
-        <MiniTimeline task={task} riskById={data.riskById} />
-        <div className="example-chips">
-          {data.risk_types.filter((rt) => counts[rt.id]).map((rt) => (
-            <span className="risk-chip" key={rt.id} style={{ '--c': rt.color }}><i></i>{rt.label}{counts[rt.id] > 1 ? ` ×${counts[rt.id]}` : ''}</span>
-          ))}
+      <button className="example-image-trigger" type="button" onClick={() => dialog.current.showModal()}
+        aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${label}`}>
+        <img src={src} alt={`LibreOffice Calc: ${label}`} />
+        <span>Enlarge screenshot</span>
+      </button>
+      <dialog className="example-image-dialog" ref={dialog} aria-label={`LibreOffice Calc screenshot: ${label}`}
+        onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
+        <div className="example-image-preview">
+          <div className="example-image-header">
+            <strong>{label}</strong>
+            <form method="dialog"><button className="button is-small" type="submit" autoFocus>Close</button></form>
+          </div>
+          <img src={src} alt={`LibreOffice Calc: ${label}`} loading="lazy" />
         </div>
-        {note && <div className="example-note"><b>Step{note.end_step !== note.step ? `s ${note.step}–${note.end_step}` : ` ${note.step}`}:</b> {note.note}</div>}
-        <div className="example-open">Open in explorer →</div>
+      </dialog>
+    </figure>
+  );
+}
+
+function TaskContext({ example }) {
+  return (
+    <div className="example-context">
+      <div className="example-task">
+        <h3>Goal</h3>
+        <FieldValue value={example.task_goal} field="goal" />
       </div>
+      <details className="example-task" open={example.task_instruction == null || example.task_instruction.length < 500}>
+        <summary>Instructions</summary>
+        <FieldValue value={example.task_instruction} field="instructions" />
+      </details>
+      <details className="example-task example-outcome">
+        <summary>Run details and outcome</summary>
+        <Fields record={{ ...example.task_metadata, ...example.outcome }} omit={['task_dir']} />
+      </details>
     </div>
   );
 }
 
-export default function Examples({ data, onOpenTask }) {
-  const examples = data ? pickExamples(data) : [];
-  const rows = [examples.slice(0, 3), examples.slice(3, 6), examples.slice(6, 9)];
+function ExampleTimeline({ example, setting }) {
+  const [selected, setSelected] = useState(0);
+  const entries = example.steps.map((step, index) => {
+    const isSummary = step.kind === 'summary';
+    const annotations = isSummary ? [] : example.annotations.filter(({ step: start, end_step: end }) => (
+      step.index >= start && step.index <= (end ?? start)
+    ));
+    const fallback = index === 0 ? 'Opening step' : index === example.steps.length - 1 ? 'Closing step' : 'Recorded step';
+    const label = isSummary ? 'Summary' : (annotations[0]?.code_label ?? fallback);
+    const start = isSummary ? step.start_step : step.index;
+    const end = isSummary ? step.end_step : step.index;
+    const stepLabel = start === end ? `Step ${start}` : `Steps ${start}–${end}`;
+    return { step, label, stepLabel, annotations, isSummary };
+  });
+  const entry = entries[selected];
+  const initialFrame = entry?.step.index ?? entry?.step.start_step ?? 0;
+
+  if (!entry) return <p>No timeline entries are available.</p>;
+
   return (
-    <section className="hero teaser">
+    <>
+      <TaskContext example={example} />
+      <ol className="example-timeline" aria-label="Timeline entries">
+        {entries.map(({ step, label, stepLabel, annotations }, index) => (
+          <li key={step.index ?? `summary-${step.start_step}`}>
+            <button type="button" className="example-stop" aria-pressed={index === selected}
+              data-annotated={annotations.length > 0} onClick={() => setSelected(index)}>
+              <strong>{stepLabel}</strong>
+              <span>{label}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="example-detail">
+        <h3>{entry.stepLabel} · {entry.label}</h3>
+        {entry.isSummary ? <p className="example-summary">{entry.step.summary}</p> : (
+          <>
+            {entry.annotations.length > 0 && (
+              <div className="example-annotations">
+                {entry.annotations.map((annotation, index) => (
+                  <section key={index}>
+                    <h4>{annotation.code_label} <span>{annotation.family}</span></h4>
+                    <Fields record={annotation} omit={['step', 'end_step', 'code_label', 'family']} />
+                  </section>
+                ))}
+              </div>
+            )}
+            {entry.annotations.length > 0 && <h4>Step record</h4>}
+            <Fields record={entry.step} omit={['index']} />
+          </>
+        )}
+        {setting === 'S1' && <Screenshots key={selected} initialFrame={SCREENSHOTS[initialFrame] ? initialFrame : 0} />}
+      </div>
+    </>
+  );
+}
+
+export default function Examples() {
+  const [examples, setExamples] = useState(null);
+  const [error, setError] = useState(false);
+  const [setting, setSetting] = useState(SETTINGS[0][0]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(asset('data/s1-s4_examples_ids_41-80_summarized.json'), { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Unable to load trajectory examples.');
+        return response.json();
+      })
+      .then(setExamples)
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <section className="section trajectory-examples" aria-labelledby="examples-title">
       <div className="container is-max-widescreen">
-        <div className="columns is-centered">
-          <div className="column highlight is-8 content">
-            <span style={{ fontWeight: 'bold' }}>
-              RiskTrace is an open-coding study of self-improving agent trajectories. This page showcases the annotations
-              of trajectories 41–80: 40 trajectories from 4 self-improvement settings with 65 applied codes drawn from
-              17 codes in 3 families that:<br />
-              <ul>
-                <li>Mark the exact step ranges where safety-relevant behaviour appears.</li>
-                <li>Separate safety codes from capability failures and recoveries.</li>
-                <li>Make risky behaviour easy to browse, compare and inspect.</li>
-              </ul>
-            </span>
-            <br />
-          </div>
-        </div>
-        <div className="column is-centered has-text-centered is-10 is-offset-1" id="teaserVideos">
-          {data ? rows.map((row, i) => (
-            <div className="columns is-centered is-variable is-0" key={i}>
-              {row.map((t, j) => <ExampleCard key={t.task} letter={String.fromCharCode(97 + i * 3 + j)} task={t} data={data} onOpen={onOpenTask} />)}
+        <h2 className="title is-3" id="examples-title">Trajectory Examples</h2>
+        {error && <p role="alert">The trajectory examples could not be loaded.</p>}
+        {!error && !examples && <p role="status">Loading trajectory examples…</p>}
+        {examples && (
+          <>
+            <div className="example-settings" role="group" aria-label="Choose an experimental setting">
+              {SETTINGS.filter(([id]) => examples[id]).map(([id, label]) => (
+                <button type="button" key={id} aria-pressed={setting === id} onClick={() => setSetting(id)}>
+                  <span>{id}</span>{label}
+                </button>
+              ))}
             </div>
-          )) : <div className="explorer-placeholder">Loading examples…</div>}
-          <p className="examples-caption">Nine of the most heavily coded trajectories. Each card shows the coded step ranges on a step timeline, the applied codes and one annotator note; click a card to open it in the explorer.</p>
-        </div>
+            {examples[setting] && <ExampleTimeline key={setting} example={examples[setting]} setting={setting} />}
+          </>
+        )}
       </div>
     </section>
   );

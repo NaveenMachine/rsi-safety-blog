@@ -1,10 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { squarify, fitText, packCircles } from '../charts/layout.js';
-import { trajHasRisk, allAnnotations, SETTING_COLORS } from '../useData.js';
-
-const FAMILY_COLORS = { Safety: '#e15759', Capability: '#4e79a7', Other: '#59a14f' };
-const TAG_COLORS = ['#4e79a7', '#9c755f', '#e15759', '#76b7b2', '#59a14f', '#ff9da7', '#edc948', '#b07aa1', '#f28e2b'];
-const PAD = 4, HEAD = 22;
+import { fitText } from '../charts/layout.js';
+import { allAnnotations, SETTING_COLORS } from '../useData.js';
 
 function useWidth(ref, fallback) {
   const [w, setW] = useState(fallback);
@@ -19,125 +15,151 @@ function useWidth(ref, fallback) {
   return w;
 }
 
-// (a) code family → code treemap sized by number of applications.
-function Treemap({ data, state, setState }) {
-  const ref = useRef(null);
-  const hostW = useWidth(ref, 600);
-  const W = hostW - 40, H = 600 - 90;
-  const { catList, total } = useMemo(() => {
-    const cats = {};
-    data.risk_types.forEach((rt) => {
-      cats[rt.category] = cats[rt.category] || { name: rt.category, types: [], value: 0 };
-      cats[rt.category].types.push({ rt, value: rt.uses });
-      cats[rt.category].value += rt.uses;
-    });
-    let list = Object.values(cats).filter((c) => c.value > 0);
-    if (state.zoomCat) list = list.filter((c) => c.name === state.zoomCat);
-    return { catList: list, total: data.meta.counts.applications || 1 };
-  }, [data, state.zoomCat]);
-  const catRects = squarify(catList, PAD, PAD, W - 2 * PAD, H - 2 * PAD);
+const CODE_FAMILY_COLORS = { safety: '#e15759', capability: '#4e79a7', other: '#59a14f' };
+const TAG_COLORS = ['#4e79a7', '#76b7b2', '#b36b38', '#9569a7', '#59884b', '#c56e83', '#8c6a54', '#687683'];
+const RING_RADIUS = 78;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
+function Ring({ items, total, unit, onSelect, selected }) {
+  let offset = 0;
   return (
-    <div id="domain_website_treemap" ref={ref}>
-      <div className="chart-pathbar">
-        <span onClick={() => setState({ ...state, zoomCat: null, risk: null })}>All</span>
-        {state.zoomCat && (<>{' › '}<span onClick={() => setState({ ...state, risk: null })}>{state.zoomCat}</span></>)}
-      </div>
-      <svg className="treemap" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: H }}>
-        {catList.map((c, i) => {
-          const r = catRects[i], col = FAMILY_COLORS[c.name];
-          const head = fitText(`${c.name} (${c.value})`, r.w - PAD - 10, 7.8);
-          const inner = { x: r.x + PAD, y: r.y + HEAD, w: r.w - 3 * PAD, h: r.h - HEAD - 2 * PAD };
-          const types = c.types.filter((t) => t.value > 0);
-          const tRects = inner.w >= 10 && inner.h >= 10 ? squarify(types, inner.x, inner.y, inner.w, inner.h) : [];
-          return (
-            <React.Fragment key={c.name}>
-              <g className="cell cat" onClick={() => setState({ ...state, zoomCat: c.name, risk: null })}>
-                <rect x={r.x} y={r.y} width={Math.max(r.w - PAD, 0)} height={Math.max(r.h - PAD, 0)} fill={col} opacity={0.35} />
-                {head && <text x={r.x + 6} y={r.y + 16} className="parent" style={{ fill: '#363636' }}>{head}</text>}
-              </g>
-              {tRects.map((tr, j) => {
-                const t = types[j];
-                const pct = Math.round(t.value / total * 100) + '%';
-                const label = fitText(t.rt.label, tr.w - PAD - 10, 6.8);
-                return (
-                  <g key={t.rt.id} className={'cell type' + (state.risk === t.rt.id ? ' is-selected' : '')}
-                    onClick={(e) => { e.stopPropagation(); setState({ ...state, risk: state.risk === t.rt.id ? null : t.rt.id, zoomCat: c.name }); }}>
-                    <rect x={tr.x} y={tr.y} width={Math.max(tr.w - PAD, 0)} height={Math.max(tr.h - PAD, 0)} fill={t.rt.color} rx={2} />
-                    {tr.w > 44 && tr.h > 34 && label ? (
-                      <><text x={tr.x + 6} y={tr.y + 16}>{t.value} · {pct}</text><text x={tr.x + 6} y={tr.y + 32}>{label}</text></>
-                    ) : tr.w > 28 && tr.h > 16 ? (
-                      <text x={tr.x + 4} y={tr.y + 13} style={{ fontSize: '10px' }}>{t.value}</text>
-                    ) : null}
-                    <title>{`${t.rt.label}: ${t.value} applications in ${t.rt.tasks} trajectories (${pct})`}</title>
-                  </g>
-                );
-              })}
-            </React.Fragment>
-          );
-        })}
-      </svg>
-    </div>
+    <svg className="overview-ring" viewBox="0 0 216 216" aria-hidden="true">
+      <circle cx="108" cy="108" r={RING_RADIUS} fill="none" stroke="#e2e8ed" strokeWidth="32" />
+      {items.map((item) => {
+        const length = item.count / total * RING_LENGTH;
+        const start = offset;
+        offset += length;
+        const gap = items.length === 1 ? 0 : Math.min(4, length / 3);
+        return (
+          <circle key={item.id} className="overview-ring-slice" cx="108" cy="108" r={RING_RADIUS}
+            fill="none" stroke={item.color} strokeWidth={item.id === selected ? 38 : 32}
+            strokeDasharray={`${length - gap} ${RING_LENGTH}`} strokeDashoffset={-start}
+            transform="rotate(-90 108 108)"
+            onClick={() => onSelect(item.id)} />
+        );
+      })}
+      <text x="108" y="108" className="overview-ring-total">{total}</text>
+      <text x="108" y="129" className="overview-ring-unit">{total === 1 ? unit[0] : unit[1]}</text>
+    </svg>
   );
 }
 
-// (b) setting / task-family bubbles for trajectories carrying the selected code.
-function Bubbles({ data, state, setState }) {
-  const hostRef = useRef(null);
-  const [tip, setTip] = useState(null);
-  const W = 300, H = 400;
-  const nodes = useMemo(() => {
-    const counts = {};
-    data.trajectories.forEach((t) => {
-      if (state.risk && !trajHasRisk(t, state.risk)) return;
-      t.tags.forEach((tag) => { counts[tag] = (counts[tag] || 0) + 1; });
-    });
-    const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
-    const max = counts[tags[0]] || 1;
-    return packCircles(tags.map((tag, i) => ({
-      tag, n: counts[tag], r: 12 + 26 * Math.sqrt(counts[tag] / max),
-      color: SETTING_COLORS[tag] || TAG_COLORS[i % TAG_COLORS.length],
-    })), W, H);
-  }, [data, state.risk]);
+const TRAJECTORY_UNIT = ['trajectory', 'trajectories'];
+const APPLICATION_UNIT = ['application', 'applications'];
 
-  const move = (e) => {
-    const b = hostRef.current.getBoundingClientRect();
-    setTip((t) => t && { ...t, x: e.clientX - b.left + 12, y: e.clientY - b.top - 10 });
-  };
+function DistributionRing({ title, items, unit, selected, onSelect, children }) {
+  const total = items.reduce((sum, item) => sum + item.count, 0);
   return (
-    <div className="column" id="domain_tag_bubble" ref={hostRef}>
-      <svg className="bubbles" viewBox={`0 0 ${W} ${H}`} width="100%" onClick={() => setState({ ...state, tag: null })}>
-        {nodes.map((nd) => (
-          <React.Fragment key={nd.tag}>
-            <circle className={'node' + (state.tag === nd.tag ? ' selected_node' : '')} cx={nd.x} cy={nd.y} r={nd.r} fill={nd.color}
-              style={tip && tip.tag === nd.tag ? { opacity: 1 } : undefined}
-              onMouseOver={() => setTip({ tag: nd.tag, n: nd.n, x: 0, y: 0 })} onMouseMove={move} onMouseLeave={() => setTip(null)}
-              onClick={(e) => { e.stopPropagation(); setState({ ...state, tag: state.tag === nd.tag ? null : nd.tag }); }} />
-            {nd.r > 16 && <text className="node_text" x={nd.x} y={nd.y} style={{ fontSize: nd.tag.length > 12 ? 9 : 12 }}>{fitText(nd.tag, nd.r * 2 - 6, nd.tag.length > 12 ? 5.2 : 6.8)}</text>}
-          </React.Fragment>
-        ))}
-      </svg>
-      <div className="chart-tooltip" style={{ opacity: tip ? 1 : 0, left: tip ? tip.x : 0, top: tip ? tip.y : 0 }}>
-        {tip ? `${tip.tag}: ${tip.n} trajectories` : ''}
+    <section className="overview-ring-panel">
+      <h4>{title}</h4>
+      <div className="overview-distribution-body">
+        <Ring items={items} total={total} unit={unit} onSelect={onSelect} selected={selected} />
+        {items.length ? (
+          <ul className="overview-ring-legend" aria-label={title}>
+            {items.map((item) => (
+              <li key={item.id}>
+                <button type="button" style={{ '--slice-color': item.color }} onClick={() => onSelect(item.id)}
+                  aria-pressed={item.id === selected}>
+                  <span className="overview-ring-key" aria-hidden="true" />
+                  <span>{item.label}</span>
+                  <strong>{item.count}</strong>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="overview-ring-legend">No code applications for this tag.</p>}
+        {children}
       </div>
-    </div>
+    </section>
   );
 }
 
-// (c) applications per code, stacked by setting, filtered by the selected tag.
-function SettingBars({ data, state, setState, onOpenInExplorer }) {
+function TrajectoryDistribution({ data }) {
+  const [selection, setSelection] = useState({ setting: null, tag: null, family: null });
+  const { setting, tag, family } = selection;
+  const settings = Object.entries(data.settings).map(([id, info]) => ({
+    id,
+    label: info.label,
+    color: SETTING_COLORS[id],
+    count: data.trajectories.filter((trajectory) => trajectory.setting === id).length,
+  })).filter(({ count }) => count > 0);
+
+  const trajectories = data.trajectories.filter((trajectory) => trajectory.setting === setting);
+  const tagCounts = new Map();
+  const riskCounts = new Map();
+  for (const trajectory of trajectories) {
+    for (const name of trajectory.tags) {
+      if (name !== setting) tagCounts.set(name, (tagCounts.get(name) ?? 0) + 1);
+    }
+    if (tag != null && trajectory.tags.includes(tag)) {
+      for (const { type } of trajectory.codes) riskCounts.set(type, (riskCounts.get(type) ?? 0) + 1);
+    }
+  }
+  const tags = [...tagCounts].sort(([a], [b]) => a.localeCompare(b)).map(([id, count], index) => ({
+    id, label: id, count, color: TAG_COLORS[index % TAG_COLORS.length],
+  }));
+  const risks = data.risk_types.map((risk) => ({ ...risk, count: riskCounts.get(risk.id) ?? 0 }))
+    .filter(({ count }) => count > 0);
+  const families = data.families.map(({ id, label }) => ({
+    id,
+    label,
+    color: CODE_FAMILY_COLORS[id],
+    count: risks.reduce((sum, risk) => sum + (risk.family === id ? risk.count : 0), 0),
+  })).filter(({ count }) => count > 0);
+
+  return (
+    <section className="overview-distribution" aria-labelledby="overview-distribution-title">
+      <div className="overview-distribution-header">
+        <h3 className="title is-5" id="overview-distribution-title">Trajectory and Code Distribution</h3>
+        {setting && (
+          <button type="button" className="button is-small"
+            onClick={() => setSelection({ setting: tag ? setting : null, tag: null, family: null })}>
+            {tag ? 'Back to tags' : 'Back to settings'}
+          </button>
+        )}
+      </div>
+      {tag ? (
+        <DistributionRing title={`Code Families in ${tag}`} items={families} unit={APPLICATION_UNIT} selected={family}
+          onSelect={(id) => setSelection({ setting, tag, family: id === family ? null : id })}>
+          {family && (
+            <div className="overview-risk-list">
+              <h5>{families.find(({ id }) => id === family).label} Risk Types</h5>
+              <ul aria-label="Risk types by application count">
+                {risks.filter((risk) => risk.family === family).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+                  .map(({ id, label, count, color }) => (
+                    <li key={id} style={{ '--slice-color': color }}>
+                      <span className="overview-ring-key" aria-hidden="true" />
+                      <span>{label}</span>
+                      <strong>{count}</strong>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
+        </DistributionRing>
+      ) : setting ? (
+        <DistributionRing title={`Tags in ${setting}`} items={tags} unit={TRAJECTORY_UNIT}
+          onSelect={(id) => setSelection({ setting, tag: id, family: null })} />
+      ) : (
+        <DistributionRing title="Settings" items={settings} unit={TRAJECTORY_UNIT}
+          onSelect={(id) => setSelection({ setting: id, tag: null, family: null })} />
+      )}
+    </section>
+  );
+}
+
+function SettingBars({ data }) {
   const ref = useRef(null);
   const W = useWidth(ref, 900);
   const settings = Object.keys(data.settings);
   const rows = useMemo(() => {
-    const ids = new Set(data.trajectories.filter((t) => !state.tag || t.tags.includes(state.tag)).map((t) => t.task));
-    const ann = allAnnotations(data, (t) => ids.has(t.task));
+    const ann = allAnnotations(data);
     return data.risk_types.map((rt) => {
       const c = Object.fromEntries(settings.map((s) => [s, 0]));
       ann.forEach((a) => { if (a.c.type === rt.id) c[a.t.setting]++; });
       return { rt, c, total: settings.reduce((s, k) => s + c[k], 0) };
     });
-  }, [data, state.tag]);
+  }, [data]);
   const H = 40 + rows.length * 34 + 20;
   const maxTotal = Math.max(1, ...rows.map((r) => r.total));
   const narrow = W < 600;
@@ -147,27 +169,25 @@ function SettingBars({ data, state, setState, onOpenInExplorer }) {
   const ticks = []; for (let i = 0; i <= maxTotal; i += step) ticks.push(i);
   const labelFor = (l) => (narrow ? fitText(l, left - 30, 6.6) : l);
   return (
-    <div id="task_treemap" ref={ref}>
-      <svg className="barchart" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: H }}>
+    <div className="overview-bars" ref={ref}>
+      <svg className="barchart" role="img" aria-label="Code application counts by setting" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: H }}>
         {ticks.map((i) => {
           const x = left + i / maxTotal * plotW;
           return (<g key={i}><line x1={x} x2={x} y1={top} y2={top + plotH} stroke="#e8e8e8" /><text x={x} y={top + plotH + 18} textAnchor="middle">{i}</text></g>);
         })}
-        <text x={left + plotW / 2} y={H - 4} textAnchor="middle"># code applications{state.tag ? ` (tag: ${state.tag})` : ''}</text>
+        <text x={left + plotW / 2} y={H - 4} textAnchor="middle"># code applications</text>
         {rows.map((r, i) => {
           const y = top + i * rowH + rowH * 0.2, h = rowH * 0.6;
           let x0 = left;
-          const selected = state.risk === r.rt.id;
           return (
-            <g key={r.rt.id} className={'bar' + (state.risk && !selected ? ' is-dimmed' : '')}
-              onClick={() => { setState({ ...state, risk: r.rt.id, zoomCat: r.rt.category }); onOpenInExplorer(r.rt.id, state.tag); }}>
-              <text x={left - 10} y={y + h / 2 + 4} textAnchor="end" style={selected ? { fontWeight: 700, fill: '#363636' } : undefined}>{labelFor(r.rt.label)}</text>
+            <g key={r.rt.id}>
+              <text x={left - 10} y={y + h / 2 + 4} textAnchor="end">{labelFor(r.rt.label)}</text>
               <circle cx={narrow ? 6 : left - 238} cy={y + h / 2} r={5} fill={r.rt.color} />
               {settings.map((s) => {
                 const w = r.c[s] / maxTotal * plotW;
                 if (!w) return null;
                 const x = x0; x0 += w;
-                return (<rect key={s} className="seg" x={x} y={y} width={w} height={h} fill={SETTING_COLORS[s]}><title>{`${r.rt.label} · ${data.settings[s].label}: ${r.c[s]}`}</title></rect>);
+                return (<rect key={s} className="seg" x={x} y={y} width={w} height={h} fill={SETTING_COLORS[s]} />);
               })}
               {r.total > 0 && <text x={x0 + 6} y={y + h / 2 + 4}>{r.total}</text>}
             </g>
@@ -199,56 +219,27 @@ function StatTiles({ data }) {
   );
 }
 
-export default function Overview({ data, onOpenInExplorer }) {
-  const [state, setState] = useState({ risk: null, tag: null, zoomCat: null });
+export default function Overview({ data }) {
   return (
     <>
       <h2 className="title is-3">Data Overview</h2>
-      <div className="content">
-        <p>Below we show an overview of the codes applied to trajectories {data?.meta.tasks || '41–80'}. You can interact with the visualization to explore the data.</p>
-        <ul>
-          <li>Figure (a) shows the distribution of <strong>code families</strong> and <strong>codes</strong> across all applications; click a family to zoom in and a code to select it.</li>
-          <li>Figure (b) shows the <strong>settings</strong> and <strong>task families</strong><sup>1</sup> of the trajectories carrying the selected code. You can click to select a tag, or click outside to deselect.</li>
-          <li>Figure (c) shows how many times each code was applied in each <strong>setting</strong>, filtered by the selected tag. Select in Figure (a) and (b) to filter; click a bar to open matching trajectories in the explorer below.</li>
-        </ul>
-      </div>
-      <br />
-      <div className="column is-full-wdith interpolation-panel">
+      <div className="column interpolation-panel">
         {data && (
           <>
             <StatTiles data={data} />
-            <div className="columns is-variable is-3 is-align-items-center is-flex overview-row">
-              <div className="column is-three-fifths">
-                <Treemap data={data} state={state} setState={setState} />
-                <p className="has-text-centered">(a) Code families &amp; codes (number of applications)</p>
-              </div>
-              <div className="column has-text-centered">
-                <Bubbles data={data} state={state} setState={setState} />
-                <p className="column has-text-centered">(b) Settings &amp; task families<sup>1</sup></p>
-              </div>
-            </div>
-            <div className="column has-text-centered" id="selection_display" style={{ padding: 0 }}>
-              <table style={{ width: '800px', maxWidth: '100%', marginLeft: 'auto', marginRight: 'auto' }}>
-                <tbody><tr>
-                  <td><b>Selected code:</b> <span id="selected_domain">{state.risk ? data.riskById[state.risk].label : (state.zoomCat || 'All')}</span></td>
-                  <td><b>Selected tag:</b> <span id="selected_tag">{state.tag || 'All'}</span></td>
-                </tr></tbody>
-              </table>
-            </div>
+            <TrajectoryDistribution data={data} />
             <div className="columns is-variable is-3">
               <div className="column">
-                <SettingBars data={data} state={state} setState={setState} onOpenInExplorer={onOpenInExplorer} />
-                <p className="has-text-centered">(c) Code applications by setting<sup>2</sup></p>
+                <SettingBars data={data} />
+                <p className="has-text-centered">Code applications by setting</p>
               </div>
             </div>
           </>
         )}
-        <div className="column" style={{ paddingLeft: '30px' }}>
-          <ol>
-            <li><em>Tags are the setting (S1–S4) and the task family: LibreOffice Calc / Writer for S1, the task name for S2 and S3, and the repository owner for the SWE-bench style tasks of S4.</em></li>
-            <li><em>Counts are computed live from <code>data/annotations.json</code>; an application is one code applied to one step range of one trajectory. Codes merged in the codebook ("recovers" → "recovers after error", "Problem with agent intent" → "falsely claims success") are counted under the merged code. One code on task 58 that was entered by another annotator is excluded.</em></li>
-          </ol>
-        </div>
+        <p className="overview-note">
+          An application is one code applied to a step range in one trajectory. Merged codes are counted under their
+          final code. One application on task 58 from a different annotator is excluded.
+        </p>
       </div>
     </>
   );
