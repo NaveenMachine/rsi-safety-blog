@@ -238,7 +238,7 @@ export default function DataOverview({ data }) {
         )}
         <p className="overview-note">
           An application is one code applied to a step range in one trajectory. Merged codes are counted under their
-          final code. One application on task 58 from a different annotator is excluded.
+          final code. Counts use the merged NK and Tianhong annotations of tasks 41–80.
         </p>
       </div>
     </>

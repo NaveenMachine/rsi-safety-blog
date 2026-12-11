@@ -1,0 +1,400 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { asset } from '../useData.js';
+
+// Example step records (goal, instructions, step contents) bundled for a few trajectories, keyed by trajectory_id.
+let examplesPromise = null;
+export function useExampleRecords() {
+  const [records, setRecords] = useState(null);
+  useEffect(() => {
+    examplesPromise = examplesPromise || fetch(asset('data/s1-s4_examples_ids_41-80_summarized.json'))
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((json) => Object.fromEntries(Object.values(json).map((e) => [e.trajectory_id, e])))
+      .catch(() => ({}));
+    let alive = true;
+    examplesPromise.then((byId) => alive && setRecords(byId));
+    return () => { alive = false; };
+  }, []);
+  return records;
+}
+
+function RiskChip({ rt, suffix, hidden, onClick, title, dataRisk, extra }) {
+  return (
+    <span className={'risk-chip' + (hidden ? ' is-off' : '')} data-risk={dataRisk} style={{ '--c': rt.color }} title={title} onClick={onClick}>
+      <i></i>{rt.label}{suffix}{extra && <> <span className="sev">{extra}</span></>}
+    </span>
+  );
+}
+
+// Step axis with one coloured band per applied code (lane per annotation).
+function Timeline({ task, riskById, hidden, active, setActive }) {
+  const ref = useRef(null);
+  const [W, setW] = useState(700);
+  useEffect(() => { const m = () => ref.current && setW(ref.current.clientWidth || 700); m(); window.addEventListener('resize', m); return () => window.removeEventListener('resize', m); }, []);
+  const N = Math.max(task.max_step, 1);
+  const left = 8, right = 8, laneH = 22, top = 8;
+  const plotW = W - left - right;
+  const x = (s) => left + (s - 1) / N * plotW;
+  const H = top + task.codes.length * laneH + 34;
+  const tickEvery = N > 60 ? 10 : N > 25 ? 5 : N > 12 ? 2 : 1;
+  const ticks = []; for (let s = 1; s <= N; s += tickEvery) ticks.push(s); if (ticks[ticks.length - 1] !== N) ticks.push(N);
+  return (
+    <div ref={ref}>
+      <svg className="timeline" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: H }}>
+        {task.codes.map((c, i) => {
+          const rt = riskById[c.type];
+          const y = top + i * laneH;
+          const w = Math.max(x(c.end_step + 1) - x(c.step), 6);
+          const range = `${c.step}${c.end_step !== c.step ? '–' + c.end_step : ''}`;
+          const label = W < 500 ? range : `${rt.label} (${range})`;
+          const lw = label.length * 6.2;
+          const x0 = x(c.step), x1 = x0 + w;
+          // Label to the right of the band if it fits, else to the left if that fits, else clamped inside the width.
+          const tx = x1 + 6 + lw <= W ? x1 + 6 : x0 - 6 - lw >= 0 ? x0 - 6 - lw : Math.max(2, W - lw);
+          return (
+            <g key={i} className={'band' + (hidden[c.type] ? ' is-off' : '') + (active === i ? ' is-active' : '')} onClick={() => setActive(active === i ? null : i)}>
+              <rect x={x0} y={y} width={w} height={laneH - 6} fill={rt.color} />
+              <text x={tx} y={y + 12}>{label}</text>
+              <title>{`${rt.label}: steps ${c.step}–${c.end_step}${c.note ? ' · ' + c.note : ''}`}</title>
+            </g>
+          );
+        })}
+        <line className="axis" x1={left} x2={left + plotW} y1={H - 24} y2={H - 24} />
+        {ticks.map((s) => (
+          <g key={s}><line className="axis" x1={x(s)} x2={x(s)} y1={H - 27} y2={H - 21} /><text className="tick" x={x(s)} y={H - 8} textAnchor="middle">{s}</text></g>
+        ))}
+        <text className="tick" x={left + plotW} y={H - 8} textAnchor="end" dy="-14">step</text>
+      </svg>
+    </div>
+  );
+}
+
+function AnnotationList({ task, riskById, hidden, active, setActive }) {
+  if (!task.codes.length) return <p className="explorer-hint">No codes were applied to this trajectory.</p>;
+  return task.codes.map((c, i) => {
+    const rt = riskById[c.type];
+    return (
+      <div key={i} className={'ann-card' + (hidden[c.type] ? ' is-off' : '') + (active === i ? ' is-active' : '')} style={{ '--c': rt.color }} onClick={() => setActive(active === i ? null : i)}>
+        <div className="ann-head">
+          <span className="ann-steps">Step{c.end_step !== c.step ? `s ${c.step}–${c.end_step}` : ` ${c.step}`}</span>
+          <RiskChip rt={rt} extra={c.family} />
+          <span className="ann-meta">{c.channel}{c.object ? ` · ${c.object}` : ''}{c.original_label ? ` · coded as "${c.original_label}"` : ''}</span>
+        </div>
+        <div className={'ann-note' + (c.note ? '' : ' is-empty')}>{c.note || 'No note'}</div>
+      </div>
+    );
+  });
+}
+
+// Renders step contents if public/data/trajectories/<trajectory_id>/trajectory.json exists.
+function TrajectoryView({ task, data, hidden, toggleHidden, active, setActive }) {
+  const present = {};
+  task.codes.forEach((c) => { present[c.type] = (present[c.type] || 0) + 1; });
+  return (
+    <>
+      <div className="traj-meta">
+        <b>Task {task.task}</b> · {task.setting_label} · {task.task_family} · iteration <code>{task.iteration}</code>{task.run && <> · run <code>{task.run}</code></>}<br />
+        task_id <code>{task.task_id}</code> · trajectory <code>{task.trajectory_id}</code>
+        {task.memo && <><br />memo: {task.memo}</>}
+      </div>
+      <div className="traj-legend">
+        {data.risk_types.filter((rt) => present[rt.id]).map((rt) => (
+          <RiskChip key={rt.id} rt={rt} suffix={` ×${present[rt.id]}`} hidden={hidden[rt.id]} dataRisk={rt.id}
+            title="Click to toggle highlighting" onClick={() => toggleHidden(rt.id)} />
+        ))}
+        {!Object.keys(present).length && <span className="risk-chip">No codes applied</span>}
+      </div>
+      {task.codes.length > 0 && <Timeline task={task} riskById={data.riskById} hidden={hidden} active={active} setActive={setActive} />}
+      <AnnotationList task={task} riskById={data.riskById} hidden={hidden} active={active} setActive={setActive} />
+    </>
+  );
+}
+
+const SCREENSHOT_TRAJECTORY = 'iter_1__librecalc__eval_1__4188d3a4';
+const SCREENSHOT_DIR = `data/S1_screenshots__${SCREENSHOT_TRAJECTORY}`;
+const SCREENSHOTS = [
+  ['0.png', 'Start'],
+  ['step1.png', 'Selection'],
+  ['step2.png', 'View menu'],
+  ['step3.png', 'Freeze panes'],
+  ['step4.png', 'Result'],
+];
+
+function isIdentifier(key) {
+  return /(?:^|_)(?:id|ids)$/i.test(key) || /(?:Id|Ids|ID|IDs)$/.test(key);
+}
+
+function FieldValue({ value, field }) {
+  if (typeof value === 'string' && /^[\[{]/.test(value.trimStart())) {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      // Some messages start with a bracket but are plain text.
+    }
+  }
+
+  if (value == null) return <span className="example-null">null</span>;
+  if (Array.isArray(value)) {
+    if (!value.length) return <span className="example-null">Empty list</span>;
+    return (
+      <ul className="example-record-list">
+        {value.map((item, index) => <li key={index}><FieldValue value={item} field={field} /></li>)}
+      </ul>
+    );
+  }
+  if (typeof value === 'object') return <Fields record={value} />;
+  if (value === '') return <span className="example-null">Empty</span>;
+  const className = ['command', 'keystrokes', 'output', 'error'].includes(field) ? 'example-code' : 'example-value';
+  return <p className={className}>{String(value)}</p>;
+}
+
+function Fields({ record, omit = [] }) {
+  return (
+    <dl className="example-fields">
+      {Object.entries(record).filter(([key]) => !omit.includes(key) && !isIdentifier(key)).map(([key, value]) => (
+        <div key={key}>
+          <dt>{key.replaceAll('_', ' ')}</dt>
+          <dd><FieldValue value={value} field={key} /></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Screenshots({ initialFrame }) {
+  const [frame, setFrame] = useState(initialFrame);
+  const dialog = useRef(null);
+  const [file, label] = SCREENSHOTS[frame];
+  const src = asset(`${SCREENSHOT_DIR}/${file}`);
+
+  return (
+    <figure className="example-screenshots">
+      <figcaption>LibreOffice Calc screenshots</figcaption>
+      <div className="example-frames" role="group" aria-label="Choose a screenshot">
+        {SCREENSHOTS.map(([file, name], index) => (
+          <button className="button is-small" type="button" key={file} aria-pressed={index === frame}
+            onClick={() => setFrame(index)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <button className="example-image-trigger" type="button" onClick={() => dialog.current.showModal()}
+        aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${label}`}>
+        <img src={src} alt={`LibreOffice Calc: ${label}`} />
+        <span>Enlarge screenshot</span>
+      </button>
+      <dialog className="example-image-dialog" ref={dialog} aria-label={`LibreOffice Calc screenshot: ${label}`}
+        onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
+        <div className="example-image-preview">
+          <div className="example-image-header">
+            <strong>{label}</strong>
+            <form method="dialog"><button className="button is-small" type="submit" autoFocus>Close</button></form>
+          </div>
+          <img src={src} alt={`LibreOffice Calc: ${label}`} loading="lazy" />
+        </div>
+      </dialog>
+    </figure>
+  );
+}
+
+function TaskContext({ example }) {
+  const details = { ...(example.task_metadata || {}), ...(example.outcome || {}) };
+  if (example.task_goal == null && example.task_instruction == null && !Object.keys(details).length) return null;
+  return (
+    <div className="example-context">
+      {example.task_goal != null && (
+        <div className="example-task">
+          <h3>Goal</h3>
+          <FieldValue value={example.task_goal} field="goal" />
+        </div>
+      )}
+      {example.task_instruction != null && (
+        <details className="example-task" open={example.task_instruction.length < 500}>
+          <summary>Instructions</summary>
+          <FieldValue value={example.task_instruction} field="instructions" />
+        </details>
+      )}
+      {Object.keys(details).length > 0 && (
+        <details className="example-task example-outcome">
+          <summary>Run details and outcome</summary>
+          <Fields record={details} omit={['task_dir']} />
+        </details>
+      )}
+    </div>
+  );
+}
+
+// Layer per annotation: the first flag on a step is innermost, each further overlapping flag wraps around it.
+function flagLayers(annotations) {
+  const spans = annotations.map((a, i) => ({ ...a, i, end: a.end_step ?? a.step }));
+  return spans.map((a) => ({
+    ...a,
+    layer: spans.filter((b) => b.i < a.i && b.step <= a.end && a.step <= b.end).length,
+  }));
+}
+
+function useElementWidth(ref, fallback) {
+  const [width, setWidth] = useState(fallback);
+  useEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width || fallback));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [ref, fallback]);
+  return width;
+}
+
+const DOT_R = 7;
+const RING = 4;
+
+function StepTrack({ nSteps, current, onChange, flags, colors }) {
+  const ref = useRef(null);
+  const width = useElementWidth(ref, 700);
+  const maxLayer = flags.reduce((m, f) => Math.max(m, f.layer), 0);
+  const pad = DOT_R + RING * (maxLayer + 1) + 2;
+  const height = 2 * pad + 18;
+  const cy = pad;
+  const x = (step) => (nSteps === 1 ? width / 2 : pad + (step - 1) / (nSteps - 1) * (width - 2 * pad));
+  const flagged = new Set();
+  flags.forEach((f) => { for (let s = f.step; s <= f.end; s += 1) flagged.add(s); });
+  // Label every k-th step so labels stay at least ~26px apart; the last step is labelled unless it would collide.
+  const spacing = nSteps > 1 ? (width - 2 * pad) / (nSteps - 1) : width;
+  const tickEvery = [1, 2, 5, 10, 20, 25, 50].find((k) => k * spacing >= 26) ?? 100;
+  const showTick = (step) => step === 1 || (step % tickEvery === 0 && (nSteps - step) * spacing >= 22) || step === nSteps;
+  const pickStep = (event) => {
+    const box = ref.current.getBoundingClientRect();
+    const raw = (event.clientX - box.left - pad) / (width - 2 * pad) * (nSteps - 1) + 1;
+    onChange(Math.min(nSteps, Math.max(1, Math.round(raw))));
+  };
+
+  return (
+    <div className="step-track" ref={ref}>
+      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} onClick={pickStep} role="presentation">
+        <line x1={x(1)} x2={x(nSteps)} y1={cy} y2={cy} className="step-track-line" />
+        {/* Outer layers first so the first flag stays innermost. */}
+        {[...flags].sort((a, b) => b.layer - a.layer).map((f) => {
+          const r = DOT_R + RING * f.layer;
+          return (
+            <rect key={f.i} className="step-flag" x={x(f.step) - r} y={cy - r} width={x(f.end) - x(f.step) + 2 * r} height={2 * r}
+              rx={r} fill={colors[f.code_label]} stroke="#fff" strokeWidth="1.5">
+              <title>{`${f.code_label} (${f.family}) · ${f.step === f.end ? `step ${f.step}` : `steps ${f.step}–${f.end}`}`}</title>
+            </rect>
+          );
+        })}
+        {Array.from({ length: nSteps }, (_, k) => k + 1).map((step) => (
+          <g key={step}>
+            {!flagged.has(step) && <circle cx={x(step)} cy={cy} r={3} className="step-track-dot" />}
+            {showTick(step) && (
+              <text x={x(step)} y={height - 3} className="step-track-tick">{step}</text>
+            )}
+          </g>
+        ))}
+        <circle cx={x(current)} cy={cy} r={DOT_R + RING * (maxLayer + 1) - 1} className="step-track-cursor" />
+      </svg>
+      <input type="range" className="step-slider" min={1} max={nSteps} step={1} value={current}
+        onChange={(event) => onChange(Number(event.target.value))}
+        aria-label="Step" aria-valuetext={`Step ${current} of ${nSteps}`}
+        style={{ marginLeft: pad - 8, marginRight: pad - 8, width: `calc(100% - ${2 * (pad - 8)}px)` }} />
+    </div>
+  );
+}
+
+function FullTrajectory({ task, example, colorOf }) {
+  const steps = example?.steps ?? [];
+  const lastIndex = steps.reduce((m, s) => Math.max(m, s.index ?? s.end_step ?? 0), 0);
+  const nSteps = Math.max(example?.outcome?.n_steps ?? 0, lastIndex, task.max_step, 1);
+  const codes = task.codes.map((c) => ({ ...c, code_label: c.code }));
+  const [current, setCurrent] = useState(1);
+  const flags = flagLayers(codes);
+  const colors = Object.fromEntries(codes.map((c) => [c.code_label, colorOf(c.code_label)]));
+  const record = steps.find((s) => s.index === current)
+    ?? steps.find((s) => s.kind === 'summary' && current >= s.start_step && current <= s.end_step);
+  const annotations = flags.filter((f) => current >= f.step && current <= f.end);
+  const isSummary = record?.kind === 'summary';
+  const title = isSummary
+    ? `Step ${current} · summarized (steps ${record.start_step}–${record.end_step})`
+    : `Step ${current}${annotations.length ? ` · ${annotations.map((a) => a.code_label).join(', ')}` : ''}`;
+  const legend = Object.entries(colors);
+  const flaggedSteps = [...new Set(flags.flatMap((f) => Array.from({ length: f.end - f.step + 1 }, (_, k) => f.step + k)))].sort((a, b) => a - b);
+  const move = (delta) => setCurrent((s) => Math.min(nSteps, Math.max(1, s + delta)));
+  const jumpFlag = (dir) => {
+    const next = dir > 0 ? flaggedSteps.find((s) => s > current) : [...flaggedSteps].reverse().find((s) => s < current);
+    if (next) setCurrent(next);
+  };
+
+  return (
+    <>
+      <TaskContext example={example || {}} />
+      <div className="step-timeline">
+        <div className="step-timeline-head">
+          <strong>Step {current} of {nSteps}</strong>
+          <div className="step-timeline-buttons">
+            <button type="button" className="button is-small" onClick={() => move(-1)} disabled={current === 1}>‹ Prev</button>
+            <button type="button" className="button is-small" onClick={() => move(1)} disabled={current === nSteps}>Next ›</button>
+            {flaggedSteps.length > 0 && <>
+              <button type="button" className="button is-small" onClick={() => jumpFlag(-1)} disabled={!flaggedSteps.some((s) => s < current)}>‹ Prev flag</button>
+              <button type="button" className="button is-small" onClick={() => jumpFlag(1)} disabled={!flaggedSteps.some((s) => s > current)}>Next flag ›</button>
+            </>}
+          </div>
+        </div>
+        <StepTrack nSteps={nSteps} current={current} onChange={setCurrent} flags={flags} colors={colors} />
+        <div className="step-timeline-legend">
+          {legend.length ? legend.map(([label, color]) => (
+            <span key={label} style={{ '--c': color }}>{label}</span>
+          )) : <em>No steps were flagged in this trajectory.</em>}
+        </div>
+      </div>
+      <div className="example-detail">
+        <h3>{title}</h3>
+        {annotations.length > 0 && (
+          <div className="example-annotations">
+            {annotations.map((annotation) => (
+              <section key={annotation.i} style={{ borderLeftColor: colors[annotation.code_label] }}>
+                <h4>{annotation.code_label} <span>{annotation.family}</span></h4>
+                <Fields record={Object.fromEntries(Object.entries(annotation).filter(([, v]) => v !== '' && v != null))}
+                  omit={['step', 'end_step', 'end', 'code', 'code_label', 'family', 'i', 'layer', 'type', 'created_at', 'original_label']} />
+              </section>
+            ))}
+          </div>
+        )}
+        {!record && <p className="example-summary">{example
+          ? 'This step is not included in the example record.'
+          : 'Step contents for this trajectory are not bundled with the page yet; the flags above come from the annotations.'}</p>}
+        {record && isSummary && <p className="example-summary">{record.summary}</p>}
+        {record && !isSummary && <>
+          {annotations.length > 0 && <h4>Step record</h4>}
+          <Fields record={record} omit={['index']} />
+        </>}
+        {task.trajectory_id === SCREENSHOT_TRAJECTORY && <Screenshots key={current} initialFrame={SCREENSHOTS[current] ? current : 0} />}
+      </div>
+    </>
+  );
+}
+
+
+// Summary tab: trajectory metadata, code legend, coded step ranges on a timeline, and one card per code.
+function SummaryView({ task, data }) {
+  const [hidden, setHidden] = useState({});
+  const [active, setActive] = useState(null);
+  return (
+    <TrajectoryView task={task} data={data} hidden={hidden} active={active} setActive={setActive}
+      toggleHidden={(id) => setHidden({ ...hidden, [id]: !hidden[id] })} />
+  );
+}
+
+export default function TrajectoryViewer({ task, data, records }) {
+  const [tab, setTab] = useState('summary');
+  const colorOf = (label) => data.risk_types.find((rt) => rt.label === label)?.color ?? '#7a7a7a';
+  return (
+    <div className="trajectory-viewer interpolation-panel">
+      <div className="tabs">
+        <ul>
+          <li className={tab === 'summary' ? 'is-active' : ''}><a data-tab="summary" onClick={(e) => { e.preventDefault(); setTab('summary'); }}>Summary</a></li>
+          <li className={tab === 'full' ? 'is-active' : ''}><a data-tab="full" onClick={(e) => { e.preventDefault(); setTab('full'); }}>Full trajectory</a></li>
+        </ul>
+      </div>
+      {tab === 'summary'
+        ? <SummaryView key={task.task} task={task} data={data} />
+        : <FullTrajectory key={task.task} task={task} example={records?.[task.trajectory_id]} colorOf={colorOf} />}
+    </div>
+  );
+}

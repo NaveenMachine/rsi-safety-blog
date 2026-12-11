@@ -292,3 +292,39 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
   .example-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .example-context { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- step timeline with slider (TrajectoryExamples.jsx) ---- */
+.step-timeline { margin: 1rem 0 .75rem; padding: .85rem 1rem .6rem; background: #fff; border: 1px solid #d8e1ea; border-radius: .65rem; }
+.step-timeline-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; }
+.step-timeline-buttons { display: flex; flex-wrap: wrap; gap: .35rem; }
+.step-track svg { display: block; cursor: pointer; }
+.step-track-line { stroke: #ccd6e0; stroke-width: 2; }
+.step-track-dot { fill: #b5c2cf; }
+.step-flag { cursor: pointer; }
+.step-track-cursor { fill: none; stroke: #253b52; stroke-width: 2; pointer-events: none; }
+.step-track-tick { font-size: 10px; fill: #7a8a9a; text-anchor: middle; }
+.step-slider { display: block; accent-color: #253b52; margin-top: .2rem; }
+.step-timeline-legend { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .8rem; color: #415970; margin-top: .4rem; }
+.step-timeline-legend span::before { content: ""; display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; background: var(--c); margin-right: .35rem; vertical-align: -1px; }
+
+/* ---- Data Exploration + code finder ---- */
+.data-exploration, .code-finder { color: #243447; }
+.exploration-intro { margin-bottom: 1rem; }
+.exploration-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exploration-categories button small { font-weight: 400; color: #516478; }
+.exploration-categories button[aria-pressed="true"] small { color: #c8d8ea; }
+.exploration-picker, .finder-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1rem 0; }
+.exploration-picker .select, .finder-controls .select { max-width: 100%; }
+.exploration-picker select, .finder-controls select { max-width: 100%; }
+.trajectory-viewer { padding: 20px; }
+.trajectory-viewer .tabs { margin-bottom: 1rem; }
+.finder-panel { padding: 12px 20px 20px; }
+.finder-controls { margin-top: .5rem; }
+.finder-list { display: grid; gap: .4rem; margin: .6rem 0 1rem; max-height: 22rem; overflow-y: auto; }
+.finder-list label { display: flex; gap: .65rem; align-items: flex-start; padding: .55rem .75rem; background: #fff; border: 1px solid #d8e1ea; border-radius: .4rem; cursor: pointer; }
+.finder-list label:hover { background: #f5f8fb; }
+.finder-list label.is-picked { border-color: #253b52; box-shadow: 0 0 0 1px #253b52; }
+.finder-list input { margin-top: .3rem; }
+.finder-list small { color: #516478; }
+.finder-viewer { margin-top: 1.25rem; }
+@media (max-width: 680px) { .exploration-categories { grid-template-columns: minmax(0, 1fr); } }

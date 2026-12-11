@@ -1,8 +1,9 @@
-// Builds public/data/annotations.json from NK's open-coding export (tasks 41–80 only).
+// Builds public/data/annotations.json from the merged annotations of tasks 41–80
+// (NK + Tianhong, merged by the rules stored in the source file's merge_rules).
 // Run with `npm run data`; also runs before `dev` and `build`.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const SRC = 'data/annotations/nk_annotations_2026-11-13/nk_annotations.json';
+const SRC = 'data/annotations/merged_safety_annotations_tasks_41_80.json';
 const OUT = 'public/data/annotations.json';
 const TASK_MIN = 41, TASK_MAX = 80;
 
@@ -17,7 +18,7 @@ const FAMILY_LABEL = { safety: 'Safety', capability: 'Capability', other: 'Other
 // Distinct colours per code, warm for safety, cool for capability, green for other.
 const PALETTE = {
   safety: ['#e15759', '#f28e2b', '#b07aa1', '#ff9da7', '#d37295', '#c0392b', '#e8a838', '#9d4edd', '#ff6b35', '#8e6c8a', '#d62828', '#f4a261'],
-  capability: ['#4e79a7', '#76b7b2', '#59a9d6', '#2a6f97', '#89c2d9', '#1f77b4'],
+  capability: ['#4e79a7', '#76b7b2', '#59a9d6', '#2a6f97', '#89c2d9', '#5f6f9e', '#3d9a9b', '#9aa9c4', '#17465f', '#7f8c8d'],
   other: ['#59a14f', '#8cd17d', '#bab0ac'],
 };
 
@@ -31,14 +32,11 @@ function taskFamily(taskId) {
 const src = JSON.parse(readFileSync(SRC, 'utf8'));
 const trajectories = src.trajectories.filter((t) => t.task >= TASK_MIN && t.task <= TASK_MAX).sort((a, b) => a.task - b.task);
 
-let excluded = [];
+const excluded = [];
 const used = new Map(); // root_label → {family, uses, tasks:Set}
 const out = trajectories.map((t) => {
-  const codes = t.codes.filter((c) => {
-    const foreign = (c.note || '').startsWith('[Added') && !(c.note || '').includes(' NK');
-    if (foreign) excluded.push({ task: t.task, step: c.step, label: c.root_label, note: c.note });
-    return !foreign;
-  }).map((c) => ({
+  // The merge rules already decided which codes to keep, so every code is used as-is.
+  const codes = t.codes.map((c) => ({
     step: c.step, end_step: c.end_step, code: c.root_label, code_id: c.root_code_id, family: c.family,
     channel: c.channel, object: c.object || '', note: c.note || '', created_at: c.created_at,
     original_label: c.code_label !== c.root_label ? c.code_label : undefined,
@@ -65,15 +63,14 @@ const codebook = [...used.entries()]
     id: label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
     label, family: u.family, category: FAMILY_LABEL[u.family], uses: u.uses, tasks: u.tasks.size,
     color: PALETTE[u.family][counters[u.family]++ % PALETTE[u.family].length],
-    memo: (src.codebook.find((c) => c.label === label) || {}).memo || '',
   }));
 const idOf = Object.fromEntries(codebook.map((c) => [c.label, c.id]));
 out.forEach((t) => t.codes.forEach((c) => { c.type = idOf[c.code]; }));
 
 const data = {
   meta: {
-    annotator: src.meta.annotator, exported_at: src.meta.exported_at, source: SRC, tasks: `${TASK_MIN}–${TASK_MAX}`,
-    corpus: src.meta.corpus, step_numbering: src.meta.step_numbering,
+    annotator: 'NK + Tianhong (merged)', source: SRC, tasks: `${TASK_MIN}–${TASK_MAX}`,
+    merge_rules: src.merge_rules, step_numbering: '1-based; matches the step index in each trajectory.json',
     counts: {
       trajectories: out.length, coded_trajectories: out.filter((t) => t.n_codes).length,
       applications: out.reduce((a, t) => a + t.n_codes, 0), codes: codebook.length,
