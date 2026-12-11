@@ -19,7 +19,7 @@ export default function Essays() {
   return (
     <section className="section essays">
       <div className="container is-max-widescreen">
-        <div className="column is-10 is-offset-1 content has-text-justified">
+        <div className="content">
           <Markdown remarkPlugins={[remarkGfm]} components={components}>{text}</Markdown>
         </div>
       </div>
