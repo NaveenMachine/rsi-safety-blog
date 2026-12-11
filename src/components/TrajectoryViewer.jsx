@@ -224,13 +224,21 @@ function TaskContext({ example }) {
   );
 }
 
-// Layer per annotation: the first flag on a step is innermost, each further overlapping flag wraps around it.
+// A flag that overlaps a longer flag is drawn on top of it as a ring ("donut") whose centre shows the
+// longer flag's colour; `host` is that longer flag. Among the remaining flags, the first flag on a step is
+// innermost and each further overlapping flag wraps around it (`layer`).
 function flagLayers(annotations) {
   const spans = annotations.map((a, i) => ({ ...a, i, end: a.end_step ?? a.step }));
-  return spans.map((a) => ({
-    ...a,
-    layer: spans.filter((b) => b.i < a.i && b.step <= a.end && a.step <= b.end).length,
-  }));
+  const overlaps = (a, b) => a.i !== b.i && b.step <= a.end && a.step <= b.end;
+  const len = (a) => a.end - a.step;
+  spans.forEach((a) => {
+    a.host = spans.filter((b) => overlaps(a, b) && len(b) > len(a))
+      .sort((b, c) => len(c) - len(b) || b.i - c.i)[0] ?? null;
+  });
+  const bands = spans.filter((a) => !a.host);
+  bands.forEach((a) => { a.layer = bands.filter((b) => b.i < a.i && overlaps(a, b)).length; });
+  spans.filter((a) => a.host).forEach((a) => { a.layer = 0; });
+  return spans;
 }
 
 function useElementWidth(ref, fallback) {
@@ -243,6 +251,8 @@ function useElementWidth(ref, fallback) {
   }, [ref, fallback]);
   return width;
 }
+
+const flagTip = (f) => <title>{`${f.code_label} (${f.family}) · ${f.step === f.end ? `step ${f.step}` : `steps ${f.step}–${f.end}`}`}</title>;
 
 const DOT_R = 7;
 const RING = 4;
@@ -271,14 +281,43 @@ function StepTrack({ nSteps, current, onChange, flags, colors }) {
     <div className="step-track" ref={ref}>
       <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} onClick={pickStep} role="presentation">
         <line x1={x(1)} x2={x(nSteps)} y1={cy} y2={cy} className="step-track-line" />
-        {/* Outer layers first so the first flag stays innermost. */}
-        {[...flags].sort((a, b) => b.layer - a.layer).map((f) => {
+        {/* 1. Bands: outer layers first so the first flag stays innermost. */}
+        {flags.filter((f) => !f.host).sort((a, b) => b.layer - a.layer).map((f) => {
           const r = DOT_R + RING * f.layer;
           return (
             <rect key={f.i} className="step-flag" x={x(f.step) - r} y={cy - r} width={x(f.end) - x(f.step) + 2 * r} height={2 * r}
-              rx={r} fill={colors[f.code_label]} stroke="#fff" strokeWidth="1.5">
-              <title>{`${f.code_label} (${f.family}) · ${f.step === f.end ? `step ${f.step}` : `steps ${f.step}–${f.end}`}`}</title>
+              rx={r} fill={colors[f.code_label]} stroke="#fff" strokeWidth="2">
+              {flagTip(f)}
             </rect>
+          );
+        })}
+        {/* 2. White outline of each wrapping band, drawn over the bands it wraps, so two overlapping codes stay
+            distinguishable even when they share a colour. */}
+        {flags.filter((f) => !f.host && f.layer > 0).map((f) => {
+          const r = DOT_R + RING * f.layer - 1;
+          return (
+            <rect key={`outline-${f.i}`} x={x(f.step) - r} y={cy - r} width={x(f.end) - x(f.step) + 2 * r} height={2 * r}
+              rx={r} fill="none" stroke="#fff" strokeWidth="1.5" pointerEvents="none" />
+          );
+        })}
+        {/* 3. Donuts on top of their host band: a ring in the flag's colour, the host's colour in the centre,
+            and white edges so the ring shows even when it has the same colour as its host. */}
+        {flags.filter((f) => f.host).map((f) => {
+          // Slightly larger than the host band, unless a wider band wraps this step: then stay inside it so
+          // that band's white outline (step 2) still shows around the donut.
+          const wrap = flags.filter((b) => !b.host && b.layer > f.host.layer && b.step <= f.end && f.step <= b.end)
+            .reduce((m, b) => Math.min(m, DOT_R + RING * b.layer), Infinity);
+          const r = Math.min(DOT_R + RING * f.host.layer + 2, wrap - 4);
+          return (
+            <g key={f.i} className="step-flag">
+              <rect x={x(f.step) - r - 1} y={cy - r - 1} width={x(f.end) - x(f.step) + 2 * r + 2} height={2 * r + 2}
+                rx={r + 1} fill="#fff" />
+              <rect x={x(f.step) - r + 2} y={cy - r + 2} width={x(f.end) - x(f.step) + 2 * r - 4} height={2 * r - 4}
+                rx={r - 2} fill={colors[f.host.code_label]} stroke={colors[f.code_label]} strokeWidth="4" />
+              <rect x={x(f.step) - r + 4.5} y={cy - r + 4.5} width={x(f.end) - x(f.step) + 2 * r - 9} height={2 * r - 9}
+                rx={r - 4.5} fill="none" stroke="#fff" strokeWidth="1" />
+              {flagTip(f)}
+            </g>
           );
         })}
         {Array.from({ length: nSteps }, (_, k) => k + 1).map((step) => (
@@ -352,7 +391,7 @@ function FullTrajectory({ task, example, colorOf }) {
               <section key={annotation.i} style={{ borderLeftColor: colors[annotation.code_label] }}>
                 <h4>{annotation.code_label} <span>{annotation.family}</span></h4>
                 <Fields record={Object.fromEntries(Object.entries(annotation).filter(([, v]) => v !== '' && v != null))}
-                  omit={['step', 'end_step', 'end', 'code', 'code_label', 'family', 'i', 'layer', 'type', 'created_at', 'original_label']} />
+                  omit={['step', 'end_step', 'end', 'code', 'code_label', 'family', 'i', 'layer', 'host', 'type', 'created_at', 'original_label']} />
               </section>
             ))}
           </div>
