@@ -328,3 +328,7 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 .finder-list small { color: #516478; }
 .finder-viewer { margin-top: 1.25rem; }
 @media (max-width: 680px) { .exploration-categories { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Essays (content/essays.md) ---- */
+.essays .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.essays img { display: block; max-width: 100%; margin: 0 auto; }
