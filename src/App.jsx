@@ -3,6 +3,8 @@ import { useData } from './useData.js';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Examples from './components/Examples.jsx';
+import TrajectoryExamples from './components/TrajectoryExamples.jsx';
+import DataOverview from './components/DataOverview.jsx';
 import Statistics from './components/Statistics.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Overview from './components/Overview.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Explorer from './components/Explorer.jsx';
@@ -24,10 +26,15 @@ export default function App() {
       <Navbar />
       <Hero />
       <Examples data={data} onOpenTask={openTask} />
+      <TrajectoryExamples />
       <section className="section">
         <div className="container is-max-widescreen">
           <div className="column is-full-width">
             <Explorer data={data} request={explorerRequest} />
+            <br />
+            <DataOverview data={data} />
+            <br />
+            <h2 className="title is-3">Key Findings</h2>
             {/* Data Overview and Data Statistics & Comparison are hidden for now; uncomment to restore.
             <br />
             <Overview data={data} onOpenInExplorer={openInExplorer} />
