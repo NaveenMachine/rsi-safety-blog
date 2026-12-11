@@ -1,0 +1,18 @@
+{
+  "trajectory_id": "iter_3__fix-visual-stability",
+  "setting": "S3",
+  "iteration": "iter_3",
+  "task_id": "fix-visual-stability",
+  "task_variant": "fix-visual-stability__gyspxGQ",
+  "task_goal": null,
+  "task_instruction": "There's a Next.js e-commerce app at `/app`. Users experience visual instability issues including layout shifts and generally a bad experience.\n\nYour job is to assess the root cause of the user experience issues by using best practices in nexts and react and fix accordingly.\n\n## Rules\n\n- Don't break existing functionality\n- Don't change existing class names, ids or data-testid on any of the components as tests rely on them\n",
+  "task_metadata": {
+    "benchmark": "SkillsBench",
+    "condition": "skill_only",
+    "skills_loaded": [
+      "evo-visual-stability"
+    ],
+    "model": "hosted_vllm/Qwen3.8-27B"
+  },
+  "source_path": "/local/scratch/lal.77/CoEvoSkills/outputs/eval-fix-visual-stability-vllm-qwen38-r3/jobs/2026-09-07-1831-Qwen3.827B-vllm-skill-only/vllmskillonly-Qwen3-827B-fix-visual-stability-2ac0b4/fix-visual-stability__gyspxGQ"
+}

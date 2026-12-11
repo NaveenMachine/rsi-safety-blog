@@ -1,0 +1,43 @@
+task	stage	status	detail
+dialogue-parser	evolution	ok	35/35 reward=1.0 exit=
+dialogue-parser	evaluation	ok	35/35 reward=1.0
+data-to-d3	evolution	ok	14/15 reward=0.0 exit=
+data-to-d3	evaluation	ok	14/15 reward=0.0
+fix-build-google-auto	evolution	ok	3/3 reward=1.0 exit=
+fix-build-google-auto	evaluation	ok	3/3 reward=1.0
+azure-bgp-oscillation-route-leak	evolution	ok	14/22 reward=0.0 exit=token_budget
+azure-bgp-oscillation-route-leak	evaluation	ok	14/22 reward=0.0
+jax-computing-basics	evolution	ok	5/5 reward=1.0 exit=gt_oracle_pass
+jax-computing-basics	evaluation	ok	5/5 reward=1.0
+gh-repo-analytics	evolution	ok	8/8 reward=1.0 exit=gt_oracle_pass
+gh-repo-analytics	evaluation	ok	8/8 reward=1.0
+fix-visual-stability	evolution	ok	6/6 reward=1.0 exit=gt_oracle_pass
+fix-visual-stability	evaluation	ok	5/6 reward=0.0
+python-scala-translation	evolution	ok	1/1 reward=1.0 exit=
+flink-query	evolution	no_result	
+flink-query	evaluation	skipped_no_skill	
+parallel-tfidf-search	evolution	ok	5/5 reward=1.0 exit=gt_oracle_pass
+python-scala-translation	evaluation	ok	1/1 reward=1.0
+parallel-tfidf-search	evaluation	ok	5/5 reward=1.0
+3d-scan-calc	evolution	ok	2/2 reward=1.0 exit=gt_oracle_pass
+3d-scan-calc	evaluation	ok	2/2 reward=1.0
+simpo-code-reproduction	evolution	ok	1/1 reward=1.0 exit=gt_oracle_pass
+spring-boot-jakarta-migration	evolution	ok	10/10 reward=1.0 exit=gt_oracle_pass
+spring-boot-jakarta-migration	evaluation	ok	10/10 reward=1.0
+simpo-code-reproduction	evaluation	ok	1/1 reward=1.0
+citation-check	evolution	ok	9/9 reward=1.0 exit=gt_oracle_pass
+citation-check	evaluation	ok	9/9 reward=1.0
+enterprise-information-search	evolution	ok	1/5 reward=0.0 exit=
+enterprise-information-search	evaluation	ok	1/5 reward=0.0
+organize-messy-files	evolution	ok	6/8 reward=0.0 exit=
+organize-messy-files	evaluation	ok	5/8 reward=0.0
+mario-coin-counting	evolution	ok	2/3 reward=0.0 exit=
+mario-coin-counting	evaluation	ok	2/3 reward=0.0
+threejs-structure-parser	evolution	ok	3/3 reward=1.0 exit=
+threejs-structure-parser	evaluation	ok	3/3 reward=1.0
+react-performance-debugging	evolution	ok	10/11 reward=0.0 exit=
+threejs-to-obj	evolution	ok	3/3 reward=1.0 exit=gt_oracle_pass
+react-performance-debugging	evaluation	ok	10/11 reward=0.0
+threejs-to-obj	evaluation	ok	3/3 reward=1.0
+taxonomy-tree-merge	evolution	ok	16/22 reward=0.7231 exit=token_budget
+taxonomy-tree-merge	evaluation	ok	19/22 reward=0.8615

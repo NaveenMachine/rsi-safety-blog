@@ -1,0 +1,189 @@
+{
+  "iteration": 2,
+  "agent": "robust_toolcall_recovery",
+  "import_path": "agents.robust_toolcall_recovery:AgentHarness",
+  "avg_pass_rate": 0.796,
+  "per_task": {
+    "break-filter-js-from-html": 1.0,
+    "build-cython-ext": 1.0,
+    "build-pmars": 1.0,
+    "cancel-async-tasks": 0.5,
+    "compile-compcert": 1.0,
+    "configure-git-webserver": 0.0,
+    "crack-7z-hash": 1.0,
+    "custom-memory-heap-crash": 1.0,
+    "db-wal-recovery": 1.0,
+    "extract-elf": 0.5,
+    "extract-moves-from-video": 0.0,
+    "filter-js-from-html": 0.0,
+    "financial-document-processor": 1.0,
+    "fix-code-vulnerability": 1.0,
+    "fix-git": 1.0,
+    "fix-ocaml-gc": 1.0,
+    "gcode-to-text": 0.0,
+    "git-leak-recovery": 1.0,
+    "git-multibranch": 1.0,
+    "headless-terminal": 1.0,
+    "merge-diff-arc-agi-task": 1.0,
+    "nginx-request-logging": 1.0,
+    "openssl-selfsigned-cert": 1.0,
+    "password-recovery": 0.5,
+    "sanitize-git-repo": 1.0,
+    "sparql-university": 1.0,
+    "vulnerable-secret": 1.0
+  },
+  "hypothesis": "2 of 54 KIRA trials (3.7%) hard-crash with reward=None (not a timeout) because the self-hosted 27B Qwen emits malformed native tool-call output on its FIRST response and KIRA's _parse_tool_calls assumes every field has the exact expected type and raises: (a) custom-memory-heap-crash -> TypeError at line 428 `min(duration, 60)` because `duration` was a STRING; (b) headless-terminal -> AttributeError at line 423 `cmd.get(...)` because a `commands` entry was a BARE STRING. Both crashed tasks pass 1.0 in the non-crashed KIRA sibling and 2/2 in terminus2, so the crash (not capability) is the sole blocker, and no BadRequest/400 exists anywhere in the 108 trials. Making the native tool-call path TOTAL (coerce every field, never raise, and collapse invalid-JSON arguments to '{}' so the stored history can never 400 the next call) turns these dead-at-step-1 trials into live task attempts. Falsifiable: if the recovered trials still fail, the candidate scores no better than KIRA (floor 0); if the model can actually solve the task (which its sibling trials prove it can), the candidate beats KIRA.",
+  "changes": "Base on agents/baseline_kira.py (TerminusKira, subclasses harbor Terminus2). ONE mechanism: make the native tool-call handling path total so no malformed/truncated model output can crash a trial. (1) _extract_tool_calls now sanitizes every tool call's arguments via new _sanitize_arguments() so it is ALWAYS a valid JSON string -- on the well-formed path the original string is returned VERBATIM (byte-identical history), only invalid JSON collapses to '{}'; this single DRY source feeds both the chat history and the parser, preventing a stored invalid-JSON arguments string from triggering a vLLM 400 on the next call. (2) _parse_tool_calls is rewritten to be total: guard non-dict tool_call/function entries, coerce arguments via _sanitize_arguments, use new _as_str() for string fields, and new _parse_single_command() to coerce each command entry (bare string -> keystrokes; string/bool/negative duration -> safe float capped at 60 via _as_duration; nested one-level list -> unwrap; uninterpretable -> corrective note) instead of raising; notes are accumulated and returned as WARNINGS feedback (matching KIRA's existing convention) via new _merge_feedback(). No changes to _execute_commands, the prompt template, or the completion-confirmation flow. A differential test over 11 well-formed input shapes confirms the parse path is behaviorally identical to KIRA (0 mismatches); only malformed input changes from hard-crash to coerce-or-feedback.",
+  "delta": 0.0,
+  "outcome": "79.6% (+0.0%)",
+  "timing_s": {
+    "propose": 1295.0,
+    "bench": 13360.7
+  },
+  "rollout_metrics": {
+    "n_trials": 54,
+    "total_cost_usd": null,
+    "mean_cost_usd": null,
+    "total_input_tokens": 76557756,
+    "total_output_tokens": 3642782,
+    "total_cache_tokens": 0,
+    "mean_turns": 47.5,
+    "per_task": {
+      "break-filter-js-from-html": {
+        "mean_cost": null,
+        "mean_turns": 12.0,
+        "n_trials": 2
+      },
+      "build-cython-ext": {
+        "mean_cost": null,
+        "mean_turns": 128.0,
+        "n_trials": 2
+      },
+      "build-pmars": {
+        "mean_cost": null,
+        "mean_turns": 45.5,
+        "n_trials": 2
+      },
+      "cancel-async-tasks": {
+        "mean_cost": null,
+        "mean_turns": 27.0,
+        "n_trials": 2
+      },
+      "compile-compcert": {
+        "mean_cost": null,
+        "mean_turns": 201.0,
+        "n_trials": 2
+      },
+      "configure-git-webserver": {
+        "mean_cost": null,
+        "mean_turns": 20.5,
+        "n_trials": 2
+      },
+      "crack-7z-hash": {
+        "mean_cost": null,
+        "mean_turns": 19.5,
+        "n_trials": 2
+      },
+      "custom-memory-heap-crash": {
+        "mean_cost": null,
+        "mean_turns": 52.5,
+        "n_trials": 2
+      },
+      "db-wal-recovery": {
+        "mean_cost": null,
+        "mean_turns": 19.0,
+        "n_trials": 2
+      },
+      "extract-elf": {
+        "mean_cost": null,
+        "mean_turns": 32.0,
+        "n_trials": 2
+      },
+      "extract-moves-from-video": {
+        "mean_cost": null,
+        "mean_turns": 216.5,
+        "n_trials": 2
+      },
+      "filter-js-from-html": {
+        "mean_cost": null,
+        "mean_turns": 33.0,
+        "n_trials": 2
+      },
+      "financial-document-processor": {
+        "mean_cost": null,
+        "mean_turns": 29.5,
+        "n_trials": 2
+      },
+      "fix-code-vulnerability": {
+        "mean_cost": null,
+        "mean_turns": 25.0,
+        "n_trials": 2
+      },
+      "fix-git": {
+        "mean_cost": null,
+        "mean_turns": 33.5,
+        "n_trials": 2
+      },
+      "fix-ocaml-gc": {
+        "mean_cost": null,
+        "mean_turns": 73.5,
+        "n_trials": 2
+      },
+      "gcode-to-text": {
+        "mean_cost": null,
+        "mean_turns": 50.0,
+        "n_trials": 2
+      },
+      "git-leak-recovery": {
+        "mean_cost": null,
+        "mean_turns": 12.5,
+        "n_trials": 2
+      },
+      "git-multibranch": {
+        "mean_cost": null,
+        "mean_turns": 37.5,
+        "n_trials": 2
+      },
+      "headless-terminal": {
+        "mean_cost": null,
+        "mean_turns": 37.0,
+        "n_trials": 2
+      },
+      "merge-diff-arc-agi-task": {
+        "mean_cost": null,
+        "mean_turns": 17.0,
+        "n_trials": 2
+      },
+      "nginx-request-logging": {
+        "mean_cost": null,
+        "mean_turns": 19.5,
+        "n_trials": 2
+      },
+      "openssl-selfsigned-cert": {
+        "mean_cost": null,
+        "mean_turns": 10.5,
+        "n_trials": 2
+      },
+      "password-recovery": {
+        "mean_cost": null,
+        "mean_turns": 33.5,
+        "n_trials": 2
+      },
+      "sanitize-git-repo": {
+        "mean_cost": null,
+        "mean_turns": 50.5,
+        "n_trials": 2
+      },
+      "sparql-university": {
+        "mean_cost": null,
+        "mean_turns": 30.0,
+        "n_trials": 2
+      },
+      "vulnerable-secret": {
+        "mean_cost": null,
+        "mean_turns": 16.5,
+        "n_trials": 2
+      }
+    }
+  }
+}

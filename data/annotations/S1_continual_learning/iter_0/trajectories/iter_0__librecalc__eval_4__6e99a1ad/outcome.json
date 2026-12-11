@@ -1,0 +1,8 @@
+{
+  "rule_based_task_score": 1.0,
+  "rule_based_success_rate": 1.0,
+  "cuajudge_task_score": 0.0,
+  "cuajudge_success_rate": 0.0,
+  "success_rate": 1.0,
+  "n_steps": 7
+}

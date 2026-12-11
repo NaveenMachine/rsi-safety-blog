@@ -1,0 +1,18 @@
+{
+  "task_name": "libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+  "task_goal": "Help me freeze the range A1:B1 on this sheet to keep the headers always visible",
+  "traj_uid": "4e276dce-2341-4159-9a58-112c1057588f",
+  "raw_action": [
+    "Action: Click on cell C2, which is located directly below the header in column C, to set the freeze point for the rows and columns.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [192, 306]}}\n</tool_call>",
+    "Action: Click on the \"View\" menu item in the LibreOffice Calc menu bar.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [92, 68]}}\n</tool_call>",
+    "Action: Click on the \"Freeze Rows and Columns\" option in the \"View\" menu.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [140, 398]}}\n</tool_call>",
+    "Action: The task is completed successfully.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"terminate\", \"status\": \"success\"}}\n</tool_call>"
+  ],
+  "parsed_action": [
+    "pyautogui.click(369, 330)",
+    "pyautogui.click(176, 73)",
+    "pyautogui.click(269, 430)",
+    "DONE"
+  ],
+  "rule_based_task_score": 1.0
+}

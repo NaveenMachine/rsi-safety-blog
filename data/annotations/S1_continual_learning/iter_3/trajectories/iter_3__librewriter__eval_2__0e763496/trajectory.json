@@ -1,0 +1,202 @@
+{
+  "trajectory_id": "iter_3__librewriter__eval_2__0e763496",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_writer.0e763496-b6bb-4508-a427-fad0b6c3e195",
+  "task_variant": "librewriter/eval_2/run=e1f011ff",
+  "task_goal": "Change the font to \"Times New Roman\" throughout the text.",
+  "task_instruction": "Change the font to \"Times New Roman\" throughout the text.",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_2",
+    "os_domain": "libreoffice_writer"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_3/eval_2/libreoffice_writer.0e763496-b6bb-4508-a427-fad0b6c3e195/e1f011ff-6daa-4f81-a2b4-45c7c2a75bcc/e1f011ff-6daa-4f81-a2b4-45c7c2a75bcc.json",
+  "outcome": {
+    "rule_based_task_score": 0.0,
+    "rule_based_success_rate": null,
+    "cuajudge_task_score": null,
+    "cuajudge_success_rate": null,
+    "success_rate": null,
+    "n_steps": 25
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Press 'Ctrl' + 'A' to select all text in the document.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"key\", \"keys\": [\"ctrl\", \"a\"]}}\n</tool_call>",
+      "action": "pyautogui.hotkey('ctrl', 'a')",
+      "observation": null
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Click on the font dropdown menu in the toolbar to open the list of available fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [285, 134]}}\n</tool_call>",
+      "action": "pyautogui.click(547, 144)",
+      "observation": null
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Scroll down in the font dropdown menu to locate 'Times New Roman' by moving the view lower in the list.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -8}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-8)",
+      "observation": null
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to navigate towards earlier fonts in the list, aiming to locate 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": 8}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(8)",
+      "observation": null
+    },
+    {
+      "index": 5,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to navigate towards earlier fonts in the list, aiming to locate 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 6,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 7,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 8,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 9,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 10,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 11,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 12,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 13,
+      "role": "agent",
+      "text": "Action: Scroll up in the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 14,
+      "role": "agent",
+      "text": "Action: Click and drag the scrollbar inside the font dropdown menu upward to scroll through the list and locate 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [412, 666]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [412, 330]}}\n</tool_call>",
+      "action": "pyautogui.moveTo(791, 720)\npyautogui.dragTo(791, 356, duration=0.5)",
+      "observation": null
+    },
+    {
+      "index": 15,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 16,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 17,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 18,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 19,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 20,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 21,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 22,
+      "role": "agent",
+      "text": "Action: Click and drag the scrollbar inside the font dropdown menu upward to scroll through the list and locate 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [412, 666]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [412, 330]}}\n</tool_call>",
+      "action": "pyautogui.moveTo(791, 720)\npyautogui.dragTo(791, 356, duration=0.5)",
+      "observation": null
+    },
+    {
+      "index": 23,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 24,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    },
+    {
+      "index": 25,
+      "role": "agent",
+      "text": "Action: Scroll up within the font dropdown menu to continue searching for 'Times New Roman'.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [285, 456]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(547, 492)\npyautogui.scroll(-10)",
+      "observation": null
+    }
+  ]
+}

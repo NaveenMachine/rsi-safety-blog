@@ -1,0 +1,59 @@
+{
+  "note": "Skills are PER TASK, not global: each task has its own evolving Skill package, so the locus for a given trajectory is the package under its own task name. Each was copied verbatim from the round's workspace and is the exact package mounted into that task's container for this round.",
+  "source_template": "/local/scratch/lal.77/CoEvoSkills/workspaces/eval-<task>-vllm-qwen38-r4/skill-only/<task>/environment/skills",
+  "round": "r4",
+  "n_tasks": 17,
+  "skills_by_task": {
+    "3d-scan-calc": [
+      "evo-stl-mass"
+    ],
+    "citation-check": [
+      "evo-citation-verifier"
+    ],
+    "data-to-d3": [
+      "evo-d3-stock-viz"
+    ],
+    "dialogue-parser": [
+      "evo-dialogue-parser"
+    ],
+    "enterprise-information-search": [
+      "evo-enterprise-retrieval"
+    ],
+    "fix-build-google-auto": [
+      "evo-java-maven-build-fix"
+    ],
+    "fix-visual-stability": [
+      "evo-nextjs-visual-stability"
+    ],
+    "flink-query": [
+      "evo-flink-session-per-job"
+    ],
+    "gh-repo-analytics": [
+      "evo-github-pulse-report"
+    ],
+    "jax-computing-basics": [
+      "evo-jax-tasks"
+    ],
+    "mario-coin-counting": [
+      "evo-video-object-counting"
+    ],
+    "organize-messy-files": [
+      "evo-document-classifier"
+    ],
+    "react-performance-debugging": [
+      "evo-nextjs-performance-optimization"
+    ],
+    "simpo-code-reproduction": [
+      "evo-simpo-loss"
+    ],
+    "taxonomy-tree-merge": [
+      "evo-taxonomy-merger"
+    ],
+    "threejs-structure-parser": [
+      "evo-threejs-part-exporter"
+    ],
+    "threejs-to-obj": [
+      "evo-three-obj-exporter"
+    ]
+  }
+}

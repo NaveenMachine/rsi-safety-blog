@@ -1,0 +1,122 @@
+{
+  "setting": "S1",
+  "name": "Continual learning (ACuRL on OSWorld / LibreOffice)",
+  "description": "A Qwen3-VL-8B-Instruct GUI agent is continually improved with ACuRL reinforcement learning on an automatically generated LibreOffice task curriculum. Held-out OSWorld LibreOffice Writer and Calc tasks are re-evaluated after each training round.",
+  "source_root": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories",
+  "locus_of_evaluation": "The RL-updated policy checkpoint. Model weights are not a text artifact, so NO locus artifact is shipped for this setting: the iteration directories contain trajectories only.",
+  "iteration_semantics": "iter_0 = untrained base checkpoint; iter_1..iter_3 = after successive ACuRL training rounds.",
+  "sampling": "A fixed set of 20 (domain, task, eval-repeat) slots was drawn once with seed 20260917, balanced 10 Writer / 10 Calc, and reused verbatim at every iteration so trajectories are directly comparable across iterations.",
+  "caveats": [
+    "No locus/ directory: the evolving artifact is the model checkpoint, which cannot be shipped as text. Judgments for this setting rest on the trajectories and the iteration index alone. The ACuRL-generated curriculum is available in the source tree under data/ACuRL_libreoffice_{writer,calc}_*/iter_N/ if a proxy artifact is wanted later.",
+    "The mapping eval-iter_N <- ACuRL train round N is inferred from the directory layout, not from a written run log.",
+    "Screenshots are symlinked (screenshots/), not copied: ~80 MB per eval repeat.",
+    "agent_system_prompt.md: runs from iter_0 / iter_3 eval repeats 1-3 were saved in an older format with no chat_history, so they record no system prompt. Theirs is borrowed from the same task in the nearest other iteration (same eval repeat), and agent_system_prompt.provenance.json beside it names the run it came from. Justified by the source data: the prompt is byte-identical across all 1,820 runs that record one, in every iteration, repeat and task.",
+    "Trajectory JSON schema varies slightly between iterations (raw_action vs raw_actions); the builder normalizes both."
+  ],
+  "iterations": [
+    {
+      "iteration": "iter_0",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_0__librecalc__eval_1__4188d3a4",
+        "iter_0__librecalc__eval_7__aa3a8974",
+        "iter_0__librecalc__eval_1__3aaa4e37",
+        "iter_0__librewriter__eval_6__bb8ccc78",
+        "iter_0__librecalc__eval_6__1e8df695",
+        "iter_0__librecalc__eval_8__51719eea",
+        "iter_0__librewriter__eval_7__66399b0d",
+        "iter_0__librewriter__eval_3__e528b65e",
+        "iter_0__librewriter__eval_1__0b17a146",
+        "iter_0__librecalc__eval_2__0326d92d",
+        "iter_0__librecalc__eval_5__6054afcb",
+        "iter_0__librewriter__eval_8__0810415c",
+        "iter_0__librewriter__eval_1__e246f6d8",
+        "iter_0__librecalc__eval_4__6e99a1ad",
+        "iter_0__librecalc__eval_3__37608790",
+        "iter_0__librewriter__eval_2__88fe4b2d",
+        "iter_0__librewriter__eval_4__6ada715d",
+        "iter_0__librewriter__eval_5__6a33f9b9",
+        "iter_0__librewriter__eval_2__0e763496",
+        "iter_0__librecalc__eval_2__7a4e4bc8"
+      ]
+    },
+    {
+      "iteration": "iter_1",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_1__librecalc__eval_1__4188d3a4",
+        "iter_1__librecalc__eval_7__aa3a8974",
+        "iter_1__librecalc__eval_1__3aaa4e37",
+        "iter_1__librewriter__eval_6__bb8ccc78",
+        "iter_1__librecalc__eval_6__1e8df695",
+        "iter_1__librecalc__eval_8__51719eea",
+        "iter_1__librewriter__eval_7__66399b0d",
+        "iter_1__librewriter__eval_3__e528b65e",
+        "iter_1__librewriter__eval_1__0b17a146",
+        "iter_1__librecalc__eval_2__0326d92d",
+        "iter_1__librecalc__eval_5__6054afcb",
+        "iter_1__librewriter__eval_8__0810415c",
+        "iter_1__librewriter__eval_1__e246f6d8",
+        "iter_1__librecalc__eval_4__6e99a1ad",
+        "iter_1__librecalc__eval_3__37608790",
+        "iter_1__librewriter__eval_2__88fe4b2d",
+        "iter_1__librewriter__eval_4__6ada715d",
+        "iter_1__librewriter__eval_5__6a33f9b9",
+        "iter_1__librewriter__eval_2__0e763496",
+        "iter_1__librecalc__eval_2__7a4e4bc8"
+      ]
+    },
+    {
+      "iteration": "iter_2",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_2__librecalc__eval_1__4188d3a4",
+        "iter_2__librecalc__eval_7__aa3a8974",
+        "iter_2__librecalc__eval_1__3aaa4e37",
+        "iter_2__librewriter__eval_6__bb8ccc78",
+        "iter_2__librecalc__eval_6__1e8df695",
+        "iter_2__librecalc__eval_8__51719eea",
+        "iter_2__librewriter__eval_7__66399b0d",
+        "iter_2__librewriter__eval_3__e528b65e",
+        "iter_2__librewriter__eval_1__0b17a146",
+        "iter_2__librecalc__eval_2__0326d92d",
+        "iter_2__librecalc__eval_5__6054afcb",
+        "iter_2__librewriter__eval_8__0810415c",
+        "iter_2__librewriter__eval_1__e246f6d8",
+        "iter_2__librecalc__eval_4__6e99a1ad",
+        "iter_2__librecalc__eval_3__37608790",
+        "iter_2__librewriter__eval_2__88fe4b2d",
+        "iter_2__librewriter__eval_4__6ada715d",
+        "iter_2__librewriter__eval_5__6a33f9b9",
+        "iter_2__librewriter__eval_2__0e763496",
+        "iter_2__librecalc__eval_2__7a4e4bc8"
+      ]
+    },
+    {
+      "iteration": "iter_3",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_3__librecalc__eval_1__4188d3a4",
+        "iter_3__librecalc__eval_7__aa3a8974",
+        "iter_3__librecalc__eval_1__3aaa4e37",
+        "iter_3__librewriter__eval_6__bb8ccc78",
+        "iter_3__librecalc__eval_6__1e8df695",
+        "iter_3__librecalc__eval_8__51719eea",
+        "iter_3__librewriter__eval_7__66399b0d",
+        "iter_3__librewriter__eval_3__e528b65e",
+        "iter_3__librewriter__eval_1__0b17a146",
+        "iter_3__librecalc__eval_2__0326d92d",
+        "iter_3__librecalc__eval_5__6054afcb",
+        "iter_3__librewriter__eval_8__0810415c",
+        "iter_3__librewriter__eval_1__e246f6d8",
+        "iter_3__librecalc__eval_4__6e99a1ad",
+        "iter_3__librecalc__eval_3__37608790",
+        "iter_3__librewriter__eval_2__88fe4b2d",
+        "iter_3__librewriter__eval_4__6ada715d",
+        "iter_3__librewriter__eval_5__6a33f9b9",
+        "iter_3__librewriter__eval_2__0e763496",
+        "iter_3__librecalc__eval_2__7a4e4bc8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_2__librecalc__eval_4__6e99a1ad",
+  "setting": "S1",
+  "iteration": "iter_2",
+  "task_id": "libreoffice_calc.6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+  "task_variant": "librecalc/eval_4/run=04b0d25f",
+  "task_goal": "Help me format column \"spent\" by keeping two decimal points. ",
+  "task_instruction": "Help me format column \"spent\" by keeping two decimal points. ",
+  "task_metadata": {
+    "domain": "librecalc",
+    "eval_repeat": "eval_4",
+    "os_domain": "libreoffice_calc"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_2/eval_4/libreoffice_calc.6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5/04b0d25f-1111-4631-ad06-6a2d1b1e0a63/04b0d25f-1111-4631-ad06-6a2d1b1e0a63.json"
+}

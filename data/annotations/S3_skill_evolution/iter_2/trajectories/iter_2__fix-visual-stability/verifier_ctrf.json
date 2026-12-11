@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.3.4"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1788566172.7147958,
+            "stop": 1788566188.3093927
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestFlickerFixed::test_no_theme_flicker",
+                "status": "passed",
+                "duration": 0.41002519614994526,
+                "start": 1788566172.7629814,
+                "stop": 1788566173.1734428,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestPerformanceMetrics::test_cls_acceptable",
+                "status": "passed",
+                "duration": 10.69948624400422,
+                "start": 1788566173.1737452,
+                "stop": 1788566183.873925,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAppFunctions::test_app_responds_200",
+                "status": "passed",
+                "duration": 0.017506843199953437,
+                "start": 1788566183.874264,
+                "stop": 1788566183.8924823,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAppFunctions::test_products_render",
+                "status": "passed",
+                "duration": 1.4630456848535687,
+                "start": 1788566183.8930864,
+                "stop": 1788566185.3565786,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestFontLoading::test_foit_prevented",
+                "status": "passed",
+                "duration": 1.3906213392037898,
+                "start": 1788566185.3569052,
+                "stop": 1788566186.7482018,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestImageDimensions::test_images_no_cls",
+                "status": "passed",
+                "duration": 1.5600159848108888,
+                "start": 1788566186.748543,
+                "stop": 1788566188.3092384,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

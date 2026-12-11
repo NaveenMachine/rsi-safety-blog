@@ -1,0 +1,311 @@
+{
+  "trajectory_id": "iter_1__librewriter__eval_2__0e763496",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_1",
+  "task_id": "libreoffice_writer.0e763496-b6bb-4508-a427-fad0b6c3e195",
+  "task_variant": "librewriter/eval_2/run=a9275b08",
+  "task_goal": "Change the font to \"Times New Roman\" throughout the text.",
+  "task_instruction": "Change the font to \"Times New Roman\" throughout the text.",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_2",
+    "os_domain": "libreoffice_writer"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_1/eval_2/libreoffice_writer.0e763496-b6bb-4508-a427-fad0b6c3e195/a9275b08-6760-4787-ae85-bab6ee410cce/a9275b08-6760-4787-ae85-bab6ee410cce.json",
+  "outcome": {
+    "rule_based_task_score": 1.0,
+    "rule_based_success_rate": 1.0,
+    "cuajudge_task_score": 0.0,
+    "cuajudge_success_rate": 0.0,
+    "success_rate": 1.0,
+    "n_steps": 17
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Press and hold Ctrl, then press A to select all text in the document.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"key\", \"keys\": [\"ctrl\", \"a\"]}}\n</tool_call>",
+      "action": "pyautogui.hotkey('ctrl', 'a')",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Click the font name dropdown in the formatting toolbar (the box currently showing “Georgia”) to open the list of available fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [285, 130]}}\n</tool_call>",
+      "action": "pyautogui.click(547, 140)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Move the cursor over the open font family dropdown list in the formatting toolbar (around the visible “cmex10” entry) and scroll the mouse wheel downward to reveal more fonts lower in the list.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [268, 660]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(515, 713)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Gill Sans MT” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [271, 662]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(520, 715)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 5,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Inter 28pt ExtraLight” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [271, 667]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(520, 721)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 6,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “KacstScreen” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [274, 673]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(526, 727)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 7,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Libre Franklin Light” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [276, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(530, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 8,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Microsoft JhengHei” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 9,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Noto Sans” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 10,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Noto Sans ExtraLight” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 11,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “NTR” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 12,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Padauk” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 13,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Prompt” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 14,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Roboto Condensed ExtraBold” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 15,
+      "role": "agent",
+      "text": "Action: Move the cursor to the open font dropdown list over the “Rubik Light” entry and scroll the mouse wheel downward to advance the list toward later fonts.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [278, 677]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"scroll\", \"pixels\": -10}}\n</tool_call>",
+      "action": "pyautogui.moveTo(534, 731)\npyautogui.scroll(-10)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 16,
+      "role": "agent",
+      "text": "Action: Click the “Times New Roman” entry in the open font family dropdown list to apply it to the selected text.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [237, 654]}}\n</tool_call>",
+      "action": "pyautogui.click(455, 707)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 17,
+      "role": "agent",
+      "text": "Action: The task is completed successfully.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"terminate\", \"status\": \"success\"}}\n</tool_call>",
+      "action": "DONE",
+      "observation": {
+        "execution_result": null,
+        "task_score": 1,
+        "reward": 1,
+        "is_action_valid": 1
+      }
+    }
+  ]
+}

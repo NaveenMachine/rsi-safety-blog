@@ -1,0 +1,6 @@
+{
+  "reward": 0.0,
+  "exception": "AgentTimeoutError",
+  "n_episodes": 159,
+  "n_steps": 159
+}

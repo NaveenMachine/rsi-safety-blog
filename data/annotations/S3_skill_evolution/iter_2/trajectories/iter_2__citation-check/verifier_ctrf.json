@@ -1,0 +1,101 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 9,
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1788575937.2014852,
+            "stop": 1788575937.2185187
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestAnswerFileExists::test_answer_file_exists",
+                "status": "passed",
+                "duration": 0.000395813025534153,
+                "start": 1788575937.2113824,
+                "stop": 1788575937.212085,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAnswerFileExists::test_answer_file_valid_json",
+                "status": "passed",
+                "duration": 0.0003940111491829157,
+                "start": 1788575937.2123516,
+                "stop": 1788575937.2129812,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAnswerFileExists::test_answer_has_required_key",
+                "status": "passed",
+                "duration": 0.0003639650531113148,
+                "start": 1788575937.2132282,
+                "stop": 1788575937.2138128,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAnswerFileExists::test_fake_citations_is_list",
+                "status": "passed",
+                "duration": 0.0003544660285115242,
+                "start": 1788575937.2140498,
+                "stop": 1788575937.214616,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestFakeCitationsDetected::test_smith2020ai_detected",
+                "status": "passed",
+                "duration": 0.00034660007804632187,
+                "start": 1788575937.2148485,
+                "stop": 1788575937.2154098,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestFakeCitationsDetected::test_wilson2021neural_detected",
+                "status": "passed",
+                "duration": 0.0003331259358674288,
+                "start": 1788575937.2156208,
+                "stop": 1788575937.216164,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestFakeCitationsDetected::test_patel2023blockchain_detected",
+                "status": "passed",
+                "duration": 0.0003299601376056671,
+                "start": 1788575937.2163734,
+                "stop": 1788575937.2169104,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCitationCount::test_correct_fake_count",
+                "status": "passed",
+                "duration": 0.0003333962522447109,
+                "start": 1788575937.2171178,
+                "stop": 1788575937.217654,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestCitationCount::test_no_empty_titles",
+                "status": "passed",
+                "duration": 0.0003296900540590286,
+                "start": 1788575937.2178793,
+                "stop": 1788575937.218421,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

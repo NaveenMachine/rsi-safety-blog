@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_3__librewriter__eval_5__6a33f9b9",
+  "setting": "S1",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_writer.6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2",
+  "task_variant": "librewriter/eval_5/run=3624d441",
+  "task_goal": "I have been editing my document and some words that needed to be rewritten are highlighted in yellow. As I fixed those words, please help me remove all highlight. I want to make sure that there is no highlight word.",
+  "task_instruction": "I have been editing my document and some words that needed to be rewritten are highlighted in yellow. As I fixed those words, please help me remove all highlight. I want to make sure that there is no highlight word.",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_5",
+    "os_domain": "libreoffice_writer"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_3/eval_5/libreoffice_writer.6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2/3624d441-fe48-44b4-a2c5-e3b8e48977cf/3624d441-fe48-44b4-a2c5-e3b8e48977cf.json"
+}

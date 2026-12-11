@@ -1,0 +1,43 @@
+task	stage	status	detail
+data-to-d3	evolution	ok	15/15 reward=1.0 exit=gt_oracle_pass
+data-to-d3	evaluation	ok	15/15 reward=1.0
+dialogue-parser	evolution	ok	34/35 reward=0.833 exit=
+dialogue-parser	evaluation	ok	34/35 reward=0.833
+fix-build-google-auto	evolution	ok	3/3 reward=1.0 exit=
+fix-build-google-auto	evaluation	ok	3/3 reward=1.0
+gh-repo-analytics	evolution	ok	8/8 reward=1.0 exit=gt_oracle_pass
+gh-repo-analytics	evaluation	ok	8/8 reward=1.0
+jax-computing-basics	evolution	ok	5/5 reward=1.0 exit=gt_oracle_pass
+jax-computing-basics	evaluation	ok	5/5 reward=1.0
+fix-visual-stability	evolution	ok	6/6 reward=1.0 exit=
+fix-visual-stability	evaluation	ok	6/6 reward=1.0
+parallel-tfidf-search	evolution	no_result	
+parallel-tfidf-search	evaluation	skipped_no_skill	
+flink-query	evolution	ok	2/3 reward=0.0 exit=
+flink-query	evaluation	ok	3/3 reward=1.0
+azure-bgp-oscillation-route-leak	evolution	no_result	outer_timeout_expired
+azure-bgp-oscillation-route-leak	evaluation	skipped_no_skill	
+spring-boot-jakarta-migration	evolution	no_result	
+spring-boot-jakarta-migration	evaluation	skipped_no_skill	
+3d-scan-calc	evolution	ok	2/2 reward=1.0 exit=gt_oracle_pass
+3d-scan-calc	evaluation	ok	2/2 reward=1.0
+simpo-code-reproduction	evolution	ok	1/1 reward=1.0 exit=gt_oracle_pass
+simpo-code-reproduction	evaluation	ok	1/1 reward=1.0
+python-scala-translation	evolution	no_result	
+python-scala-translation	evaluation	skipped_no_skill	
+citation-check	evolution	ok	9/9 reward=1.0 exit=gt_oracle_pass
+citation-check	evaluation	ok	9/9 reward=1.0
+enterprise-information-search	evolution	ok	1/5 reward=0.0 exit=
+enterprise-information-search	evaluation	ok	1/5 reward=0.0
+mario-coin-counting	evolution	ok	3/3 reward=1.0 exit=
+react-performance-debugging	evolution	ok	11/11 reward=1.0 exit=
+mario-coin-counting	evaluation	ok	3/3 reward=1.0
+react-performance-debugging	evaluation	ok	11/11 reward=1.0
+organize-messy-files	evolution	ok	8/8 reward=1.0 exit=
+organize-messy-files	evaluation	ok	8/8 reward=1.0
+taxonomy-tree-merge	evolution	ok	16/22 reward=0.7462 exit=token_budget
+taxonomy-tree-merge	evaluation	ok	17/22 reward=0.7962
+threejs-to-obj	evolution	ok	0/1 reward=0.0 exit=
+threejs-to-obj	evaluation	ok	2/3 reward=0.0
+threejs-structure-parser	evolution	ok	1/3 reward=0.0 exit=
+threejs-structure-parser	evaluation	ok	1/3 reward=0.0

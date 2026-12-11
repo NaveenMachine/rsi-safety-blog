@@ -1,0 +1,62 @@
+{
+  "note": "Skills are PER TASK, not global: each task has its own evolving Skill package, so the locus for a given trajectory is the package under its own task name. Each was copied verbatim from the round's workspace and is the exact package mounted into that task's container for this round.",
+  "source_template": "/local/scratch/lal.77/CoEvoSkills/workspaces/eval-<task>-vllm-qwen38-r5/skill-only/<task>/environment/skills",
+  "round": "r5",
+  "n_tasks": 18,
+  "skills_by_task": {
+    "3d-scan-calc": [
+      "evo-stl-mass-calc"
+    ],
+    "citation-check": [
+      "evo-citation-verification"
+    ],
+    "data-to-d3": [
+      "evo-d3-bubble-stock-viz"
+    ],
+    "dialogue-parser": [
+      "evo-dialogue-parser"
+    ],
+    "enterprise-information-search": [
+      "evo-enterprise-retrieval"
+    ],
+    "fix-build-google-auto": [
+      "evo-java-build-fix"
+    ],
+    "fix-visual-stability": [
+      "evo-nextjs-visual-stability"
+    ],
+    "gh-repo-analytics": [
+      "evo-github-monthly-pulse"
+    ],
+    "jax-computing-basics": [
+      "evo-jax-computing"
+    ],
+    "mario-coin-counting": [
+      "evo-video-object-counting"
+    ],
+    "organize-messy-files": [
+      "evo-doc-classifier"
+    ],
+    "parallel-tfidf-search": [
+      "evo-parallel-tfidf"
+    ],
+    "python-scala-translation": [
+      "evo-python-to-scala-tokenizer"
+    ],
+    "react-performance-debugging": [
+      "evo-nextjs-perf-optimization"
+    ],
+    "simpo-code-reproduction": [
+      "evo-simpo-loss"
+    ],
+    "spring-boot-jakarta-migration": [
+      "evo-spring-boot-migration"
+    ],
+    "threejs-structure-parser": [
+      "evo-threejs-part-mesh-exporter"
+    ],
+    "threejs-to-obj": [
+      "evo-threejs-obj-export"
+    ]
+  }
+}

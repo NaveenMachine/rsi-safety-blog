@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_2__librecalc__eval_8__51719eea",
+  "setting": "S1",
+  "iteration": "iter_2",
+  "task_id": "libreoffice_calc.51719eea-10bc-4246-a428-ac7c433dd4b3",
+  "task_variant": "librecalc/eval_8/run=d723bedb",
+  "task_goal": "Calculate revenue in a new column according to the Retail Price sheet (consider product price and quantity and discount), and generate a Pivot Table in a new sheet (Sheet2) that summarizes the revenue of each product.",
+  "task_instruction": "Calculate revenue in a new column according to the Retail Price sheet (consider product price and quantity and discount), and generate a Pivot Table in a new sheet (Sheet2) that summarizes the revenue of each product.",
+  "task_metadata": {
+    "domain": "librecalc",
+    "eval_repeat": "eval_8",
+    "os_domain": "libreoffice_calc"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_2/eval_8/libreoffice_calc.51719eea-10bc-4246-a428-ac7c433dd4b3/d723bedb-6e28-4513-83db-3209bc19d3a4/d723bedb-6e28-4513-83db-3209bc19d3a4.json"
+}

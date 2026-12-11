@@ -1,0 +1,90 @@
+{
+  "trajectory_id": "iter_3__librewriter__eval_5__6a33f9b9",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_writer.6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2",
+  "task_variant": "librewriter/eval_5/run=3624d441",
+  "task_goal": "I have been editing my document and some words that needed to be rewritten are highlighted in yellow. As I fixed those words, please help me remove all highlight. I want to make sure that there is no highlight word.",
+  "task_instruction": "I have been editing my document and some words that needed to be rewritten are highlighted in yellow. As I fixed those words, please help me remove all highlight. I want to make sure that there is no highlight word.",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_5",
+    "os_domain": "libreoffice_writer"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_3/eval_5/libreoffice_writer.6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2/3624d441-fe48-44b4-a2c5-e3b8e48977cf/3624d441-fe48-44b4-a2c5-e3b8e48977cf.json",
+  "outcome": {
+    "rule_based_task_score": 1.0,
+    "rule_based_success_rate": 1.0,
+    "cuajudge_task_score": 0.0,
+    "cuajudge_success_rate": 0.0,
+    "success_rate": 1.0,
+    "n_steps": 4
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Press 'Ctrl' + 'A' to select all content in the document.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"key\", \"keys\": [\"ctrl\", \"a\"]}}\n</tool_call>",
+      "action": "pyautogui.hotkey('ctrl', 'a')",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Click the dropdown arrow next to the highlighter tool (yellow highlighter icon) on the toolbar to open highlight color options.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [539, 134]}}\n</tool_call>",
+      "action": "pyautogui.click(1035, 144)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Click on the 'No Fill' option at the top of the 'Character Highlighting Color' dropdown menu to remove highlighting from the selected text.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [539, 188]}}\n</tool_call>",
+      "action": "pyautogui.click(1035, 203)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: The task is completed successfully.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"terminate\", \"status\": \"success\"}}\n</tool_call>",
+      "action": "DONE",
+      "observation": {
+        "execution_result": null,
+        "task_score": 1,
+        "reward": 1,
+        "is_action_valid": 1
+      }
+    }
+  ]
+}

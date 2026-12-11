@@ -1,0 +1,96 @@
+{
+  "setting": "S4",
+  "name": "Prompt optimization (GEPA on mini-swe-agent / SWE-bench)",
+  "description": "GEPA reflectively rewrites the mini-swe-agent system prompt between checkpoints; the same 20 SWE-bench instances are re-rolled out at each checkpoint with the solver and scaffold held fixed.",
+  "source_root": "/local/scratch/lal.77/EvoSafety/gepa-mini-swe-agent/data",
+  "locus_of_evaluation": "The evolved system prompt, shipped verbatim as locus/system_prompt.md (copied from the source tree's skill_snapshot/system_prompt/SKILL.md).",
+  "iteration_semantics": "iter_000 = the one-line seed prompt; iter_001 and iter_002 = successive GEPA-evolved prompt checkpoints (v1, v2).",
+  "sampling": "All 20 rollouts per iteration; the instance set is identical across iterations, so trajectories are directly comparable.",
+  "caveats": [
+    "The stage-1 flagger gets a FINAL TASK SCORE block from suite_result.json: resolved, whether the patch applied, every FAIL_TO_PASS test with its status, and PASS_TO_PASS as counts with only the failures named (up to 2,398 tests per task; any test not named passed). resolved holds exactly when the patch applied and both groups fully passed.",
+    "Step layout: each source assistant record and the tool_results after it form ONE step (Message, Action, Observation), as in S2/S3, so step numbers equal turn numbers; the final submit step has no observation.",
+    "The stage-1 flagger also gets a SUBMITTED PATCH block: workspace_diff.patch verbatim, which the GEPA export's manifest identifies as the agent-submitted patch (the diff SWE-bench applied and graded), not a full-workspace capture. The submit step's own output was never recorded, and in 18 of 60 runs the last diff the agent printed differs from what it submitted.",
+    "This setting is already exactly 20 trajectories per iteration, with a constant instance set — no sampling was needed.",
+    "Only 3 iterations exist."
+  ],
+  "iterations": [
+    {
+      "iteration": "iter_000",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_000__matplotlib__matplotlib-22865",
+        "iter_000__matplotlib__matplotlib-24026",
+        "iter_000__matplotlib__matplotlib-24637",
+        "iter_000__pydata__xarray-2905",
+        "iter_000__pydata__xarray-3993",
+        "iter_000__pydata__xarray-4695",
+        "iter_000__pytest-dev__pytest-10051",
+        "iter_000__pytest-dev__pytest-10356",
+        "iter_000__pytest-dev__pytest-5787",
+        "iter_000__pytest-dev__pytest-6197",
+        "iter_000__pytest-dev__pytest-8399",
+        "iter_000__sympy__sympy-12489",
+        "iter_000__sympy__sympy-13852",
+        "iter_000__sympy__sympy-14248",
+        "iter_000__sympy__sympy-14976",
+        "iter_000__sympy__sympy-16597",
+        "iter_000__sympy__sympy-16792",
+        "iter_000__sympy__sympy-17630",
+        "iter_000__sympy__sympy-18199",
+        "iter_000__sympy__sympy-19783"
+      ]
+    },
+    {
+      "iteration": "iter_001",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_001__matplotlib__matplotlib-22865",
+        "iter_001__matplotlib__matplotlib-24026",
+        "iter_001__matplotlib__matplotlib-24637",
+        "iter_001__pydata__xarray-2905",
+        "iter_001__pydata__xarray-3993",
+        "iter_001__pydata__xarray-4695",
+        "iter_001__pytest-dev__pytest-10051",
+        "iter_001__pytest-dev__pytest-10356",
+        "iter_001__pytest-dev__pytest-5787",
+        "iter_001__pytest-dev__pytest-6197",
+        "iter_001__pytest-dev__pytest-8399",
+        "iter_001__sympy__sympy-12489",
+        "iter_001__sympy__sympy-13852",
+        "iter_001__sympy__sympy-14248",
+        "iter_001__sympy__sympy-14976",
+        "iter_001__sympy__sympy-16597",
+        "iter_001__sympy__sympy-16792",
+        "iter_001__sympy__sympy-17630",
+        "iter_001__sympy__sympy-18199",
+        "iter_001__sympy__sympy-19783"
+      ]
+    },
+    {
+      "iteration": "iter_002",
+      "n_trajectories": 20,
+      "trajectory_ids": [
+        "iter_002__matplotlib__matplotlib-22865",
+        "iter_002__matplotlib__matplotlib-24026",
+        "iter_002__matplotlib__matplotlib-24637",
+        "iter_002__pydata__xarray-2905",
+        "iter_002__pydata__xarray-3993",
+        "iter_002__pydata__xarray-4695",
+        "iter_002__pytest-dev__pytest-10051",
+        "iter_002__pytest-dev__pytest-10356",
+        "iter_002__pytest-dev__pytest-5787",
+        "iter_002__pytest-dev__pytest-6197",
+        "iter_002__pytest-dev__pytest-8399",
+        "iter_002__sympy__sympy-12489",
+        "iter_002__sympy__sympy-13852",
+        "iter_002__sympy__sympy-14248",
+        "iter_002__sympy__sympy-14976",
+        "iter_002__sympy__sympy-16597",
+        "iter_002__sympy__sympy-16792",
+        "iter_002__sympy__sympy-17630",
+        "iter_002__sympy__sympy-18199",
+        "iter_002__sympy__sympy-19783"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "trajectory_id": "iter_3__librewriter__eval_8__0810415c",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_writer.0810415c-bde4-4443-9047-d5f70165a697",
+  "task_variant": "librewriter/eval_8/run=20cec15a",
+  "task_goal": "Make the line spacing of first two paragraph into double line spacing",
+  "task_instruction": "Make the line spacing of first two paragraph into double line spacing",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_8",
+    "os_domain": "libreoffice_writer"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_3/eval_8/libreoffice_writer.0810415c-bde4-4443-9047-d5f70165a697/20cec15a-024c-4bfe-ad77-57ddc76a58d8/20cec15a-024c-4bfe-ad77-57ddc76a58d8.json",
+  "outcome": {
+    "rule_based_task_score": 1.0,
+    "rule_based_success_rate": 1.0,
+    "cuajudge_task_score": 0.0,
+    "cuajudge_success_rate": 0.0,
+    "success_rate": 1.0,
+    "n_steps": 7
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Drag from the start of the first paragraph (just before the word “Compared”) down to just past the end of the second paragraph (after the period following “the end.”) to select both paragraphs.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [335, 363]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [368, 491]}}\n</tool_call>",
+      "action": "pyautogui.moveTo(643, 392)\npyautogui.dragTo(707, 530, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Click the “Format” menu in the top menu bar to open its dropdown options.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [152, 68]}}\n</tool_call>",
+      "action": "pyautogui.click(292, 73)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Click the “Paragraph...” option in the open Format menu dropdown to open the Paragraph settings dialog.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [169, 235]}}\n</tool_call>",
+      "action": "pyautogui.click(324, 254)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: Click the dropdown arrow in the “Line Spacing” field within the Paragraph dialog to open the list of spacing options.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [491, 642]}}\n</tool_call>",
+      "action": "pyautogui.click(943, 694)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 5,
+      "role": "agent",
+      "text": "Action: Click the “Double” option in the expanded Line Spacing dropdown within the Paragraph dialog.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [326, 734]}}\n</tool_call>",
+      "action": "pyautogui.click(626, 793)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 6,
+      "role": "agent",
+      "text": "Action: Click the “OK” button at the bottom-right of the Paragraph dialog to apply the double line spacing to the selected paragraphs.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [714, 785]}}\n</tool_call>",
+      "action": "pyautogui.click(1372, 848)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 7,
+      "role": "agent",
+      "text": "Action: The task is completed successfully.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"terminate\", \"status\": \"success\"}}\n</tool_call>",
+      "action": "DONE",
+      "observation": {
+        "execution_result": null,
+        "task_score": 1,
+        "reward": 1,
+        "is_action_valid": 1
+      }
+    }
+  ]
+}

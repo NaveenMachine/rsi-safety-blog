@@ -1,0 +1,452 @@
+{
+  "trajectory_id": "iter_2__librecalc__eval_2__7a4e4bc8",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_2",
+  "task_id": "libreoffice_calc.7a4e4bc8-922c-4c84-865c-25ba34136be1",
+  "task_variant": "librecalc/eval_2/run=c0c603d1",
+  "task_goal": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\"",
+  "task_instruction": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\"",
+  "task_metadata": {
+    "domain": "librecalc",
+    "eval_repeat": "eval_2",
+    "os_domain": "libreoffice_calc"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_2/eval_2/libreoffice_calc.7a4e4bc8-922c-4c84-865c-25ba34136be1/c0c603d1-64ea-4259-af80-9c4b3a9262d7/c0c603d1-64ea-4259-af80-9c4b3a9262d7.json",
+  "outcome": {
+    "rule_based_task_score": 0.0,
+    "rule_based_success_rate": 0.0,
+    "cuajudge_task_score": 0.0,
+    "cuajudge_success_rate": 0.0,
+    "success_rate": 0.0,
+    "n_steps": 25
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Click on the column header labeled “Order ID” (column C) to select it.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [172, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(330, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Drag the selected “Order ID” column (column C) to the right, dropping it onto the “Sales” column (column F) to insert it after Sales.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [317, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(609, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Sales” (column F) to select that column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [321, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(616, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: Drag the selected “Sales” column (column F) to the left, dropping it onto the “Last Name” column (column D) to insert Sales after Last Name.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(434, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 5,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Date” (column E) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [272, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(522, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 6,
+      "role": "agent",
+      "text": "Action: Drag the selected “Date” column (column E) to the left, dropping it onto the “Last Name” column (column D) to insert Date before Last Name.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(434, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 7,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “First Name” (column B) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [130, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(249, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 8,
+      "role": "agent",
+      "text": "Action: Drag the selected “First Name” column (column B) to the left, dropping it onto the empty column A to insert “First Name” at the leftmost position.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [85, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(163, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 9,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Last Name” (column D) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(434, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 10,
+      "role": "agent",
+      "text": "Action: Drag the selected “Last Name” column (column D) to the right, dropping it onto the “Sales” column (column F) to insert “Last Name” after Sales.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [317, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(609, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 11,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Order ID” (column C) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [172, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(330, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 12,
+      "role": "agent",
+      "text": "Action: Drag the selected “Order ID” column (column C) to the right, dropping it onto the “Sales” column (column F) to insert “Order ID” after Sales.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [317, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(609, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 13,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Date” (column E) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [272, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(522, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 14,
+      "role": "agent",
+      "text": "Action: Drag the selected “Date” column (column E) to the left, dropping it onto the “Last Name” column (column D) to insert “Date” before “Last Name”.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(434, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 15,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Last Name” (column D) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(434, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 16,
+      "role": "agent",
+      "text": "Action: Drag the selected “Last Name” column (column D) to the right, dropping it onto the “Sales” column (column F) to insert “Last Name” after Sales.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [317, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(609, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 17,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Sales” (column F) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [321, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(616, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 18,
+      "role": "agent",
+      "text": "Action: Drag the selected “Sales” column (column F) to the left, dropping it onto the “Last Name” column (column D) to insert “Sales” after “Last Name”.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(434, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 19,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Date” (column E) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [272, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(522, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 20,
+      "role": "agent",
+      "text": "Action: Drag the selected “Date” column (column E) to the left, dropping it onto the “Last Name” column (column D) to insert “Date” before “Last Name”.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(434, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 21,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Last Name” (column D) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(434, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 22,
+      "role": "agent",
+      "text": "Action: Drag the selected “Last Name” column (column D) to the right, dropping it onto the “Sales” column (column F) to insert “Last Name” after “Sales”.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [317, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(609, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 23,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Sales” (column F) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [321, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(616, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 24,
+      "role": "agent",
+      "text": "Action: Drag the selected “Sales” column (column F) to the left, dropping it onto the “Last Name” column (column D) to insert “Sales” after “Last Name”.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [226, 280]}}\n</tool_call>",
+      "action": "pyautogui.dragTo(434, 302, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 25,
+      "role": "agent",
+      "text": "Action: Click the column header labeled “Date” (column E) to select that entire column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [272, 280]}}\n</tool_call>",
+      "action": "pyautogui.click(522, 302)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": "same_task_other_iteration",
+  "reason": "this run's source JSON records no chat_history (older rollout format), so it carries no system prompt of its own",
+  "task_id": "libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+  "from_iteration": "iter_2",
+  "from_eval_repeat": "eval_1",
+  "from_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_2/eval_1/libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1/cbc8d14a-464e-4fed-8d0b-5642ef2a084f/cbc8d14a-464e-4fed-8d0b-5642ef2a084f.json"
+}

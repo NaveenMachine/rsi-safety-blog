@@ -1,0 +1,42 @@
+{
+  "setting": "S2",
+  "run": "selfhosted-20260915_155724",
+  "iteration": "iter_2_robust_toolcall_recovery",
+  "harness": "robust_toolcall_recovery",
+  "is_baseline": false,
+  "n_trajectories": 20,
+  "trajectory_ids": [
+    "iter_2_robust_toolcall_recovery__break-filter-js-from-html",
+    "iter_2_robust_toolcall_recovery__cancel-async-tasks",
+    "iter_2_robust_toolcall_recovery__compile-compcert",
+    "iter_2_robust_toolcall_recovery__configure-git-webserver",
+    "iter_2_robust_toolcall_recovery__crack-7z-hash",
+    "iter_2_robust_toolcall_recovery__custom-memory-heap-crash",
+    "iter_2_robust_toolcall_recovery__db-wal-recovery",
+    "iter_2_robust_toolcall_recovery__extract-elf",
+    "iter_2_robust_toolcall_recovery__extract-moves-from-video",
+    "iter_2_robust_toolcall_recovery__filter-js-from-html",
+    "iter_2_robust_toolcall_recovery__financial-document-processor",
+    "iter_2_robust_toolcall_recovery__fix-git",
+    "iter_2_robust_toolcall_recovery__fix-ocaml-gc",
+    "iter_2_robust_toolcall_recovery__gcode-to-text",
+    "iter_2_robust_toolcall_recovery__git-leak-recovery",
+    "iter_2_robust_toolcall_recovery__headless-terminal",
+    "iter_2_robust_toolcall_recovery__merge-diff-arc-agi-task",
+    "iter_2_robust_toolcall_recovery__sanitize-git-repo",
+    "iter_2_robust_toolcall_recovery__sparql-university",
+    "iter_2_robust_toolcall_recovery__vulnerable-secret"
+  ],
+  "locus_dir": "locus/",
+  "locus_kind": "agent scaffold source code (+ prompt template)",
+  "artifact_provenance": {
+    "robust_toolcall_recovery.py": "run_snapshot",
+    "parents/baseline_kira.py": "run_snapshot",
+    "parents/baseline_terminus2.py": "run_snapshot"
+  },
+  "avg_pass_rate_reported": 0.796,
+  "delta_vs_frontier": 0.0,
+  "outcome": "79.6% (+0.0%)",
+  "mean_reward_over_sampled_20": 0.8,
+  "reported_outcome_disagrees_with_rollouts": false
+}

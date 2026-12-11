@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.3.4"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1789406737.6788323,
+            "stop": 1789406761.1274755
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestFlickerFixed::test_no_theme_flicker",
+                "status": "passed",
+                "duration": 0.42400058079510927,
+                "start": 1789406737.727108,
+                "stop": 1789406738.151612,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestPerformanceMetrics::test_cls_acceptable",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 12.566717623267323,
+                "start": 1789406738.1520867,
+                "stop": 1789406750.7242355,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestPerformanceMetrics object at 0x7fd4042bd5b0>\n\n    def test_cls_acceptable(self):\n        \"\"\"CLS should be under 0.1 (Google's 'good' threshold).\"\"\"\n        with sync_playwright() as p:\n            browser = p.chromium.launch(headless=True)\n            page = browser.new_page()\n    \n            # Use correct CLS session window calculation\n            page.add_init_script(\"\"\"\n                window.__cls = 0;\n                let currentWindowScore = 0;\n                let windowStart = 0;\n                let lastShiftTime = 0;\n    \n                new PerformanceObserver((list) => {\n                    for (const entry of list.getEntries()) {\n                        if (entry.hadRecentInput) continue;\n    \n                        const t = entry.startTime / 1000; // seconds\n    \n                        // New window if: first shift, >1s gap, or >5s window\n                        const newWindow =\n                            windowStart === 0 ||\n                            (t - lastShiftTime) > 1 ||\n                            (t - windowStart) > 5;\n    \n                        if (newWindow) {\n                            currentWindowScore = 0;\n                            windowStart = t;\n                        }\n    \n                        currentWindowScore += entry.value;\n                        lastShiftTime = t;\n    \n                        // CLS = maximum session window score\n                        if (currentWindowScore > window.__cls) {\n                            window.__cls = currentWindowScore;\n                        }\n                    }\n                }).observe({ type: 'layout-shift', buffered: true });\n            \"\"\")\n    \n            # 1. Load page\n            page.goto(\"http://localhost:3000\", wait_until=\"networkidle\")\n    \n            # 2. Wait for late-loading content (banners at 1500ms, 1800ms, side pane, results bar)\n            page.wait_for_timeout(3000)\n    \n            # 3. Scroll to bottom\n            page.evaluate(\"window.scrollTo(0, document.body.scrollHeight)\")\n            page.wait_for_timeout(2000)\n    \n            # 4. Scroll back to top\n            page.evaluate(\"window.scrollTo(0, 0)\")\n            page.wait_for_timeout(1000)\n    \n            # 5. Trigger UI action: navigate to next page\n            next_button = page.query_selector('[data-testid=\"next-page-btn\"]')\n            if next_button and next_button.is_enabled():\n                next_button.click()\n                page.wait_for_timeout(1000)\n                prev_button = page.query_selector('[data-testid=\"prev-page-btn\"]')\n                if prev_button and prev_button.is_enabled():\n                    prev_button.click()\n                    page.wait_for_timeout(1000)\n    \n            # 6. Final wait for any remaining shifts\n            page.wait_for_timeout(1000)\n    \n            cls = page.evaluate(\"window.__cls\")\n            browser.close()\n    \n        print(f\"CLS value: {cls}\")\n>       assert cls < 0.1, f\"CLS is {cls}, should be under 0.1 (Google's 'good' threshold)\"\nE       AssertionError: CLS is 0.14649973551432294, should be under 0.1 (Google's 'good' threshold)\nE       assert 0.14649973551432294 < 0.1\n\n/tests/test_outputs.py:121: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestAppFunctions::test_app_responds_200",
+                "status": "passed",
+                "duration": 0.015208955854177475,
+                "start": 1789406750.7245388,
+                "stop": 1789406750.7401662,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAppFunctions::test_products_render",
+                "status": "passed",
+                "duration": 3.489470090251416,
+                "start": 1789406750.740516,
+                "stop": 1789406754.2303731,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestFontLoading::test_foit_prevented",
+                "status": "passed",
+                "duration": 3.4371322682127357,
+                "start": 1789406754.2307017,
+                "stop": 1789406757.6682415,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestImageDimensions::test_images_no_cls",
+                "status": "passed",
+                "duration": 3.4583477405831218,
+                "start": 1789406757.6685762,
+                "stop": 1789406761.1273236,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

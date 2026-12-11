@@ -1,0 +1,91 @@
+    65Starting API simulator...
+
+> api-simulator@1.0.0 start
+> tsx src/server.ts
+
+API Simulator running on port 3001
+API simulator ready
+
+> slow-ecommerce@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.0
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    1.37 kB        88.5 kB
+├ ○ /_not-found                          871 B            88 kB
+├ ƒ /api/checkout                        0 B                0 B
+├ ƒ /api/products                        0 B                0 B
+└ ○ /compare                             9.74 kB        96.8 kB
++ First Load JS shared by all            87.1 kB
+  ├ chunks/23-0e8aab9be0d3062c.js        31.3 kB
+  ├ chunks/fd9d1056-6b295306324424fc.js  53.6 kB
+  └ other shared chunks (total)          2.11 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Waiting for server...
+
+> slow-ecommerce@0.1.0 start
+> next start
+
+  ▲ Next.js 14.2.0
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 277ms
+Server ready
+/tests/conftest.py:20: DeprecationWarning: There is no current event loop
+  asyncio.get_event_loop().run_until_complete(warmup())
+/usr/local/lib/python3.12/dist-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+baseurl: http://localhost:3000
+rootdir: /tests
+plugins: asyncio-0.24.0, base-url-2.1.0, anyio-4.14.2, playwright-0.6.2
+asyncio: mode=Mode.AUTO, default_loop_scope=None
+collecting ... collected 11 items
+
+../tests/test_outputs.py::TestPagePerformance::test_homepage_loads_fast PASSED [  9%]
+../tests/test_outputs.py::TestPagePerformance::test_homepage_has_products PASSED [ 18%]
+../tests/test_outputs.py::TestAPIPerformance::test_products_api_fast PASSED [ 27%]
+../tests/test_outputs.py::TestAPIPerformance::test_checkout_fast Analytics logged: { userId: 'user-1', action: 'view_products', count: 50 }
+FAILED  [ 36%]
+../tests/test_outputs.py::TestAPIPerformance::test_external_api_actually_called PASSED [ 45%]
+../tests/test_outputs.py::TestClientPerformance::test_memoization_limits_rerenders[chromium] PASSED [ 54%]
+../tests/test_outputs.py::TestBundleOptimization::test_compare_page_initial_bundle_small[chromium] PASSED [ 63%]
+../tests/test_outputs.py::TestFunctionality::test_testids_preserved[chromium] PASSED [ 72%]
+../tests/test_outputs.py::TestFunctionality::test_cart_add_item[chromium] PASSED [ 81%]
+../tests/test_outputs.py::TestFunctionality::test_compare_page_works[chromium] PASSED [ 90%]
+../tests/test_outputs.py::TestFunctionality::test_real_product_data_rendered[chromium] PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ TestAPIPerformance.test_checkout_fast _____________________
+/tests/test_outputs.py:52: in test_checkout_fast
+    assert elapsed < 800, f"Checkout took {elapsed:.0f}ms (should be <800ms)"
+E   AssertionError: Checkout took 916ms (should be <800ms)
+E   assert 916.0046577453613 < 800
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::TestAPIPerformance::test_checkout_fast - Ass...
+========================= 1 failed, 10 passed in 7.44s =========================
+Pytest exit code: 1
+Some tests failed (exit=1), reward=0
+  8147  5727

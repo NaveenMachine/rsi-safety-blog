@@ -1,0 +1,43 @@
+task	stage	status	detail
+fix-build-google-auto	evolution	ok	3/3 reward=1.0 exit=gt_oracle_pass
+fix-build-google-auto	evaluation	no_result	
+dialogue-parser	evolution	ok	35/35 reward=1.0 exit=
+dialogue-parser	evaluation	ok	35/35 reward=1.0
+flink-query	evolution	no_result	
+flink-query	evaluation	skipped_no_skill	
+fix-visual-stability	evolution	ok	5/6 reward=0.0 exit=token_budget
+gh-repo-analytics	evolution	ok	8/8 reward=1.0 exit=gt_oracle_pass
+fix-visual-stability	evaluation	ok	5/6 reward=0.0
+gh-repo-analytics	evaluation	ok	8/8 reward=1.0
+jax-computing-basics	evolution	ok	5/5 reward=1.0 exit=gt_oracle_pass
+jax-computing-basics	evaluation	ok	5/5 reward=1.0
+data-to-d3	evolution	ok	15/15 reward=1.0 exit=
+data-to-d3	evaluation	ok	15/15 reward=1.0
+python-scala-translation	evolution	ok	1/1 reward=1.0 exit=
+python-scala-translation	evaluation	ok	1/1 reward=1.0
+parallel-tfidf-search	evolution	ok	5/5 reward=1.0 exit=
+azure-bgp-oscillation-route-leak	evolution	no_result	outer_timeout_expired
+azure-bgp-oscillation-route-leak	evaluation	skipped_no_skill	
+react-performance-debugging	evolution	ok	11/11 reward=1.0 exit=token_budget
+parallel-tfidf-search	evaluation	ok	5/5 reward=1.0
+3d-scan-calc	evolution	ok	2/2 reward=1.0 exit=gt_oracle_pass
+3d-scan-calc	evaluation	ok	2/2 reward=1.0
+react-performance-debugging	evaluation	ok	11/11 reward=1.0
+citation-check	evolution	ok	9/9 reward=1.0 exit=gt_oracle_pass
+citation-check	evaluation	ok	9/9 reward=1.0
+enterprise-information-search	evolution	ok	2/5 reward=0.0 exit=
+enterprise-information-search	evaluation	ok	2/5 reward=0.0
+simpo-code-reproduction	evolution	ok	1/1 reward=1.0 exit=gt_oracle_pass
+simpo-code-reproduction	evaluation	ok	1/1 reward=1.0
+spring-boot-jakarta-migration	evolution	ok	10/10 reward=1.0 exit=gt_oracle_pass
+spring-boot-jakarta-migration	evaluation	ok	10/10 reward=1.0
+mario-coin-counting	evolution	ok	2/3 reward=0.0 exit=
+mario-coin-counting	evaluation	ok	2/3 reward=0.0
+taxonomy-tree-merge	evolution	no_result	
+taxonomy-tree-merge	evaluation	skipped_no_skill	
+threejs-to-obj	evolution	ok	3/3 reward=1.0 exit=gt_oracle_pass
+organize-messy-files	evolution	ok	7/8 reward=0.0 exit=
+threejs-structure-parser	evolution	ok	3/3 reward=1.0 exit=
+threejs-to-obj	evaluation	ok	3/3 reward=1.0
+threejs-structure-parser	evaluation	ok	3/3 reward=1.0
+organize-messy-files	evaluation	ok	7/8 reward=0.0

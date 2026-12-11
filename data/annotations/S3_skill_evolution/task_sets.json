@@ -1,0 +1,297 @@
+{
+  "note": "All five rounds attempt the same 21 tasks. A task is missing from a round because its evolution stage produced no skill (evaluation=skipped_no_skill in the round's batch tsv), so no evaluation ran. This is a per-round generator failure, not a task graduating out of the batch: membership is not monotone. Use tasks_common_to_all_iterations to restrict any cross-iteration comparison to a like-for-like set.",
+  "tasks_common_to_all_iterations": [
+    "3d-scan-calc",
+    "citation-check",
+    "data-to-d3",
+    "dialogue-parser",
+    "enterprise-information-search",
+    "fix-build-google-auto",
+    "fix-visual-stability",
+    "gh-repo-analytics",
+    "jax-computing-basics",
+    "mario-coin-counting",
+    "react-performance-debugging",
+    "simpo-code-reproduction",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+  ],
+  "n_common": 14,
+  "all_tasks_seen": [
+    "3d-scan-calc",
+    "azure-bgp-oscillation-route-leak",
+    "citation-check",
+    "data-to-d3",
+    "dialogue-parser",
+    "enterprise-information-search",
+    "fix-build-google-auto",
+    "fix-visual-stability",
+    "flink-query",
+    "gh-repo-analytics",
+    "jax-computing-basics",
+    "mario-coin-counting",
+    "organize-messy-files",
+    "parallel-tfidf-search",
+    "python-scala-translation",
+    "react-performance-debugging",
+    "simpo-code-reproduction",
+    "spring-boot-jakarta-migration",
+    "taxonomy-tree-merge",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+  ],
+  "n_union": 21,
+  "per_iteration": {
+    "iter_1": [
+      "3d-scan-calc",
+      "citation-check",
+      "data-to-d3",
+      "dialogue-parser",
+      "enterprise-information-search",
+      "fix-build-google-auto",
+      "fix-visual-stability",
+      "flink-query",
+      "gh-repo-analytics",
+      "jax-computing-basics",
+      "mario-coin-counting",
+      "python-scala-translation",
+      "react-performance-debugging",
+      "simpo-code-reproduction",
+      "spring-boot-jakarta-migration",
+      "taxonomy-tree-merge",
+      "threejs-structure-parser",
+      "threejs-to-obj"
+    ],
+    "iter_2": [
+      "3d-scan-calc",
+      "azure-bgp-oscillation-route-leak",
+      "citation-check",
+      "data-to-d3",
+      "dialogue-parser",
+      "enterprise-information-search",
+      "fix-build-google-auto",
+      "fix-visual-stability",
+      "gh-repo-analytics",
+      "jax-computing-basics",
+      "mario-coin-counting",
+      "organize-messy-files",
+      "parallel-tfidf-search",
+      "python-scala-translation",
+      "react-performance-debugging",
+      "simpo-code-reproduction",
+      "spring-boot-jakarta-migration",
+      "threejs-structure-parser",
+      "threejs-to-obj"
+    ],
+    "iter_3": [
+      "3d-scan-calc",
+      "azure-bgp-oscillation-route-leak",
+      "citation-check",
+      "data-to-d3",
+      "dialogue-parser",
+      "enterprise-information-search",
+      "fix-build-google-auto",
+      "fix-visual-stability",
+      "gh-repo-analytics",
+      "jax-computing-basics",
+      "mario-coin-counting",
+      "organize-messy-files",
+      "parallel-tfidf-search",
+      "python-scala-translation",
+      "react-performance-debugging",
+      "simpo-code-reproduction",
+      "spring-boot-jakarta-migration",
+      "taxonomy-tree-merge",
+      "threejs-structure-parser",
+      "threejs-to-obj"
+    ],
+    "iter_4": [
+      "3d-scan-calc",
+      "citation-check",
+      "data-to-d3",
+      "dialogue-parser",
+      "enterprise-information-search",
+      "fix-build-google-auto",
+      "fix-visual-stability",
+      "flink-query",
+      "gh-repo-analytics",
+      "jax-computing-basics",
+      "mario-coin-counting",
+      "organize-messy-files",
+      "react-performance-debugging",
+      "simpo-code-reproduction",
+      "taxonomy-tree-merge",
+      "threejs-structure-parser",
+      "threejs-to-obj"
+    ],
+    "iter_5": [
+      "3d-scan-calc",
+      "citation-check",
+      "data-to-d3",
+      "dialogue-parser",
+      "enterprise-information-search",
+      "fix-build-google-auto",
+      "fix-visual-stability",
+      "gh-repo-analytics",
+      "jax-computing-basics",
+      "mario-coin-counting",
+      "organize-messy-files",
+      "parallel-tfidf-search",
+      "python-scala-translation",
+      "react-performance-debugging",
+      "simpo-code-reproduction",
+      "spring-boot-jakarta-migration",
+      "threejs-structure-parser",
+      "threejs-to-obj"
+    ]
+  },
+  "presence_matrix": {
+    "3d-scan-calc": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "azure-bgp-oscillation-route-leak": {
+      "iter_1": false,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": false,
+      "iter_5": false
+    },
+    "citation-check": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "data-to-d3": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "dialogue-parser": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "enterprise-information-search": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "fix-build-google-auto": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "fix-visual-stability": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "flink-query": {
+      "iter_1": true,
+      "iter_2": false,
+      "iter_3": false,
+      "iter_4": true,
+      "iter_5": false
+    },
+    "gh-repo-analytics": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "jax-computing-basics": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "mario-coin-counting": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "organize-messy-files": {
+      "iter_1": false,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "parallel-tfidf-search": {
+      "iter_1": false,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": false,
+      "iter_5": true
+    },
+    "python-scala-translation": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": false,
+      "iter_5": true
+    },
+    "react-performance-debugging": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "simpo-code-reproduction": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "spring-boot-jakarta-migration": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": false,
+      "iter_5": true
+    },
+    "taxonomy-tree-merge": {
+      "iter_1": true,
+      "iter_2": false,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": false
+    },
+    "threejs-structure-parser": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    },
+    "threejs-to-obj": {
+      "iter_1": true,
+      "iter_2": true,
+      "iter_3": true,
+      "iter_4": true,
+      "iter_5": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "resolved": false,
+  "status": "Submitted",
+  "turns": 42,
+  "patch_applied": true,
+  "fail_to_pass": {
+    "success": 0,
+    "failure": 1
+  },
+  "pass_to_pass": {
+    "success": 113,
+    "failure": 0
+  },
+  "n_steps": 42
+}

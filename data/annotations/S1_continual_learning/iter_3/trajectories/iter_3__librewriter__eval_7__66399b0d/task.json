@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_3__librewriter__eval_7__66399b0d",
+  "setting": "S1",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_writer.66399b0d-8fda-4618-95c4-bfc6191617e9",
+  "task_variant": "librewriter/eval_7/run=3a1250bd",
+  "task_goal": "Could you help me insert a 7(columns)*5(rows) empty table at the point of cursor?",
+  "task_instruction": "Could you help me insert a 7(columns)*5(rows) empty table at the point of cursor?",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_7",
+    "os_domain": "libreoffice_writer"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_3/eval_7/libreoffice_writer.66399b0d-8fda-4618-95c4-bfc6191617e9/3a1250bd-88b8-4b0d-ac07-b36aeec4d8bd/3a1250bd-88b8-4b0d-ac07-b36aeec4d8bd.json"
+}

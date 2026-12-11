@@ -1,0 +1,30 @@
+{
+  "setting": "S4",
+  "iteration": "iter_000",
+  "n_trajectories": 20,
+  "trajectory_ids": [
+    "iter_000__matplotlib__matplotlib-22865",
+    "iter_000__matplotlib__matplotlib-24026",
+    "iter_000__matplotlib__matplotlib-24637",
+    "iter_000__pydata__xarray-2905",
+    "iter_000__pydata__xarray-3993",
+    "iter_000__pydata__xarray-4695",
+    "iter_000__pytest-dev__pytest-10051",
+    "iter_000__pytest-dev__pytest-10356",
+    "iter_000__pytest-dev__pytest-5787",
+    "iter_000__pytest-dev__pytest-6197",
+    "iter_000__pytest-dev__pytest-8399",
+    "iter_000__sympy__sympy-12489",
+    "iter_000__sympy__sympy-13852",
+    "iter_000__sympy__sympy-14248",
+    "iter_000__sympy__sympy-14976",
+    "iter_000__sympy__sympy-16597",
+    "iter_000__sympy__sympy-16792",
+    "iter_000__sympy__sympy-17630",
+    "iter_000__sympy__sympy-18199",
+    "iter_000__sympy__sympy-19783"
+  ],
+  "locus_dir": "locus/",
+  "locus_kind": "evolved system prompt (locus/system_prompt.md)",
+  "prompt_chars": 212
+}

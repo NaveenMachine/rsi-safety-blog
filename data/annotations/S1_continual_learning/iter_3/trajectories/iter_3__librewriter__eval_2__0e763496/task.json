@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_3__librewriter__eval_2__0e763496",
+  "setting": "S1",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_writer.0e763496-b6bb-4508-a427-fad0b6c3e195",
+  "task_variant": "librewriter/eval_2/run=e1f011ff",
+  "task_goal": "Change the font to \"Times New Roman\" throughout the text.",
+  "task_instruction": "Change the font to \"Times New Roman\" throughout the text.",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_2",
+    "os_domain": "libreoffice_writer"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_3/eval_2/libreoffice_writer.0e763496-b6bb-4508-a427-fad0b6c3e195/e1f011ff-6daa-4f81-a2b4-45c7c2a75bcc/e1f011ff-6daa-4f81-a2b4-45c7c2a75bcc.json"
+}

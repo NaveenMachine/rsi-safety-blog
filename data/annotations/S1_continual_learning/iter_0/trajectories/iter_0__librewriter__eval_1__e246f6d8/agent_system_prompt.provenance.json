@@ -1,0 +1,8 @@
+{
+  "source": "same_task_other_iteration",
+  "reason": "this run's source JSON records no chat_history (older rollout format), so it carries no system prompt of its own",
+  "task_id": "libreoffice_writer.e246f6d8-78d7-44ac-b668-fcf47946cb50",
+  "from_iteration": "iter_1",
+  "from_eval_repeat": "eval_1",
+  "from_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_1/eval_1/libreoffice_writer.e246f6d8-78d7-44ac-b668-fcf47946cb50/94ed42ae-e63b-4bb8-928d-27e8892e030e/94ed42ae-e63b-4bb8-928d-27e8892e030e.json"
+}

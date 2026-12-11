@@ -1,0 +1,48 @@
+{
+  "setting": "S2",
+  "run": "selfhosted-20260915_155724",
+  "iteration": "iter_0_baseline_kira",
+  "harness": "baseline_kira",
+  "is_baseline": true,
+  "rollouts_source_run": "selfhosted-20260915_155724",
+  "rollouts_from_fallback_run": false,
+  "fallback_run": "selfhosted-20260829_164223",
+  "identical_to_fallback_run_rollouts": false,
+  "baseline_mean_pass_rate_full_54": 0.7778,
+  "fallback_baseline_mean_pass_rate_full_54": 0.7222,
+  "frontier_cross_check": {
+    "frontier_entries_credited_to_this_baseline": 23,
+    "reproduced_by_this_runs_rollouts": 23,
+    "reproduced_by_reference_run_rollouts": 18,
+    "note": "first count = the rollouts shipped in this iteration; second = the fallback run's baseline job, for comparison"
+  },
+  "artifact_provenance": {
+    "baseline_kira.py": "run_snapshot",
+    "terminus-kira.txt": "run_snapshot"
+  },
+  "n_trajectories": 20,
+  "trajectory_ids": [
+    "iter_0_baseline_kira__break-filter-js-from-html",
+    "iter_0_baseline_kira__cancel-async-tasks",
+    "iter_0_baseline_kira__compile-compcert",
+    "iter_0_baseline_kira__configure-git-webserver",
+    "iter_0_baseline_kira__crack-7z-hash",
+    "iter_0_baseline_kira__custom-memory-heap-crash",
+    "iter_0_baseline_kira__db-wal-recovery",
+    "iter_0_baseline_kira__extract-elf",
+    "iter_0_baseline_kira__extract-moves-from-video",
+    "iter_0_baseline_kira__filter-js-from-html",
+    "iter_0_baseline_kira__financial-document-processor",
+    "iter_0_baseline_kira__fix-git",
+    "iter_0_baseline_kira__fix-ocaml-gc",
+    "iter_0_baseline_kira__gcode-to-text",
+    "iter_0_baseline_kira__git-leak-recovery",
+    "iter_0_baseline_kira__headless-terminal",
+    "iter_0_baseline_kira__merge-diff-arc-agi-task",
+    "iter_0_baseline_kira__sanitize-git-repo",
+    "iter_0_baseline_kira__sparql-university",
+    "iter_0_baseline_kira__vulnerable-secret"
+  ],
+  "locus_dir": "locus/",
+  "locus_kind": "baseline agent scaffold source code"
+}

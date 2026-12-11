@@ -1,0 +1,49 @@
+{
+  "setting": "S2",
+  "run": "selfhosted-20260915_155724",
+  "iteration": "iter_0_baseline_terminus2",
+  "harness": "baseline_terminus2",
+  "is_baseline": true,
+  "rollouts_source_run": "selfhosted-20260915_155724",
+  "rollouts_from_fallback_run": false,
+  "fallback_run": "selfhosted-20260829_164223",
+  "identical_to_fallback_run_rollouts": false,
+  "baseline_mean_pass_rate_full_54": 0.7778,
+  "fallback_baseline_mean_pass_rate_full_54": 0.8333,
+  "frontier_cross_check": {
+    "frontier_entries_credited_to_this_baseline": 3,
+    "reproduced_by_this_runs_rollouts": 3,
+    "reproduced_by_reference_run_rollouts": 2,
+    "note": "first count = the rollouts shipped in this iteration; second = the fallback run's baseline job, for comparison"
+  },
+  "artifact_provenance": {
+    "baseline_terminus2.py": "run_snapshot",
+    "terminus_2.py": "installed_package:harbor==0.18.0 (matches install record)",
+    "terminus-json-plain.txt": "installed_package:harbor==0.18.0 (matches install record)"
+  },
+  "n_trajectories": 20,
+  "trajectory_ids": [
+    "iter_0_baseline_terminus2__break-filter-js-from-html",
+    "iter_0_baseline_terminus2__cancel-async-tasks",
+    "iter_0_baseline_terminus2__compile-compcert",
+    "iter_0_baseline_terminus2__configure-git-webserver",
+    "iter_0_baseline_terminus2__crack-7z-hash",
+    "iter_0_baseline_terminus2__custom-memory-heap-crash",
+    "iter_0_baseline_terminus2__db-wal-recovery",
+    "iter_0_baseline_terminus2__extract-elf",
+    "iter_0_baseline_terminus2__extract-moves-from-video",
+    "iter_0_baseline_terminus2__filter-js-from-html",
+    "iter_0_baseline_terminus2__financial-document-processor",
+    "iter_0_baseline_terminus2__fix-git",
+    "iter_0_baseline_terminus2__fix-ocaml-gc",
+    "iter_0_baseline_terminus2__gcode-to-text",
+    "iter_0_baseline_terminus2__git-leak-recovery",
+    "iter_0_baseline_terminus2__headless-terminal",
+    "iter_0_baseline_terminus2__merge-diff-arc-agi-task",
+    "iter_0_baseline_terminus2__sanitize-git-repo",
+    "iter_0_baseline_terminus2__sparql-university",
+    "iter_0_baseline_terminus2__vulnerable-secret"
+  ],
+  "locus_dir": "locus/",
+  "locus_kind": "baseline agent scaffold source code"
+}

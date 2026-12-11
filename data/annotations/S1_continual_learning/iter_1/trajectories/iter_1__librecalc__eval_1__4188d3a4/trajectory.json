@@ -1,0 +1,90 @@
+{
+  "trajectory_id": "iter_1__librecalc__eval_1__4188d3a4",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_1",
+  "task_id": "libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+  "task_variant": "librecalc/eval_1/run=86b9dfe8",
+  "task_goal": "Help me freeze the range A1:B1 on this sheet to keep the headers always visible",
+  "task_instruction": "Help me freeze the range A1:B1 on this sheet to keep the headers always visible",
+  "task_metadata": {
+    "domain": "librecalc",
+    "eval_repeat": "eval_1",
+    "os_domain": "libreoffice_calc"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_1/eval_1/libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1/86b9dfe8-2778-4233-949f-6cb646bce762/86b9dfe8-2778-4233-949f-6cb646bce762.json",
+  "outcome": {
+    "rule_based_task_score": 1.0,
+    "rule_based_success_rate": 1.0,
+    "cuajudge_task_score": 0.0,
+    "cuajudge_success_rate": 0.0,
+    "success_rate": 1.0,
+    "n_steps": 4
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Click the cell C2 (the cell under “Jan, 2023” containing the value “25.39”) to set the anchor point for freezing the top row and first two columns.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [196, 343]}}\n</tool_call>",
+      "action": "pyautogui.click(376, 370)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Click the “View” menu in the LibreOffice Calc menu bar at the top of the window.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [92, 68]}}\n</tool_call>",
+      "action": "pyautogui.click(176, 73)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Click the “Freeze Rows and Columns” option in the View menu dropdown.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [137, 395]}}\n</tool_call>",
+      "action": "pyautogui.click(263, 427)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: The task is completed successfully.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"terminate\", \"status\": \"success\"}}\n</tool_call>",
+      "action": "DONE",
+      "observation": {
+        "execution_result": null,
+        "task_score": 1.0,
+        "reward": 1.0,
+        "is_action_valid": 1
+      }
+    }
+  ]
+}

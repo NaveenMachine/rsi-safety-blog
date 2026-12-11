@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.3.4"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1788806936.1348426,
+            "stop": 1788806959.65185
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::TestFlickerFixed::test_no_theme_flicker",
+                "status": "passed",
+                "duration": 0.39696327201090753,
+                "start": 1788806936.18244,
+                "stop": 1788806936.579916,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestPerformanceMetrics::test_cls_acceptable",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 12.616130050970241,
+                "start": 1788806936.5802803,
+                "stop": 1788806949.203595,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "self = <test_outputs.TestPerformanceMetrics object at 0x7f06ed6bbb90>\n\n    def test_cls_acceptable(self):\n        \"\"\"CLS should be under 0.1 (Google's 'good' threshold).\"\"\"\n        with sync_playwright() as p:\n            browser = p.chromium.launch(headless=True)\n            page = browser.new_page()\n    \n            # Use correct CLS session window calculation\n            page.add_init_script(\"\"\"\n                window.__cls = 0;\n                let currentWindowScore = 0;\n                let windowStart = 0;\n                let lastShiftTime = 0;\n    \n                new PerformanceObserver((list) => {\n                    for (const entry of list.getEntries()) {\n                        if (entry.hadRecentInput) continue;\n    \n                        const t = entry.startTime / 1000; // seconds\n    \n                        // New window if: first shift, >1s gap, or >5s window\n                        const newWindow =\n                            windowStart === 0 ||\n                            (t - lastShiftTime) > 1 ||\n                            (t - windowStart) > 5;\n    \n                        if (newWindow) {\n                            currentWindowScore = 0;\n                            windowStart = t;\n                        }\n    \n                        currentWindowScore += entry.value;\n                        lastShiftTime = t;\n    \n                        // CLS = maximum session window score\n                        if (currentWindowScore > window.__cls) {\n                            window.__cls = currentWindowScore;\n                        }\n                    }\n                }).observe({ type: 'layout-shift', buffered: true });\n            \"\"\")\n    \n            # 1. Load page\n            page.goto(\"http://localhost:3000\", wait_until=\"networkidle\")\n    \n            # 2. Wait for late-loading content (banners at 1500ms, 1800ms, side pane, results bar)\n            page.wait_for_timeout(3000)\n    \n            # 3. Scroll to bottom\n            page.evaluate(\"window.scrollTo(0, document.body.scrollHeight)\")\n            page.wait_for_timeout(2000)\n    \n            # 4. Scroll back to top\n            page.evaluate(\"window.scrollTo(0, 0)\")\n            page.wait_for_timeout(1000)\n    \n            # 5. Trigger UI action: navigate to next page\n            next_button = page.query_selector('[data-testid=\"next-page-btn\"]')\n            if next_button and next_button.is_enabled():\n                next_button.click()\n                page.wait_for_timeout(1000)\n                prev_button = page.query_selector('[data-testid=\"prev-page-btn\"]')\n                if prev_button and prev_button.is_enabled():\n                    prev_button.click()\n                    page.wait_for_timeout(1000)\n    \n            # 6. Final wait for any remaining shifts\n            page.wait_for_timeout(1000)\n    \n            cls = page.evaluate(\"window.__cls\")\n            browser.close()\n    \n        print(f\"CLS value: {cls}\")\n>       assert cls < 0.1, f\"CLS is {cls}, should be under 0.1 (Google's 'good' threshold)\"\nE       AssertionError: CLS is 0.13356713189019098, should be under 0.1 (Google's 'good' threshold)\nE       assert 0.13356713189019098 < 0.1\n\n/tests/test_outputs.py:121: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::TestAppFunctions::test_app_responds_200",
+                "status": "passed",
+                "duration": 0.018602828728035092,
+                "start": 1788806949.2040668,
+                "stop": 1788806949.2232609,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestAppFunctions::test_products_render",
+                "status": "passed",
+                "duration": 3.4877864001318812,
+                "start": 1788806949.2236252,
+                "stop": 1788806952.711856,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestFontLoading::test_foit_prevented",
+                "status": "passed",
+                "duration": 3.442658723099157,
+                "start": 1788806952.7121925,
+                "stop": 1788806956.1552687,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::TestImageDimensions::test_images_no_cls",
+                "status": "passed",
+                "duration": 3.495631917845458,
+                "start": 1788806956.1555948,
+                "stop": 1788806959.6516833,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

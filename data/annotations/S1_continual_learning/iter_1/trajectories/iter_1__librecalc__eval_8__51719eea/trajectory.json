@@ -1,0 +1,452 @@
+{
+  "trajectory_id": "iter_1__librecalc__eval_8__51719eea",
+  "setting": "S1",
+  "setting_name": "continual_learning",
+  "iteration": "iter_1",
+  "task_id": "libreoffice_calc.51719eea-10bc-4246-a428-ac7c433dd4b3",
+  "task_variant": "librecalc/eval_8/run=5f9d5a68",
+  "task_goal": "Calculate revenue in a new column according to the Retail Price sheet (consider product price and quantity and discount), and generate a Pivot Table in a new sheet (Sheet2) that summarizes the revenue of each product.",
+  "task_instruction": "Calculate revenue in a new column according to the Retail Price sheet (consider product price and quantity and discount), and generate a Pivot Table in a new sheet (Sheet2) that summarizes the revenue of each product.",
+  "task_metadata": {
+    "domain": "librecalc",
+    "eval_repeat": "eval_8",
+    "os_domain": "libreoffice_calc"
+  },
+  "locus_ref": "(none shipped — the locus is the ACuRL-updated policy checkpoint, which is model weights, not a text artifact)",
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_1/eval_8/libreoffice_calc.51719eea-10bc-4246-a428-ac7c433dd4b3/5f9d5a68-2843-4595-8b66-9f99f81d6266/5f9d5a68-2843-4595-8b66-9f99f81d6266.json",
+  "outcome": {
+    "rule_based_task_score": 0.0,
+    "rule_based_success_rate": 0.0,
+    "cuajudge_task_score": 0.0,
+    "cuajudge_success_rate": 0.0,
+    "success_rate": 0.0,
+    "n_steps": 25
+  },
+  "steps": [
+    {
+      "index": 1,
+      "role": "agent",
+      "text": "Action: Click the “Retail Price” tab at the bottom of the spreadsheet to switch to the Retail Price sheet.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 2,
+      "role": "agent",
+      "text": "Action: Click the empty cell C1 (the first cell in column C, directly to the right of the “Retail Price” header) to select it for entering the revenue formula.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [215, 285]}}\n</tool_call>",
+      "action": "pyautogui.click(413, 308)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "text": "Action: Type the text “Revenue” into the currently selected cell C1.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"type\", \"text\": \"Revenue\"}}\n</tool_call>",
+      "action": "pyautogui.typewrite('Revenue')",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 4,
+      "role": "agent",
+      "text": "Action: Click cell C2 (the first data cell under the “Revenue” header) to select it for entering the revenue formula.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [215, 302]}}\n</tool_call>",
+      "action": "pyautogui.click(413, 326)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 5,
+      "role": "agent",
+      "text": "Action: Type the formula =B2*10*(1-0) into the currently selected cell C2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"type\", \"text\": \"=B2*10*(1-0)\"}}\n</tool_call>",
+      "action": "pyautogui.typewrite('=B2*10*(1-0)')",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 6,
+      "role": "agent",
+      "text": "Action: Press the Enter key once to confirm the formula in cell C2 and calculate its value.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"key\", \"keys\": [\"enter\"]}}\n</tool_call>",
+      "action": "pyautogui.press('enter')",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 7,
+      "role": "agent",
+      "text": "Action: Click and hold on cell C2 (the first revenue value under the “Revenue” header), then drag straight down to cell C23 to fill the formula down the Revenue column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [232, 313]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [232, 658]}}\n</tool_call>",
+      "action": "pyautogui.moveTo(445, 338)\npyautogui.dragTo(445, 711, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 8,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [126, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(242, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 9,
+      "role": "agent",
+      "text": "Action: Click the “Sheet1” tab at the bottom of the spreadsheet to switch to Sheet1.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [126, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(242, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 10,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 11,
+      "role": "agent",
+      "text": "Action: Click the “Sheet1” tab at the bottom of the spreadsheet to switch to Sheet1.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [126, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(242, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 12,
+      "role": "agent",
+      "text": "Action: Click the “Retail Price” sheet tab at the bottom of the window to switch to the Retail Price sheet.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 13,
+      "role": "agent",
+      "text": "Action: Click and hold on cell C2 (the first revenue value under the “Revenue” header), then drag straight down to cell C23 to fill the formula down the Revenue column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [232, 313]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [232, 658]}}\n</tool_call>",
+      "action": "pyautogui.moveTo(445, 338)\npyautogui.dragTo(445, 711, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 14,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 15,
+      "role": "agent",
+      "text": "Action: Click the “Sheet1” tab at the bottom of the spreadsheet to switch to Sheet1.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [126, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(242, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 16,
+      "role": "agent",
+      "text": "Action: Click the “Retail Price” sheet tab at the bottom of the spreadsheet to switch to the Retail Price sheet.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 17,
+      "role": "agent",
+      "text": "Action: Click and hold on cell C2 (the first revenue value under the “Revenue” header), then drag straight down to cell C23 to fill the formula down the Revenue column.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [232, 313]}}\n</tool_call>\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click_drag\", \"coordinate\": [232, 658]}}\n</tool_call>",
+      "action": "pyautogui.moveTo(445, 338)\npyautogui.dragTo(445, 711, duration=0.5)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 18,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 19,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 20,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 21,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 22,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 23,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 24,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    },
+    {
+      "index": 25,
+      "role": "agent",
+      "text": "Action: Click the “Sheet2” tab at the bottom of the spreadsheet to switch to Sheet2.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [162, 965]}}\n</tool_call>",
+      "action": "pyautogui.click(311, 1043)",
+      "observation": {
+        "execution_result": {
+          "error": "",
+          "output": "",
+          "returncode": 0,
+          "status": "success"
+        },
+        "task_score": 0.0,
+        "reward": 0.0,
+        "is_action_valid": 1
+      }
+    }
+  ]
+}

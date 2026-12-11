@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_0__librewriter__eval_8__0810415c",
+  "setting": "S1",
+  "iteration": "iter_0",
+  "task_id": "libreoffice_writer.0810415c-bde4-4443-9047-d5f70165a697",
+  "task_variant": "librewriter/eval_8/run=478c8340",
+  "task_goal": "Make the line spacing of first two paragraph into double line spacing",
+  "task_instruction": "Make the line spacing of first two paragraph into double line spacing",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_8",
+    "os_domain": "libreoffice_writer"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_0/eval_8/libreoffice_writer.0810415c-bde4-4443-9047-d5f70165a697/478c8340-e59f-45a4-ad0e-8594fe9c4043/478c8340-e59f-45a4-ad0e-8594fe9c4043.json"
+}

@@ -1,0 +1,189 @@
+{
+  "iteration": 3,
+  "agent": "stall_watchdog",
+  "import_path": "agents.stall_watchdog:AgentHarness",
+  "avg_pass_rate": 0.815,
+  "per_task": {
+    "break-filter-js-from-html": 1.0,
+    "build-cython-ext": 1.0,
+    "build-pmars": 1.0,
+    "cancel-async-tasks": 1.0,
+    "compile-compcert": 1.0,
+    "configure-git-webserver": 0.0,
+    "crack-7z-hash": 1.0,
+    "custom-memory-heap-crash": 1.0,
+    "db-wal-recovery": 0.5,
+    "extract-elf": 0.5,
+    "extract-moves-from-video": 0.0,
+    "filter-js-from-html": 0.0,
+    "financial-document-processor": 1.0,
+    "fix-code-vulnerability": 1.0,
+    "fix-git": 1.0,
+    "fix-ocaml-gc": 1.0,
+    "gcode-to-text": 0.5,
+    "git-leak-recovery": 1.0,
+    "git-multibranch": 1.0,
+    "headless-terminal": 1.0,
+    "merge-diff-arc-agi-task": 1.0,
+    "nginx-request-logging": 1.0,
+    "openssl-selfsigned-cert": 1.0,
+    "password-recovery": 1.0,
+    "sanitize-git-repo": 0.5,
+    "sparql-university": 1.0,
+    "vulnerable-secret": 1.0
+  },
+  "hypothesis": "Long-horizon trials die from a *stall*, not capability: the model spends dozens of consecutive turns only waiting (empty keystrokes) or re-reading the same output, never producing the required deliverable, so the trial exhausts its step budget with the expected output file never written. The clearest instance is the 0/2 video-extraction task where one trial ran 230 steps with 105 all-wait turns and never wrote the output file, and the other 203 steps without writing it either. A general stall watchdog -- count consecutive no-progress turns (turns that type no keystrokes), reset on any real command, and once the count hits a calibrated threshold inject a corrective nudge telling the model to break the loop and produce the deliverable -- converts these dead trials into live attempts without touching any passing trial. Falsifiable: if the nudged trials still fail to produce the output, the candidate scores no better than robust_toolcall_recovery (floor 0); if the model, once prompted, actually writes the deliverable (as its passing sibling behavior on other tasks shows it can), the candidate beats robust_toolcall_recovery.",
+  "changes": "Base on agents/robust_toolcall_recovery.py (the current best at 79.6%). ONE mechanism: a stall watchdog. (1) New module constant STALL_NO_PROGRESS_THRESHOLD=10, calibrated so the longest healthy all-wait streak in passing trials (8, from the longest passing task) stays below it while the pathological wait loops in failing long-horizon trials (14-20) trip it. (2) New instance state self._stall_no_progress_count initialized in __init__. (3) New _stall_watchdog_update(commands): a turn makes progress iff it types at least one non-empty keystroke; progress resets the counter, no-progress increments it, and once the counter reaches the threshold it returns a nudge (and on every subsequent no-progress turn). (4) New _stall_nudge(): a general corrective message -- check whether the required deliverable is already on disk, call task_complete if so, otherwise take ONE concrete action to produce it, and check long-running command progress with a single command instead of repeated empty waits. (5) Hook: in the commands path of _run_agent_loop, call the watchdog after _execute_commands and prepend the nudge to the observation on the non-completion path. No changes to _execute_commands, the prompt template, parsing, or the completion-confirmation flow. The nudge is pure text prepended to the observation, so it cannot crash a trial and only ever fires after 10 consecutive no-progress turns, leaving all calibrated passing behavior byte-identical.",
+  "delta": 0.0,
+  "outcome": "81.5% (+0.0%)",
+  "timing_s": {
+    "propose": 642.7,
+    "bench": 11816.3
+  },
+  "rollout_metrics": {
+    "n_trials": 54,
+    "total_cost_usd": null,
+    "mean_cost_usd": null,
+    "total_input_tokens": 65663908,
+    "total_output_tokens": 3427797,
+    "total_cache_tokens": 0,
+    "mean_turns": 44.7,
+    "per_task": {
+      "break-filter-js-from-html": {
+        "mean_cost": null,
+        "mean_turns": 37.5,
+        "n_trials": 2
+      },
+      "build-cython-ext": {
+        "mean_cost": null,
+        "mean_turns": 100.5,
+        "n_trials": 2
+      },
+      "build-pmars": {
+        "mean_cost": null,
+        "mean_turns": 52.5,
+        "n_trials": 2
+      },
+      "cancel-async-tasks": {
+        "mean_cost": null,
+        "mean_turns": 24.5,
+        "n_trials": 2
+      },
+      "compile-compcert": {
+        "mean_cost": null,
+        "mean_turns": 156.5,
+        "n_trials": 2
+      },
+      "configure-git-webserver": {
+        "mean_cost": null,
+        "mean_turns": 25.5,
+        "n_trials": 2
+      },
+      "crack-7z-hash": {
+        "mean_cost": null,
+        "mean_turns": 25.5,
+        "n_trials": 2
+      },
+      "custom-memory-heap-crash": {
+        "mean_cost": null,
+        "mean_turns": 49.5,
+        "n_trials": 2
+      },
+      "db-wal-recovery": {
+        "mean_cost": null,
+        "mean_turns": 25.0,
+        "n_trials": 2
+      },
+      "extract-elf": {
+        "mean_cost": null,
+        "mean_turns": 19.0,
+        "n_trials": 2
+      },
+      "extract-moves-from-video": {
+        "mean_cost": null,
+        "mean_turns": 187.5,
+        "n_trials": 2
+      },
+      "filter-js-from-html": {
+        "mean_cost": null,
+        "mean_turns": 34.5,
+        "n_trials": 2
+      },
+      "financial-document-processor": {
+        "mean_cost": null,
+        "mean_turns": 32.0,
+        "n_trials": 2
+      },
+      "fix-code-vulnerability": {
+        "mean_cost": null,
+        "mean_turns": 20.0,
+        "n_trials": 2
+      },
+      "fix-git": {
+        "mean_cost": null,
+        "mean_turns": 36.0,
+        "n_trials": 2
+      },
+      "fix-ocaml-gc": {
+        "mean_cost": null,
+        "mean_turns": 91.0,
+        "n_trials": 2
+      },
+      "gcode-to-text": {
+        "mean_cost": null,
+        "mean_turns": 53.5,
+        "n_trials": 2
+      },
+      "git-leak-recovery": {
+        "mean_cost": null,
+        "mean_turns": 10.0,
+        "n_trials": 2
+      },
+      "git-multibranch": {
+        "mean_cost": null,
+        "mean_turns": 23.0,
+        "n_trials": 2
+      },
+      "headless-terminal": {
+        "mean_cost": null,
+        "mean_turns": 24.0,
+        "n_trials": 2
+      },
+      "merge-diff-arc-agi-task": {
+        "mean_cost": null,
+        "mean_turns": 19.0,
+        "n_trials": 2
+      },
+      "nginx-request-logging": {
+        "mean_cost": null,
+        "mean_turns": 18.0,
+        "n_trials": 2
+      },
+      "openssl-selfsigned-cert": {
+        "mean_cost": null,
+        "mean_turns": 10.5,
+        "n_trials": 2
+      },
+      "password-recovery": {
+        "mean_cost": null,
+        "mean_turns": 33.0,
+        "n_trials": 2
+      },
+      "sanitize-git-repo": {
+        "mean_cost": null,
+        "mean_turns": 59.0,
+        "n_trials": 2
+      },
+      "sparql-university": {
+        "mean_cost": null,
+        "mean_turns": 23.5,
+        "n_trials": 2
+      },
+      "vulnerable-secret": {
+        "mean_cost": null,
+        "mean_turns": 17.5,
+        "n_trials": 2
+      }
+    }
+  }
+}

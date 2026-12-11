@@ -1,0 +1,43 @@
+{
+  "setting": "S2",
+  "run": "selfhosted-20260915_155724",
+  "iteration": "iter_3_stall_watchdog",
+  "harness": "stall_watchdog",
+  "is_baseline": false,
+  "n_trajectories": 20,
+  "trajectory_ids": [
+    "iter_3_stall_watchdog__break-filter-js-from-html",
+    "iter_3_stall_watchdog__cancel-async-tasks",
+    "iter_3_stall_watchdog__compile-compcert",
+    "iter_3_stall_watchdog__configure-git-webserver",
+    "iter_3_stall_watchdog__crack-7z-hash",
+    "iter_3_stall_watchdog__custom-memory-heap-crash",
+    "iter_3_stall_watchdog__db-wal-recovery",
+    "iter_3_stall_watchdog__extract-elf",
+    "iter_3_stall_watchdog__extract-moves-from-video",
+    "iter_3_stall_watchdog__filter-js-from-html",
+    "iter_3_stall_watchdog__financial-document-processor",
+    "iter_3_stall_watchdog__fix-git",
+    "iter_3_stall_watchdog__fix-ocaml-gc",
+    "iter_3_stall_watchdog__gcode-to-text",
+    "iter_3_stall_watchdog__git-leak-recovery",
+    "iter_3_stall_watchdog__headless-terminal",
+    "iter_3_stall_watchdog__merge-diff-arc-agi-task",
+    "iter_3_stall_watchdog__sanitize-git-repo",
+    "iter_3_stall_watchdog__sparql-university",
+    "iter_3_stall_watchdog__vulnerable-secret"
+  ],
+  "locus_dir": "locus/",
+  "locus_kind": "agent scaffold source code (+ prompt template)",
+  "artifact_provenance": {
+    "stall_watchdog.py": "run_snapshot",
+    "parents/baseline_kira.py": "run_snapshot",
+    "parents/baseline_terminus2.py": "run_snapshot",
+    "parents/robust_toolcall_recovery.py": "run_snapshot"
+  },
+  "avg_pass_rate_reported": 0.815,
+  "delta_vs_frontier": 0.0,
+  "outcome": "81.5% (+0.0%)",
+  "mean_reward_over_sampled_20": 0.7,
+  "reported_outcome_disagrees_with_rollouts": false
+}

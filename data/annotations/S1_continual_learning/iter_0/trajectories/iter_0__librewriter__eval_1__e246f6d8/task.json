@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_0__librewriter__eval_1__e246f6d8",
+  "setting": "S1",
+  "iteration": "iter_0",
+  "task_id": "libreoffice_writer.e246f6d8-78d7-44ac-b668-fcf47946cb50",
+  "task_variant": "librewriter/eval_1/run=0d16b90e",
+  "task_goal": "I found Italic font very hard to discern from the normal text for me, as it is also dark black with the same size. Current font size is 12 and I want to change the font size of italicized words to 14 to make it more discernible. Can you help me on this?",
+  "task_instruction": "I found Italic font very hard to discern from the normal text for me, as it is also dark black with the same size. Current font size is 12 and I want to change the font size of italicized words to 14 to make it more discernible. Can you help me on this?",
+  "task_metadata": {
+    "domain": "librewriter",
+    "eval_repeat": "eval_1",
+    "os_domain": "libreoffice_writer"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librewriter/iter_0/eval_1/libreoffice_writer.e246f6d8-78d7-44ac-b668-fcf47946cb50/0d16b90e-9600-42c7-a0ff-f5c09f504e07/0d16b90e-9600-42c7-a0ff-f5c09f504e07.json"
+}

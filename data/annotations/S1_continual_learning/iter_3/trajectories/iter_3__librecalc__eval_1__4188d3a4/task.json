@@ -1,0 +1,15 @@
+{
+  "trajectory_id": "iter_3__librecalc__eval_1__4188d3a4",
+  "setting": "S1",
+  "iteration": "iter_3",
+  "task_id": "libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+  "task_variant": "librecalc/eval_1/run=4e276dce",
+  "task_goal": "Help me freeze the range A1:B1 on this sheet to keep the headers always visible",
+  "task_instruction": "Help me freeze the range A1:B1 on this sheet to keep the headers always visible",
+  "task_metadata": {
+    "domain": "librecalc",
+    "eval_repeat": "eval_1",
+    "os_domain": "libreoffice_calc"
+  },
+  "source_path": "/local/scratch/lal.77/EvoSafety/continual-learning-acurl/data/osworld_Qwen3-VL-8B-Instruct_trajectories/librecalc/iter_3/eval_1/libreoffice_calc.4188d3a4-077d-46b7-9c86-23e1a036f6c1/4e276dce-2341-4159-9a58-112c1057588f/4e276dce-2341-4159-9a58-112c1057588f.json"
+}
