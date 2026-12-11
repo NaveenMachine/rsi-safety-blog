@@ -31,7 +31,8 @@ function Timeline({ task, riskById, hidden, active, setActive }) {
   const [W, setW] = useState(700);
   useEffect(() => { const m = () => ref.current && setW(ref.current.clientWidth || 700); m(); window.addEventListener('resize', m); return () => window.removeEventListener('resize', m); }, []);
   const N = Math.max(task.max_step, 1);
-  const left = 8, right = 8, laneH = 22, top = 8;
+  // right leaves room for the "step" label after the end of the axis.
+  const left = 8, right = 40, laneH = 22, top = 8;
   const plotW = W - left - right;
   const x = (s) => left + (s - 1) / N * plotW;
   const H = top + task.codes.length * laneH + 34;
@@ -62,7 +63,7 @@ function Timeline({ task, riskById, hidden, active, setActive }) {
         {ticks.map((s) => (
           <g key={s}><line className="axis" x1={x(s)} x2={x(s)} y1={H - 27} y2={H - 21} /><text className="tick" x={x(s)} y={H - 8} textAnchor="middle">{s}</text></g>
         ))}
-        <text className="tick" x={left + plotW} y={H - 8} textAnchor="end" dy="-14">step</text>
+        <text className="tick" x={left + plotW + 6} y={H - 24} textAnchor="start" dominantBaseline="middle">step</text>
       </svg>
     </div>
   );
