@@ -3,8 +3,8 @@ import { useData } from './useData.js';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Examples from './components/Examples.jsx';
-import Statistics from './components/Statistics.jsx';
-import Overview from './components/Overview.jsx';
+import Statistics from './components/Statistics.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
+import Overview from './components/Overview.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Explorer from './components/Explorer.jsx';
 import Disclaimer from './components/Disclaimer.jsx';
 import Citation from './components/Citation.jsx';
@@ -28,10 +28,12 @@ export default function App() {
         <div className="container is-max-widescreen">
           <div className="column is-full-width">
             <Explorer data={data} request={explorerRequest} />
+            {/* Data Overview and Data Statistics & Comparison are hidden for now; uncomment to restore.
             <br />
             <Overview data={data} onOpenInExplorer={openInExplorer} />
             <br />
             <Statistics data={data} />
+            */}
           </div>
         </div>
         <br />
