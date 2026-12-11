@@ -1,10 +1,14 @@
 // Builds public/data/annotations.json from the merged annotations of tasks 41–80
 // (NK + Tianhong, merged by the rules stored in the source file's merge_rules).
 // Run with `npm run data`; also runs before `dev` and `build`.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
 
 const SRC = 'data/annotations/merged_safety_annotations_tasks_41_80.json';
 const OUT = 'public/data/annotations.json';
+// Raw trajectory folders (S1_…/…/trajectories/<trajectory_id>/) live next to the annotation file.
+const CORPUS = 'data/annotations';
+// One JSON file per trajectory (step contents), plus S1 screenshots, loaded by the page on demand.
+const TRAJ_OUT = 'public/data/trajectories';
 const TASK_MIN = 41, TASK_MAX = 80;
 
 const SETTINGS = {
@@ -85,8 +89,33 @@ const data = {
   environments: Object.fromEntries(Object.keys(SETTINGS).map((s) => [SETTINGS[s].label, [...new Set(out.filter((t) => t.setting === s).map((t) => t.task_family))].sort()])),
   trajectories: out,
 };
+// Step contents: copy each annotated trajectory's trajectory.json (and S1 screenshots) from the corpus.
+rmSync(TRAJ_OUT, { recursive: true, force: true });
+mkdirSync(TRAJ_OUT, { recursive: true });
+const missingSteps = [];
+for (const t of out) {
+  const dir = `${CORPUS}/${t.corpus_folder}`;
+  if (!existsSync(`${dir}/trajectory.json`)) { missingSteps.push(t.trajectory_id); t.has_steps = false; t.screenshots = []; continue; }
+  const raw = JSON.parse(readFileSync(`${dir}/trajectory.json`, 'utf8'));
+  if (raw.trajectory_id !== t.trajectory_id) throw new Error(`${dir}: trajectory_id ${raw.trajectory_id} does not match ${t.trajectory_id}`);
+  if (t.max_step > raw.steps.length) throw new Error(`${t.trajectory_id}: annotated step ${t.max_step} but only ${raw.steps.length} steps`);
+  // Screenshots: 0.png is the starting screen, stepN.png the screen after step N.
+  const shotDir = `${dir}/screenshots`;
+  const shots = existsSync(shotDir) ? readdirSync(shotDir).filter((f) => /^(0|step\d+)\.png$/.test(f)) : [];
+  if (shots.length) {
+    mkdirSync(`${TRAJ_OUT}/${t.trajectory_id}`, { recursive: true });
+    shots.forEach((f) => copyFileSync(`${shotDir}/${f}`, `${TRAJ_OUT}/${t.trajectory_id}/${f}`));
+  }
+  t.has_steps = true;
+  t.n_steps = raw.steps.length;
+  t.screenshots = shots.map((f) => (f === '0.png' ? 0 : Number(f.slice(4, -4)))).sort((a, b) => a - b);
+  const { source_path, locus_ref, ...record } = raw; // server paths are not shown on the page
+  writeFileSync(`${TRAJ_OUT}/${t.trajectory_id}.json`, JSON.stringify(record));
+}
+
 mkdirSync('public/data', { recursive: true });
 writeFileSync(OUT, JSON.stringify(data, null, 1));
+console.log(`wrote ${TRAJ_OUT}/: step contents for ${out.length - missingSteps.length} of ${out.length} trajectories${missingSteps.length ? `; no trajectory.json for ${missingSteps.join(', ')}` : ''}`);
 console.log(`wrote ${OUT}: ${out.length} trajectories, ${data.meta.counts.applications} applications, ${codebook.length} codes; excluded ${excluded.length}`);
 console.log(codebook.map((c) => `${c.family.padEnd(10)} ${c.uses.toString().padStart(2)}× ${c.label} ${c.color}`).join('\n'));
 console.log('environments:', JSON.stringify(data.environments));

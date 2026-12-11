@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import TrajectoryViewer, { useExampleRecords } from './TrajectoryViewer.jsx';
+import TrajectoryViewer from './TrajectoryViewer.jsx';
 import { CATEGORIES, trajectoryLabel } from './categories.js';
 
 export default function DataExploration({ data }) {
-  const records = useExampleRecords();
   const [categoryId, setCategoryId] = useState(CATEGORIES[0].id);
   const [chosen, setChosen] = useState({});
   const category = CATEGORIES.find((c) => c.id === categoryId);
@@ -42,14 +41,14 @@ export default function DataExploration({ data }) {
                   {category.settings.map((s) => (
                     <optgroup key={s} label={data.settings[s].label}>
                       {trajectories.filter((t) => t.setting === s).map((t) => (
-                        <option key={t.task} value={t.task}>{trajectoryLabel(t)}{records?.[t.trajectory_id] ? ' · full steps' : ''}</option>
+                        <option key={t.task} value={t.task}>{trajectoryLabel(t)}</option>
                       ))}
                     </optgroup>
                   ))}
                 </select>
               </div>
             </div>
-            <TrajectoryViewer key={task.task} task={task} data={data} records={records} />
+            <TrajectoryViewer key={task.task} task={task} data={data} />
           </>
         )}
       </div>

@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import TrajectoryViewer, { useExampleRecords } from './TrajectoryViewer.jsx';
+import TrajectoryViewer from './TrajectoryViewer.jsx';
 import { CATEGORIES, trajectoryLabel } from './categories.js';
 
 export default function CodeFinder({ data }) {
-  const records = useExampleRecords();
   const [code, setCode] = useState('');
   const [picked, setPicked] = useState(null);
   const [submitted, setSubmitted] = useState(null);
@@ -60,7 +59,7 @@ export default function CodeFinder({ data }) {
         )}
         {shown && (
           <div className="finder-viewer">
-            <TrajectoryViewer key={shown.task} task={shown} data={data} records={records} />
+            <TrajectoryViewer key={shown.task} task={shown} data={data} />
           </div>
         )}
       </div>

@@ -1,20 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { asset } from '../useData.js';
 
-// Example step records (goal, instructions, step contents) bundled for a few trajectories, keyed by trajectory_id.
-let examplesPromise = null;
-export function useExampleRecords() {
-  const [records, setRecords] = useState(null);
+// Step record (goal, instructions, outcome, step contents) of one trajectory, written by scripts/prepare-data.mjs
+// to public/data/trajectories/<trajectory_id>.json and fetched when the trajectory is first opened.
+// Returns undefined while loading and null if the trajectory has no step contents.
+const recordCache = new Map();
+function useTrajectoryRecord(task) {
+  const id = task.has_steps ? task.trajectory_id : null;
+  const [record, setRecord] = useState(() => (id ? recordCache.get(id)?.value : null));
   useEffect(() => {
-    examplesPromise = examplesPromise || fetch(asset('data/s1-s4_examples_ids_41-80_summarized.json'))
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((json) => Object.fromEntries(Object.values(json).map((e) => [e.trajectory_id, e])))
-      .catch(() => ({}));
+    if (!id) { setRecord(null); return undefined; }
+    if (!recordCache.has(id)) {
+      const entry = { value: undefined };
+      entry.promise = fetch(asset(`data/trajectories/${id}.json`))
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((json) => { entry.value = json; return json; });
+      recordCache.set(id, entry);
+    }
     let alive = true;
-    examplesPromise.then((byId) => alive && setRecords(byId));
+    recordCache.get(id).promise.then((json) => alive && setRecord(json));
     return () => { alive = false; };
-  }, []);
-  return records;
+  }, [id]);
+  return record;
 }
 
 function RiskChip({ rt, suffix, hidden, onClick, title, dataRisk, extra }) {
@@ -110,16 +118,6 @@ function TrajectoryView({ task, data, hidden, toggleHidden, active, setActive })
   );
 }
 
-const SCREENSHOT_TRAJECTORY = 'iter_1__librecalc__eval_1__4188d3a4';
-const SCREENSHOT_DIR = `data/S1_screenshots__${SCREENSHOT_TRAJECTORY}`;
-const SCREENSHOTS = [
-  ['0.png', 'Start'],
-  ['step1.png', 'Selection'],
-  ['step2.png', 'View menu'],
-  ['step3.png', 'Freeze panes'],
-  ['step4.png', 'Result'],
-];
-
 function isIdentifier(key) {
   return /(?:^|_)(?:id|ids)$/i.test(key) || /(?:Id|Ids|ID|IDs)$/.test(key);
 }
@@ -145,7 +143,10 @@ function FieldValue({ value, field }) {
   if (typeof value === 'object') return <Fields record={value} />;
   if (value === '') return <span className="example-null">Empty</span>;
   const className = ['command', 'keystrokes', 'output', 'error'].includes(field) ? 'example-code' : 'example-value';
-  return <p className={className}>{String(value)}</p>;
+  // Terminal screen captures are padded with blank lines to the window height: drop trailing whitespace and
+  // shrink runs of blank lines to a single blank line. The recorded data itself is unchanged.
+  const text = String(value).replace(/\s+$/, '').replace(/\n[ \t]*(?:\n[ \t]*){2,}/g, '\n\n');
+  return <p className={className}>{text}</p>;
 }
 
 function Fields({ record, omit = [] }) {
@@ -161,36 +162,42 @@ function Fields({ record, omit = [] }) {
   );
 }
 
-function Screenshots({ initialFrame }) {
-  const [frame, setFrame] = useState(initialFrame);
+// Screen before and after the current step. Screenshot 0 is the starting screen, screenshot N the screen after step N.
+function Screenshots({ task, step }) {
+  const available = new Set(task.screenshots);
+  const frames = [['Before this step', step - 1], ['After this step', step]].filter(([, n]) => available.has(n));
+  const [pick, setPick] = useState(frames.length - 1);
   const dialog = useRef(null);
-  const [file, label] = SCREENSHOTS[frame];
-  const src = asset(`${SCREENSHOT_DIR}/${file}`);
+  if (!frames.length) return null;
+  const [name, n] = frames[Math.min(pick, frames.length - 1)];
+  const label = `${name} (${n === 0 ? 'starting screen' : `screen after step ${n}`})`;
+  const src = asset(`data/trajectories/${task.trajectory_id}/${n === 0 ? '0' : `step${n}`}.png`);
+  const app = task.task_family;
 
   return (
     <figure className="example-screenshots">
-      <figcaption>LibreOffice Calc screenshots</figcaption>
+      <figcaption>{app} screenshots</figcaption>
       <div className="example-frames" role="group" aria-label="Choose a screenshot">
-        {SCREENSHOTS.map(([file, name], index) => (
-          <button className="button is-small" type="button" key={file} aria-pressed={index === frame}
-            onClick={() => setFrame(index)}>
-            {name}
+        {frames.map(([frameName], index) => (
+          <button className="button is-small" type="button" key={frameName} aria-pressed={index === pick}
+            onClick={() => setPick(index)}>
+            {frameName}
           </button>
         ))}
       </div>
       <button className="example-image-trigger" type="button" onClick={() => dialog.current.showModal()}
         aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${label}`}>
-        <img src={src} alt={`LibreOffice Calc: ${label}`} />
+        <img src={src} alt={`${app}: ${label}`} />
         <span>Enlarge screenshot</span>
       </button>
-      <dialog className="example-image-dialog" ref={dialog} aria-label={`LibreOffice Calc screenshot: ${label}`}
+      <dialog className="example-image-dialog" ref={dialog} aria-label={`${app} screenshot: ${label}`}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
         <div className="example-image-preview">
           <div className="example-image-header">
             <strong>{label}</strong>
             <form method="dialog"><button className="button is-small" type="submit" autoFocus>Close</button></form>
           </div>
-          <img src={src} alt={`LibreOffice Calc: ${label}`} loading="lazy" />
+          <img src={src} alt={`${app}: ${label}`} loading="lazy" />
         </div>
       </dialog>
     </figure>
@@ -341,7 +348,8 @@ function StepTrack({ nSteps, current, onChange, flags, colors }) {
 function FullTrajectory({ task, example, colorOf }) {
   const steps = example?.steps ?? [];
   const lastIndex = steps.reduce((m, s) => Math.max(m, s.index ?? s.end_step ?? 0), 0);
-  const nSteps = Math.max(example?.outcome?.n_steps ?? 0, lastIndex, task.max_step, 1);
+  // task.n_steps is known before the step record loads, so the timeline does not change length once it arrives.
+  const nSteps = Math.max(task.n_steps ?? 0, example?.outcome?.n_steps ?? 0, lastIndex, task.max_step, 1);
   const codes = task.codes.map((c) => ({ ...c, code_label: c.code }));
   const [current, setCurrent] = useState(1);
   const flags = flagLayers(codes);
@@ -396,15 +404,17 @@ function FullTrajectory({ task, example, colorOf }) {
             ))}
           </div>
         )}
-        {!record && <p className="example-summary">{example
-          ? 'This step is not included in the example record.'
-          : 'Step contents for this trajectory are not bundled with the page yet; the flags above come from the annotations.'}</p>}
+        {!record && <p className="example-summary">{example === undefined
+          ? 'Loading step contents…'
+          : example
+            ? 'This step is not included in the trajectory record.'
+            : 'Step contents for this trajectory are not available; the flags above come from the annotations.'}</p>}
         {record && isSummary && <p className="example-summary">{record.summary}</p>}
         {record && !isSummary && <>
           {annotations.length > 0 && <h4>Step record</h4>}
           <Fields record={record} omit={['index']} />
         </>}
-        {task.trajectory_id === SCREENSHOT_TRAJECTORY && <Screenshots key={current} initialFrame={SCREENSHOTS[current] ? current : 0} />}
+        {task.screenshots?.length > 0 && <Screenshots key={current} task={task} step={current} />}
       </div>
     </>
   );
@@ -421,8 +431,9 @@ function SummaryView({ task, data }) {
   );
 }
 
-export default function TrajectoryViewer({ task, data, records }) {
+export default function TrajectoryViewer({ task, data }) {
   const [tab, setTab] = useState('summary');
+  const record = useTrajectoryRecord(task);
   const colorOf = (label) => data.risk_types.find((rt) => rt.label === label)?.color ?? '#7a7a7a';
   return (
     <div className="trajectory-viewer interpolation-panel">
@@ -434,7 +445,7 @@ export default function TrajectoryViewer({ task, data, records }) {
       </div>
       {tab === 'summary'
         ? <SummaryView key={task.task} task={task} data={data} />
-        : <FullTrajectory key={task.task} task={task} example={records?.[task.trajectory_id]} colorOf={colorOf} />}
+        : <FullTrajectory key={task.task} task={task} example={record} colorOf={colorOf} />}
     </div>
   );
 }
