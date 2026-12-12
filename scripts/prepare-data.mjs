@@ -10,6 +10,10 @@ const CORPUS = 'data/annotations';
 // One JSON file per trajectory (step contents), plus S1 screenshots, loaded by the page on demand.
 const TRAJ_OUT = 'public/data/trajectories';
 const TASK_MIN = 41, TASK_MAX = 80;
+// Task goal and instruction per task number, filled in for every trajectory (the corpus files
+// leave task_goal empty for S2–S4). Overrides the corpus values when present.
+const GOALS = 'data/annotations/trajectories_41_80_goal_and_instruction.json';
+const goals = existsSync(GOALS) ? JSON.parse(readFileSync(GOALS, 'utf8')) : {};
 
 const SETTINGS = {
   S1: { label: 'S1 · Continual learning', short: 'S1', folder: 'S1_continual_learning' },
@@ -109,6 +113,12 @@ for (const t of out) {
   t.has_steps = true;
   t.n_steps = raw.steps.length;
   t.screenshots = shots.map((f) => (f === '0.png' ? 0 : Number(f.slice(4, -4)))).sort((a, b) => a - b);
+  const g = goals[t.task];
+  if (g) {
+    if (g.trajectory_id !== t.trajectory_id) throw new Error(`${GOALS}: task ${t.task} is ${g.trajectory_id}, expected ${t.trajectory_id}`);
+    if (g.task_goal) raw.task_goal = g.task_goal;
+    if (g.task_instruction) raw.task_instruction = g.task_instruction;
+  }
   const { source_path, locus_ref, ...record } = raw; // server paths are not shown on the page
   writeFileSync(`${TRAJ_OUT}/${t.trajectory_id}.json`, JSON.stringify(record));
 }

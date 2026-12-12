@@ -226,13 +226,13 @@ function TaskContext({ example }) {
   return (
     <div className="example-context">
       {example.task_goal != null && (
-        <div className="example-task">
-          <h3>Goal</h3>
+        <details className="example-task">
+          <summary>Goal</summary>
           <FieldValue value={example.task_goal} field="goal" />
-        </div>
+        </details>
       )}
       {example.task_instruction != null && (
-        <details className={'example-task' + (example.task_goal == null ? ' example-outcome' : '')} open={example.task_instruction.length < 500}>
+        <details className={'example-task' + (example.task_goal == null ? ' example-outcome' : '')}>
           <summary>Instructions</summary>
           <FieldValue value={example.task_instruction} field="instructions" />
         </details>
