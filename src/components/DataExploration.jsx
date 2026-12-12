@@ -38,9 +38,8 @@ export default function DataExploration({ data }) {
   };
 
   return (
-    <section className="section data-exploration" aria-labelledby="exploration-title">
+    <section className="section data-exploration" aria-label="Data explorer">
       <div className="container is-max-widescreen">
-        <h2 className="title is-3" id="exploration-title">Data Exploration</h2>
         <p className="exploration-intro">Choose a category, then a trajectory, or filter by a code to list only the trajectories it was applied to.
           <b> Summary</b> shows where each code was applied; <b>Full trajectory</b> steps through the run with a slider.</p>
         <div className="example-settings exploration-categories" role="group" aria-label="Choose a category">

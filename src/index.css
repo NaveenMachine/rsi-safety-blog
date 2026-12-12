@@ -309,7 +309,10 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 
 /* ---- Data Exploration ---- */
 .data-exploration { color: #243447; }
-.exploration-intro { margin-bottom: 1rem; }
+.exploration-intro { margin: 1em 0 1rem; color: #4a4a4a; }
+/* The explorer follows the essay's closing "Data Explorer" paragraph directly, as its next paragraph. */
+.essays:not(.essay-references) { padding-bottom: 0; }
+.essays:not(.essay-references) + .data-exploration { padding-top: 0; }
 .exploration-categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .exploration-picker { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; margin: 1rem 0; }
 .exploration-field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; max-width: 100%; }
