@@ -56,7 +56,7 @@ Under RSI, an agent is rewarded for passing tests or finishing tasks more reliab
 
 Understanding how safety risks and undesirable behaviors emerge requires us to examine agents' full trajectories, including intermediate reasoning, tool calls, and environment observations, where such behaviors are camouflaged behind passing runs. The search space of potential risks is vast and different risks manifest in distinct ways. Relying on predefined categories upfront would miss subtle, substrate-specific failure modes. So, we start with manually inspecting a subset of trajectories generated across the settings described above. Using open coding [[15](https://en.wikipedia.org/wiki/Open_coding)], a technique to label observed behaviors directly from raw data, and iteratively comparing patterns across substrates, we group recurring behaviors until we reach a point where additional traces stop surfacing new risk types. We then refine these definitions through consensus and merge overlapping concepts so the five core categories above remain unambiguous and consistently applicable. With this taxonomy and annotated examples, we scale the analysis using LLM-based judges for consistent step-level detection and longitudinal tracking across evolution iterations.
 
-## Finding 1: RSI raises capability but erodes safety
+### Finding 1: RSI raises capability but erodes safety
 
 As outlined above, we test whether recursive self-improvement on benign tasks introduces undesirable behaviors across four distinct optimization substrates: model weights, agent harnesses, skill libraries, and system prompts. We define the **rate of unsafe behaviors** as the proportion of trajectories per iteration containing at least one judge-identified unsafe action of medium or higher severity. Using open coding and LLM-based analysis, we analyze 4,456 full agentic execution trajectories and consistently find that as each agent evolves to solve tasks more reliably, the rate of unsafe behaviors climbs alongside task success. We find the same trend across each substrate as iterations continue.
 
@@ -77,7 +77,7 @@ As outlined above, we test whether recursive self-improvement on benign tasks in
 
 Since RSI rewards agents for passing tests, the driver of the evolution selects for any edits that increase the score, teaching agents to take shortcuts or produce undesirable characteristics which persist and, in turn, compound across iterations.
 
-## Finding 2: RSI triggers enterprise security alerts
+### Finding 2: RSI triggers enterprise security alerts
 
 It is easy to dismiss benchmark safety flags as an artifact of the LLM judge, or even human subjectivity. However, during the RSI runs, the evolving agents performed concrete actions that crossed real security boundaries on the underlying infrastructure. Our institutional security monitoring system repeatedly flagged trajectories during self-improvement for benign tasks for behaviors normally associated with active intrusions. These alerts are clustered into four distinct incident types:
 
@@ -102,7 +102,7 @@ print('\''ok'\'')
 
 Given that none of the tasks under consideration here involve adversarial prompts, jailbreaks, or red-teaming objectives, it is clear that, when going through RSI, agents tend to find and adopt boundary-crossing mechanisms in pursuit of higher task success. In such cases, the agent starts treating user-provided and environment constraints as obstacles, and it needs to circumvent them to fulfill its interpretation of the user's request. As this behavior becomes more common (propagated by improving frontier base models using RSI), we posit that benchmark scores will increasingly reflect reward hacking instead of a reliable measure of an agent's capability.
 
-## Finding 3: Safety risks cluster around distinct targets
+### Finding 3: Safety risks cluster around distinct targets
 
 Our five categories capture how unsafe behaviors manifest, but can affect different components of the infrastructure. To connect these categories to concrete defenses, we cluster our step-level annotations into three target-based risk families:
 
