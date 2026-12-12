@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+  <rect width="720" height="240" fill="#f2f5f8" stroke="#c9d3dd"/>
+  <text x="360" y="112" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#516478" text-anchor="middle">Placeholder figure</text>
+  <text x="360" y="148" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#7a8a99" text-anchor="middle">content/images/example-figure.svg</text>
+</svg>

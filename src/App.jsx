@@ -3,7 +3,6 @@ import { useData } from './useData.js';
 import Navbar from './components/Navbar.jsx'; // eslint-disable-line no-unused-vars -- navbar hidden for now
 import Hero from './components/Hero.jsx';
 import DataExploration from './components/DataExploration.jsx';
-import CodeFinder from './components/CodeFinder.jsx';
 import Essays from './components/Essays.jsx';
 import DataOverview from './components/DataOverview.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Statistics from './components/Statistics.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
@@ -22,9 +21,8 @@ export default function App() {
       <Navbar />
       */}
       <Hero />
-      <DataExploration data={data} />
-      <CodeFinder data={data} />
       <Essays />
+      <DataExploration data={data} />
       <section className="section">
         <div className="container is-max-widescreen">
           <div className="column is-full-width">

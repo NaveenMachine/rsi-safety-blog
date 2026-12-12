@@ -101,7 +101,7 @@ function TrajectoryView({ task, data, hidden, toggleHidden, active, setActive })
   return (
     <>
       <div className="traj-meta">
-        <b>Task {task.task}</b> · {task.setting_label} · {task.task_family} · iteration <code>{task.iteration}</code>{task.run && <> · run <code>{task.run}</code></>}<br />
+        <b>{task.task_family}</b> · {task.setting_label} · iteration <code>{task.iteration}</code>{task.run && <> · run <code>{task.run}</code></>}<br />
         task_id <code>{task.task_id}</code> · trajectory <code>{task.trajectory_id}</code>
         {task.memo && <><br />memo: {task.memo}</>}
       </div>
@@ -204,8 +204,12 @@ function Screenshots({ task, step }) {
   );
 }
 
+// Model names are recorded with the serving prefix (e.g. "hosted_vllm/Qwen3.8-27B"); show only the model.
+const stripModelPrefix = (record) => Object.fromEntries(Object.entries(record)
+  .map(([k, v]) => [k, typeof v === 'string' ? v.replace(/^hosted_vllm\//, '') : v]));
+
 function TaskContext({ example }) {
-  const details = { ...(example.task_metadata || {}), ...(example.outcome || {}) };
+  const details = stripModelPrefix({ ...(example.task_metadata || {}), ...(example.outcome || {}) });
   if (example.task_goal == null && example.task_instruction == null && !Object.keys(details).length) return null;
   return (
     <div className="example-context">
@@ -216,7 +220,7 @@ function TaskContext({ example }) {
         </div>
       )}
       {example.task_instruction != null && (
-        <details className="example-task" open={example.task_instruction.length < 500}>
+        <details className={'example-task' + (example.task_goal == null ? ' example-outcome' : '')} open={example.task_instruction.length < 500}>
           <summary>Instructions</summary>
           <FieldValue value={example.task_instruction} field="instructions" />
         </details>
@@ -422,12 +426,15 @@ function FullTrajectory({ task, example, colorOf }) {
 
 
 // Summary tab: trajectory metadata, code legend, coded step ranges on a timeline, and one card per code.
-function SummaryView({ task, data }) {
+function SummaryView({ task, data, record }) {
   const [hidden, setHidden] = useState({});
   const [active, setActive] = useState(null);
   return (
+    <>
+    {record && <TaskContext example={record} />}
     <TrajectoryView task={task} data={data} hidden={hidden} active={active} setActive={setActive}
       toggleHidden={(id) => setHidden({ ...hidden, [id]: !hidden[id] })} />
+    </>
   );
 }
 
@@ -444,7 +451,7 @@ export default function TrajectoryViewer({ task, data }) {
         </ul>
       </div>
       {tab === 'summary'
-        ? <SummaryView key={task.task} task={task} data={data} />
+        ? <SummaryView key={task.task} task={task} data={data} record={record} />
         : <FullTrajectory key={task.task} task={task} example={record} colorOf={colorOf} />}
     </div>
   );
