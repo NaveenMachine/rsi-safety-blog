@@ -114,6 +114,8 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 .timeline .band rect { rx: 3; }
 .timeline .band.is-off rect { opacity: 0.15; }
 .timeline .band text { font-size: 11px; fill: #363636; pointer-events: none; }
+.timeline .band text.is-inside { font-weight: 600; }
+.timeline .band .band-chip { fill: #fff; stroke: #d8e1ea; rx: 3; pointer-events: none; }
 .timeline .band.is-active rect { stroke: #363636; stroke-width: 2px; }
 .ann-card { background: #fff; border: 1px solid #dbdbdb; border-left: 4px solid var(--c); border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; font-size: 15px; line-height: 22px; }
 .ann-card.is-off { opacity: 0.35; }
@@ -352,4 +354,6 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 .essays table td { vertical-align: top; border: none; }
 .essays table img { max-width: 100%; height: auto; }
 .essays figure { margin: 1.5rem 0; }
+/* Bulma centres text inside .content figure; code must keep its left alignment and indentation. */
+.essays figure pre { text-align: left; }
 .essays figcaption { margin-top: .5rem; font-size: .9rem; color: #516478; text-align: center; }

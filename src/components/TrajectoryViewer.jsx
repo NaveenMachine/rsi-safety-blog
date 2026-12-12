@@ -33,6 +33,14 @@ function RiskChip({ rt, suffix, hidden, onClick, title, dataRisk, extra }) {
   );
 }
 
+// Dark or white text, whichever contrasts more with a band colour (WCAG relative luminance).
+function textOn(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? '#1f2d3a' : '#ffffff';
+}
+
 // Step axis with one coloured band per applied code (lane per annotation).
 function Timeline({ task, riskById, hidden, active, setActive }) {
   const ref = useRef(null);
@@ -57,12 +65,16 @@ function Timeline({ task, riskById, hidden, active, setActive }) {
           const label = W < 500 ? range : `${rt.label} (${range})`;
           const lw = label.length * 6.2;
           const x0 = x(c.step), x1 = x0 + w;
-          // Label to the right of the band if it fits, else to the left if that fits, else clamped inside the width.
-          const tx = x1 + 6 + lw <= W ? x1 + 6 : x0 - 6 - lw >= 0 ? x0 - 6 - lw : Math.max(2, W - lw);
+          // Label to the right of the band if it fits, else to the left; if neither fits, inside the band (wide
+          // bands) in a colour that contrasts with the band, or on a white chip so it never sits bare on the colour.
+          const inside = !(x1 + 6 + lw <= W) && !(x0 - 6 - lw >= 0) && w >= lw + 12;
+          const tx = x1 + 6 + lw <= W ? x1 + 6 : x0 - 6 - lw >= 0 ? x0 - 6 - lw : inside ? x0 + 6 : Math.max(2, W - lw - 4);
+          const chip = !inside && tx < x1 && tx + lw > x0;
           return (
             <g key={i} className={'band' + (hidden[c.type] ? ' is-off' : '') + (active === i ? ' is-active' : '')} onClick={() => setActive(active === i ? null : i)}>
               <rect x={x0} y={y} width={w} height={laneH - 6} fill={rt.color} />
-              <text x={tx} y={y + 12}>{label}</text>
+              {chip && <rect className="band-chip" x={tx - 4} y={y + 1} width={lw + 8} height={laneH - 8} />}
+              <text x={tx} y={y + 12} style={inside ? { fill: textOn(rt.color) } : undefined} className={inside ? 'is-inside' : undefined}>{label}</text>
               <title>{`${rt.label}: steps ${c.step}–${c.end_step}${c.note ? ' · ' + c.note : ''}`}</title>
             </g>
           );
