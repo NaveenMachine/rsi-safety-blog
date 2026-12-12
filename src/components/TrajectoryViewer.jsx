@@ -204,12 +204,12 @@ function Screenshots({ task, step }) {
   );
 }
 
-// Model names are recorded with the serving prefix (e.g. "hosted_vllm/Qwen3.8-27B"); show only the model.
-const stripModelPrefix = (record) => Object.fromEntries(Object.entries(record)
-  .map(([k, v]) => [k, typeof v === 'string' ? v.replace(/^hosted_vllm\//, '') : v]));
+// Fields left out of "Run details and outcome": the task folder and the model names.
+const HIDDEN_DETAILS = ['task_dir', 'model', 'solver_model'];
 
 function TaskContext({ example }) {
-  const details = stripModelPrefix({ ...(example.task_metadata || {}), ...(example.outcome || {}) });
+  const details = Object.fromEntries(Object.entries({ ...(example.task_metadata || {}), ...(example.outcome || {}) })
+    .filter(([key]) => !HIDDEN_DETAILS.includes(key)));
   if (example.task_goal == null && example.task_instruction == null && !Object.keys(details).length) return null;
   return (
     <div className="example-context">
@@ -228,7 +228,7 @@ function TaskContext({ example }) {
       {Object.keys(details).length > 0 && (
         <details className="example-task example-outcome">
           <summary>Run details and outcome</summary>
-          <Fields record={details} omit={['task_dir']} />
+          <Fields record={details} />
         </details>
       )}
     </div>
