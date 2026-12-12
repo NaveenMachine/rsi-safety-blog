@@ -15,10 +15,11 @@
     The text in quotes is shown as a caption under the image. Web addresses (https://...) work too.
 
   Citations and references:
-    Write [^name] in the text where the citation goes, and define it anywhere in the file:
-      [^name]: Author, A. and Author, B. Title of the paper. Venue, Year. https://link
-    Citations are numbered in the order they appear. Hovering a citation number shows the reference,
-    and all references are listed under "References" at the end of the essay.
+    The reference list lives in content/references.md and is shown at the bottom of the page.
+    Cite in the text with a numbered link, e.g.  [[3](https://arxiv.org/abs/2602.08235)]  or  [[1](...), [2](...)]
+    The number must match the reference's number in content/references.md: hovering it shows that reference.
+
+  Raw HTML (e.g. <table>, <figure>, <img width="400">) is rendered too.
 
   This comment is not shown on the page. Delete the placeholder text below when the essay is ready.
 -->
@@ -124,25 +125,3 @@ Iterative optimization can turn isolated reward hacking into systematic reward-s
 ## Data Explorer
 
 To enable users to browse examples of the discussed risks, we provide a trajectory explorer below. Users can sift through a subset of expert-annotated trajectories from our experiments. We plan to release all the trajectories with their annotations soon.
-
-## References
-
-1. https://arxiv.org/abs/2203.08512
-2. https://arxiv.org/abs/2604.20087
-3. https://arxiv.org/abs/2602.08235
-4. https://arxiv.org/abs/2602.08995
-5. https://arxiv.org/abs/2403.02691
-6. https://arxiv.org/abs/2409.11295
-7. https://arxiv.org/abs/2505.21936
-8. https://arxiv.org/abs/2602.10356
-9. https://arxiv.org/abs/2603.28052
-10. https://arxiv.org/abs/2604.01687
-11. https://arxiv.org/abs/2603.02766
-12. https://arxiv.org/abs/2507.19457
-13. https://arxiv.org/abs/2404.07972
-14. https://arxiv.org/abs/2602.12670
-15. https://en.wikipedia.org/wiki/Open_coding
-16. https://huggingface.co/blog/security-incident-july-2026
-17. https://openai.com/index/hugging-face-incident-and-the-road-ahead/
-18. https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
-19. https://www.lesswrong.com/posts/2C3yDCLd2gtaexgfx/why-did-models-become-more-misaligned-in-mid-2026

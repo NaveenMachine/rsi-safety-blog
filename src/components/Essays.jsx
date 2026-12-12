@@ -1,9 +1,11 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
 import { asset } from '../useData.js';
 // Vite's ?raw import bundles the file's text at build time; edits to the .md file reload the page in dev.
 import essays from '../../content/essays.md?raw';
+import referencesText from '../../content/references.md?raw';
 
 // Images placed under content/ are bundled by Vite; this maps their paths (relative to content/) to URLs.
 const contentImages = Object.fromEntries(Object.entries(
@@ -17,25 +19,24 @@ function imageUrl(src = '') {
   return contentImages[path] ?? asset(path);
 }
 
-// Footnote definitions ("[^id]: text", with indented continuation lines), keyed the way remark-gfm builds
-// footnote links: lower case and URI-encoded.
-function footnoteDefinitions(text) {
-  const notes = {};
-  const lines = text.split('\n');
-  lines.forEach((line, i) => {
-    const m = line.match(/^\[\^([^\]]+)\]:\s?(.*)$/);
-    if (!m) return;
-    let body = m[2];
-    for (let j = i + 1; j < lines.length && /^( {2,}|\t)\S/.test(lines[j]); j += 1) body += ` ${lines[j].trim()}`;
-    notes[encodeURIComponent(m[1].toLowerCase())] = body;
-  });
-  return notes;
+// Reference list from content/references.md, keyed by number. Each entry is a "N. title [link]" line,
+// optionally followed by indented lines (authors, year, venue) that are shown on a second line.
+const references = {};
+stripComments(referencesText).split('\n').forEach((line) => {
+  const start = line.match(/^(\d+)\.\s+(.*)$/);
+  if (start) { references[start[1]] = { title: start[2].trim(), detail: '' }; return; }
+  const last = Object.values(references).pop();
+  if (last && /^\s+\S/.test(line)) last.detail = `${last.detail} ${line.trim()}`.trim();
+});
+
+function stripComments(md) {
+  return md.replace(/<!--[\s\S]*?-->/g, '').trim();
 }
 
 const inline = { p: ({ children }) => <>{children}</>, a: ({ node, ...props }) => <a target="_blank" rel="noreferrer" {...props} /> };
 
-// In-text citation: the footnote number, with the full reference shown on hover or keyboard focus.
-function Citation({ href, children, note, ...props }) {
+// In-text citation: the reference number, with the full reference shown on hover or keyboard focus.
+function Citation({ href, children, label, note, ...props }) {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
   const tip = useRef(null);
@@ -51,46 +52,50 @@ function Citation({ href, children, note, ...props }) {
     <span className="cite" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>
       <a href={href} {...props}>{children}</a>
-      {open && note && (
+      {open && (
         <span className="cite-tip" role="tooltip" ref={tip} style={{ '--shift': `${shift}px` }}>
-          <Markdown remarkPlugins={[remarkGfm]} components={inline}>{note}</Markdown>
+          <span className="cite-tip-label">{label}</span>
+          <ReferenceEntry entry={note} />
         </span>
       )}
     </span>
   );
 }
 
-function makeComponents(notes) {
-  return {
-    // Top-level "# " headings get the same look as the page's other section titles.
-    h1: ({ node, ...props }) => <h2 className="title is-3" {...props} />,
-    a: ({ node, href, children, ...props }) => {
-      if (node?.properties?.dataFootnoteRef !== undefined) {
-        const id = (href || '').replace(/^#user-content-fn-/, '');
-        return <Citation href={href} note={notes[id] ?? notes[encodeURIComponent(decodeURIComponent(id))]} {...props}>{children}</Citation>;
-      }
-      return <a href={href} {...(/^https?:/.test(href || '') ? { target: '_blank', rel: 'noreferrer' } : {})} {...props}>{children}</a>;
-    },
-    // Images may sit inside a paragraph, so the caption is a block-level span rather than a <figure>.
-    img: ({ node, src, alt, title }) => (
-      <span className="essay-figure">
-        <img src={imageUrl(src)} alt={alt || ''} loading="lazy" />
-        {title && <span className="essay-caption">{title}</span>}
-      </span>
-    ),
-  };
+// Title line, then authors, year and venue on a second line.
+function ReferenceEntry({ entry }) {
+  return (
+    <>
+      <span className="reference-title"><Markdown remarkPlugins={[remarkGfm]} components={inline}>{entry.title}</Markdown></span>
+      {entry.detail && <span className="reference-detail"><Markdown remarkPlugins={[remarkGfm]} components={inline}>{entry.detail}</Markdown></span>}
+    </>
+  );
 }
 
-// HTML comments (like the instructions at the top of the file) are left out of the page.
-const text = essays.replace(/<!--[\s\S]*?-->/g, '').trim();
-const components = makeComponents(footnoteDefinitions(text));
-const rehypeOptions = { footnoteLabel: 'References', footnoteLabelProperties: { className: ['title', 'is-3'] }, footnoteBackLabel: 'Back to the citation' };
+const external = (href) => (/^https?:/.test(href || '') ? { target: '_blank', rel: 'noreferrer' } : {});
+const textOf = (node) => (node?.children ?? []).map((c) => (c.type === 'text' ? c.value : textOf(c))).join('');
 
-// remark-gfm puts the reference list in a <section data-footnotes> at the end of the essay. The essay drops it,
-// and <EssayReferences> (placed at the bottom of the page) keeps only it, so citation links still jump to it.
-const isFootnotes = (n) => n.type === 'element' && n.tagName === 'section' && n.properties?.dataFootnotes !== undefined;
-const withoutReferences = () => (tree) => { tree.children = tree.children.filter((n) => !isFootnotes(n)); };
-const onlyReferences = () => (tree) => { tree.children = tree.children.filter(isFootnotes); };
+const components = {
+  // Top-level "# " headings get the same look as the page's other section titles.
+  h1: ({ node, ...props }) => <h2 className="title is-3" {...props} />,
+  // A link whose text is a reference number, like [3](https://...), is a citation of that reference.
+  a: ({ node, href, children, ...props }) => {
+    const n = textOf(node).trim();
+    if (/^\d+$/.test(n) && references[n]) {
+      return <Citation href={href} label={`Reference ${n}`} note={references[n]} {...external(href)} {...props}>{children}</Citation>;
+    }
+    return <a href={href} {...external(href)} {...props}>{children}</a>;
+  },
+  // Markdown images with a "title" get a caption below; images inside raw HTML keep their attributes (e.g. width).
+  img: ({ node, src, alt, title, ...props }) => (title ? (
+    <span className="essay-figure">
+      <img src={imageUrl(src)} alt={alt || ''} loading="lazy" {...props} />
+      <span className="essay-caption">{title}</span>
+    </span>
+  ) : <img src={imageUrl(src)} alt={alt || ''} loading="lazy" {...props} />),
+};
+
+const text = stripComments(essays);
 
 export default function Essays() {
   if (!text) return null;
@@ -98,25 +103,29 @@ export default function Essays() {
     <section className="section essays">
       <div className="container is-max-widescreen">
         <div className="content">
-          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[withoutReferences]} components={components} remarkRehypeOptions={rehypeOptions}>
-            {text}
-          </Markdown>
+          {/* rehype-raw renders HTML written in the Markdown, such as <table> and <figure>. */}
+          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={components}>{text}</Markdown>
         </div>
       </div>
     </section>
   );
 }
 
+// References section at the bottom of the page, from content/references.md.
 export function EssayReferences() {
-  if (!/^\[\^[^\]]+\]:/m.test(text)) return null;
+  const entries = Object.entries(references);
+  if (!entries.length) return null;
   return (
-    <section className="section essays essay-references">
+    <section className="section essays essay-references" aria-labelledby="references-title">
       <div className="container is-max-widescreen">
-        <div className="content">
-          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[onlyReferences]} components={components} remarkRehypeOptions={rehypeOptions}>
-            {text}
-          </Markdown>
-        </div>
+        <h2 className="title is-3" id="references-title">References</h2>
+        <ol className="references-list">
+          {entries.map(([n, entry]) => (
+            <li key={n} id={`ref-${n}`} value={n}>
+              <ReferenceEntry entry={entry} />
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
