@@ -3,7 +3,7 @@ import { useData } from './useData.js';
 import Navbar from './components/Navbar.jsx'; // eslint-disable-line no-unused-vars -- navbar hidden for now
 import Hero from './components/Hero.jsx';
 import DataExploration from './components/DataExploration.jsx';
-import Essays from './components/Essays.jsx';
+import Essays, { EssayReferences } from './components/Essays.jsx';
 import DataOverview from './components/DataOverview.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Statistics from './components/Statistics.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Overview from './components/Overview.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
@@ -45,6 +45,7 @@ export default function App() {
         <Citation />
       </section>
       <Authors />
+      <EssayReferences />
       <Footer />
     </>
   );

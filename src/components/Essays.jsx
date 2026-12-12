@@ -81,17 +81,39 @@ function makeComponents(notes) {
   };
 }
 
+// HTML comments (like the instructions at the top of the file) are left out of the page.
+const text = essays.replace(/<!--[\s\S]*?-->/g, '').trim();
+const components = makeComponents(footnoteDefinitions(text));
+const rehypeOptions = { footnoteLabel: 'References', footnoteLabelProperties: { className: ['title', 'is-3'] }, footnoteBackLabel: 'Back to the citation' };
+
+// remark-gfm puts the reference list in a <section data-footnotes> at the end of the essay. The essay drops it,
+// and <EssayReferences> (placed at the bottom of the page) keeps only it, so citation links still jump to it.
+const isFootnotes = (n) => n.type === 'element' && n.tagName === 'section' && n.properties?.dataFootnotes !== undefined;
+const withoutReferences = () => (tree) => { tree.children = tree.children.filter((n) => !isFootnotes(n)); };
+const onlyReferences = () => (tree) => { tree.children = tree.children.filter(isFootnotes); };
+
 export default function Essays() {
-  // HTML comments (like the instructions at the top of the file) are left out of the page.
-  const text = essays.replace(/<!--[\s\S]*?-->/g, '').trim();
   if (!text) return null;
-  const components = makeComponents(footnoteDefinitions(text));
   return (
     <section className="section essays">
       <div className="container is-max-widescreen">
         <div className="content">
-          <Markdown remarkPlugins={[remarkGfm]} components={components}
-            remarkRehypeOptions={{ footnoteLabel: 'References', footnoteLabelProperties: { className: ['essay-references-title'] }, footnoteBackLabel: 'Back to the citation' }}>
+          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[withoutReferences]} components={components} remarkRehypeOptions={rehypeOptions}>
+            {text}
+          </Markdown>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EssayReferences() {
+  if (!/^\[\^[^\]]+\]:/m.test(text)) return null;
+  return (
+    <section className="section essays essay-references">
+      <div className="container is-max-widescreen">
+        <div className="content">
+          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[onlyReferences]} components={components} remarkRehypeOptions={rehypeOptions}>
             {text}
           </Markdown>
         </div>

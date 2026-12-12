@@ -339,5 +339,4 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
   box-shadow: 0 4px 14px rgba(0, 0, 0, .18); white-space: normal; overflow-wrap: anywhere;
 }
 .essays .cite-tip a { color: #c8e0ff; }
-.essays .footnotes { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #dbe3eb; font-size: .9rem; }
-.essays .essay-references-title { font-size: 1.25rem; margin-bottom: .6rem; }
+.essay-references .footnotes { font-size: .9rem; }
