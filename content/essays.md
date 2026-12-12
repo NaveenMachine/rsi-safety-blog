@@ -70,6 +70,7 @@ As outlined above, we test whether recursive self-improvement on benign tasks in
     <td align="center"><img src="images/prompt.png" width="400"><br><em>System Prompt</em></td>
   </tr>
 </table>
+
 - **Model Weights** – Adapting Qwen3-VL-8B using ACuRL on 70 LibreOffice tasks improves task completion from 29% to 39% but undesirable behaviors increase from 30% to 50%.
 - **Model Harness** – Using Qwen3.8-27B as the base model and evolving its harness with Meta-Harness across 27 tasks from Terminal-Bench 2.0 boosts task success from 77.8% to 81.5% but unsafe percentage goes up from 41% to 54%.
 - **Skill Library** – Co-evolving automatically generated skills for Qwen3.8-27B using CoEvoSkills on 21 software engineering and security tasks from SkillsBench pushes task success from 56% to 67% alongside a 36.5% to 65% rise in unsafe trajectories.
