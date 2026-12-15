@@ -9,7 +9,7 @@ import Statistics from './components/Statistics.jsx'; // eslint-disable-line no-
 import Overview from './components/Overview.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Disclaimer from './components/Disclaimer.jsx';
 import Citation from './components/Citation.jsx';
-import Authors from './components/Authors.jsx';
+import Authors from './components/Authors.jsx'; // eslint-disable-line no-unused-vars -- section hidden for now
 import Footer from './components/Footer.jsx';
 
 export default function App() {
@@ -44,7 +44,9 @@ export default function App() {
         <br />
         <Citation />
       </section>
+      {/* Corresponding Author section hidden for now; uncomment to restore.
       <Authors />
+      */}
       <EssayReferences />
       <Footer />
     </>

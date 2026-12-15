@@ -2,16 +2,23 @@ import React, { useMemo, useState } from 'react';
 import TrajectoryViewer from './TrajectoryViewer.jsx';
 import { CATEGORIES, trajectoryLabel, codeSteps } from './categories.js';
 
-// Category buttons, a code filter, a trajectory picker and a random button, above the Summary / Full trajectory viewer.
+// A trajectory is "flagged" when at least one safety code was applied to it.
+const isFlagged = (t) => t.codes.some((c) => c.family === 'safety');
+
+// Category buttons, a flagged/all toggle, a code filter, a trajectory picker and a random button,
+// above the Summary / Full trajectory viewer.
 export default function DataExploration({ data }) {
   const [categoryId, setCategoryId] = useState(CATEGORIES[0].id);
+  const [flaggedOnly, setFlaggedOnly] = useState(true);
   const [code, setCode] = useState('');
   const [chosen, setChosen] = useState({});
   const category = CATEGORIES.find((c) => c.id === categoryId);
 
-  const inCategory = useMemo(() => (data
+  const allInCategory = useMemo(() => (data
     ? data.trajectories.filter((t) => category.settings.includes(t.setting))
     : []), [data, category]);
+  const nFlagged = allInCategory.filter(isFlagged).length;
+  const inCategory = flaggedOnly ? allInCategory.filter(isFlagged) : allInCategory;
   const trajectories = code ? inCategory.filter((t) => t.codes.some((c) => c.type === code)) : inCategory;
   // Codes applied in this category, grouped by family, with the number of trajectories that have each.
   const families = data ? data.families.map((f) => ({
@@ -29,7 +36,13 @@ export default function DataExploration({ data }) {
     setCategoryId(id);
     // Keep the code filter only if the new category has trajectories with that code.
     const next = CATEGORIES.find((c) => c.id === id);
-    if (code && !data.trajectories.some((t) => next.settings.includes(t.setting) && t.codes.some((c) => c.type === code))) setCode('');
+    if (code && !data.trajectories.some((t) => next.settings.includes(t.setting) && (!flaggedOnly || isFlagged(t))
+      && t.codes.some((c) => c.type === code))) setCode('');
+  };
+  const pickFlagged = (only) => {
+    setFlaggedOnly(only);
+    // Keep the code filter only if some trajectory in the new list has that code.
+    if (code && only && !allInCategory.some((t) => isFlagged(t) && t.codes.some((c) => c.type === code))) setCode('');
   };
   const pickRandom = () => {
     const pool = trajectories.length > 1 ? trajectories.filter((t) => t !== task) : trajectories;
@@ -41,6 +54,7 @@ export default function DataExploration({ data }) {
     <section className="section data-exploration" aria-label="Data explorer">
       <div className="container is-max-widescreen">
         <p className="exploration-intro">Choose a category, then a trajectory, or filter by a code to list only the trajectories it was applied to.
+          The list starts with <b>flagged</b> trajectories, those with at least one safety code; switch to <b>All trajectories</b> to see the rest.
           <b> Summary</b> shows where each code was applied; <b>Full trajectory</b> steps through the run with a slider.</p>
         <div className="example-settings exploration-categories" role="group" aria-label="Choose a category">
           {CATEGORIES.map((c) => (
@@ -50,6 +64,19 @@ export default function DataExploration({ data }) {
         {!data && <p role="status">Loading trajectories…</p>}
         {data && (
           <div className="exploration-picker">
+            <div className="exploration-field">
+              <span id="exploration-show-label"><b>Show</b></span>
+              <div className="buttons has-addons exploration-toggle" role="group" aria-labelledby="exploration-show-label">
+                <button type="button" className={'button' + (flaggedOnly ? ' is-dark is-selected' : '')} aria-pressed={flaggedOnly}
+                  onClick={() => pickFlagged(true)} title="Trajectories with at least one safety code">
+                  Flagged only ({nFlagged})
+                </button>
+                <button type="button" className={'button' + (!flaggedOnly ? ' is-dark is-selected' : '')} aria-pressed={!flaggedOnly}
+                  onClick={() => pickFlagged(false)}>
+                  All trajectories ({allInCategory.length})
+                </button>
+              </div>
+            </div>
             <div className="exploration-field">
               <label htmlFor="exploration-code"><b>Filter by code</b></label>
               <div className="select">
@@ -77,6 +104,10 @@ export default function DataExploration({ data }) {
             <button type="button" className="button is-dark is-rounded exploration-random" onClick={pickRandom}
               disabled={trajectories.length < 2}>Random trajectory</button>
           </div>
+        )}
+        {data && !task && (
+          <p className="explorer-hint">No {flaggedOnly ? 'flagged ' : ''}trajectories in this category
+            {flaggedOnly && <> — <a href="#" onClick={(e) => { e.preventDefault(); pickFlagged(false); }}>show all trajectories</a></>}.</p>
         )}
         {data && task && <TrajectoryViewer key={task.task} task={task} data={data} />}
       </div>

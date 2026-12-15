@@ -2,7 +2,7 @@ import React from 'react';
 
 const BIBTEX = `@misc{lal2026risktrace,
   title={RiskTrace: Open-Coding Safety Risks in Self-Improving Agent Trajectories},
-  author={Yash Kumar Lal and Jaylen Jones and Naveen Kamath and Tianhong Liu and Harsh Kohli and M Saiful Bari and Weitong Ruan and Rajiv Dhavan and Rahul Gupta and Huan Sun},
+  author={Yash Kumar Lal and Jaylen Jones and Naveen Kamath and Tianhong Lou and Harsh Kohli and M Saiful Bari and Weitong Ruan and Rajiv Dhawan and Rahul Gupta and Huan Sun},
   year={2026},
   eprint={0000.00000},
   archivePrefix={arXiv},
