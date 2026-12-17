@@ -44,8 +44,9 @@ function textOn(hex) {
 // Step axis with one coloured band per applied code (lane per annotation).
 function Timeline({ task, riskById, hidden, active, setActive }) {
   const ref = useRef(null);
-  const [W, setW] = useState(700);
-  useEffect(() => { const m = () => ref.current && setW(ref.current.clientWidth || 700); m(); window.addEventListener('resize', m); return () => window.removeEventListener('resize', m); }, []);
+  // Follow the box's actual width (not just window resizes): Safari can lay the box out wider on first render,
+  // which would draw the timeline too wide and scale its text down.
+  const W = Math.round(useElementWidth(ref, 700));
   const N = Math.max(task.max_step, 1);
   // right leaves room for the "step" label after the end of the axis.
   const left = 8, right = 40, laneH = 22, top = 8;

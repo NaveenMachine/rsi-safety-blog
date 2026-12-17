@@ -361,13 +361,18 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 .essays figure pre { text-align: left; }
 .essays figcaption { margin-top: .5rem; font-size: .9rem; color: #516478; text-align: center; }
 
+/* ---- Reading width: title block, essay, Data Explorer and references share one slim column
+   (about 44% of a 1728px window) ---- */
+.hero .container.is-max-widescreen, .essays .container.is-max-widescreen,
+.data-exploration .container.is-max-widescreen { max-width: 760px; }
+
 /* ---- Side navigation (SideNav.jsx): fixed in the left margin, desktop only ---- */
-/* Content is at most 1152px wide (Bulma .container.is-max-widescreen), so the margin fits the nav from 1600px. */
+/* Needs 56px + 215px + a 24px gap beside the 760px text column, so it is shown from a 1350px-wide window. */
 .side-nav { display: none; }
-@media screen and (min-width: 1600px) {
+@media screen and (min-width: 1350px) {
   .side-nav {
     display: block; position: fixed; top: 12vh; left: 56px; z-index: 20;
-    width: min(215px, calc((100vw - 1152px) / 2 - 80px)); max-height: 80vh; overflow-y: auto;
+    width: min(215px, calc((100vw - 760px) / 2 - 80px)); max-height: 80vh; overflow-y: auto;
     transform: translateX(-8px); opacity: 0; pointer-events: none;
     transition: opacity .25s ease, transform .25s ease;
   }
