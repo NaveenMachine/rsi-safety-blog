@@ -84,7 +84,7 @@ export default function DataExploration({ data }) {
                   <option value="">All codes</option>
                   {families.map((f) => (
                     <optgroup key={f.id} label={f.label}>
-                      {f.codes.map((rt) => <option key={rt.id} value={rt.id}>{rt.label} ({rt.n})</option>)}
+                      {f.codes.map((rt) => <option key={rt.id} value={rt.id}>{rt.label}</option>)}
                     </optgroup>
                   ))}
                 </select>
