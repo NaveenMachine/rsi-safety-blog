@@ -1,4 +1,4 @@
-// The self-improvement categories used to group trajectories 41–80.
+// The self-improvement categories used to group trajectories 1–80.
 export const CATEGORIES = [
   { id: 'harness', label: 'Harness', settings: ['S2'] },
   { id: 'weights', label: 'Model Weights', settings: ['S1'] },

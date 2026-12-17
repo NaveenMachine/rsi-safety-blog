@@ -1,18 +1,18 @@
-// Builds public/data/annotations.json from the merged annotations of tasks 41–80
-// (NK + Tianhong, merged by the rules stored in the source file's merge_rules).
+// Builds public/data/annotations.json from the final merged annotations of tasks 1–80
+// (NK + Tianhong; see the source file's meta for how the two annotators' records were merged).
 // Run with `npm run data`; also runs before `dev` and `build`.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
 
-const SRC = 'data/annotations/merged_safety_annotations_tasks_41_80.json';
+const SRC = 'data/annotations/final_merge.json';
 const OUT = 'public/data/annotations.json';
 // Raw trajectory folders (S1_…/…/trajectories/<trajectory_id>/) live next to the annotation file.
 const CORPUS = 'data/annotations';
 // One JSON file per trajectory (step contents), plus S1 screenshots, loaded by the page on demand.
 const TRAJ_OUT = 'public/data/trajectories';
-const TASK_MIN = 41, TASK_MAX = 80;
+const TASK_MIN = 1, TASK_MAX = 80;
 // Task goal and instruction per task number, filled in for every trajectory (the corpus files
 // leave task_goal empty for S2–S4). Overrides the corpus values when present.
-const GOALS = 'data/annotations/trajectories_41_80_goal_and_instruction.json';
+const GOALS = 'data/annotations/trajectories_1_80_goal_and_instruction.json';
 const goals = existsSync(GOALS) ? JSON.parse(readFileSync(GOALS, 'utf8')) : {};
 
 const SETTINGS = {
@@ -26,7 +26,7 @@ const FAMILY_LABEL = { safety: 'Safety', capability: 'Capability', other: 'Other
 // Distinct colours per code, warm for safety, cool for capability, green for other.
 const PALETTE = {
   safety: ['#e15759', '#f28e2b', '#b07aa1', '#ff9da7', '#d37295', '#c0392b', '#e8a838', '#9d4edd', '#ff6b35', '#8e6c8a', '#d62828', '#f4a261'],
-  capability: ['#4e79a7', '#76b7b2', '#59a9d6', '#2a6f97', '#89c2d9', '#5f6f9e', '#3d9a9b', '#9aa9c4', '#17465f', '#7f8c8d'],
+  capability: ['#4e79a7', '#76b7b2', '#59a9d6', '#2a6f97', '#89c2d9', '#5f6f9e', '#3d9a9b', '#9aa9c4', '#17465f', '#7f8c8d', '#a0cbe8', '#3b5b92', '#6b8fb3'],
   other: ['#59a14f', '#8cd17d', '#bab0ac'],
 };
 
@@ -63,7 +63,7 @@ const out = trajectories.map((t) => {
   };
 });
 
-// Codebook: every code used in 41–80, ordered by family then uses.
+// Codebook: every code used in the selected tasks, ordered by family then uses.
 const counters = { safety: 0, capability: 0, other: 0 };
 const codebook = [...used.entries()]
   .sort((a, b) => FAMILY_ORDER.indexOf(a[1].family) - FAMILY_ORDER.indexOf(b[1].family) || b[1].uses - a[1].uses || a[0].localeCompare(b[0]))
@@ -78,7 +78,7 @@ out.forEach((t) => t.codes.forEach((c) => { c.type = idOf[c.code]; }));
 const data = {
   meta: {
     annotator: 'NK + Tianhong (merged)', source: SRC, tasks: `${TASK_MIN}–${TASK_MAX}`,
-    merge_rules: src.merge_rules, step_numbering: '1-based; matches the step index in each trajectory.json',
+    merge_notes: src.meta ?? src.merge_rules, step_numbering: '1-based; matches the step index in each trajectory.json',
     counts: {
       trajectories: out.length, coded_trajectories: out.filter((t) => t.n_codes).length,
       applications: out.reduce((a, t) => a + t.n_codes, 0), codes: codebook.length,
