@@ -51,31 +51,63 @@ function Timeline({ task, riskById, hidden, active, setActive }) {
   const left = 8, right = 40, laneH = 22, top = 8;
   const plotW = W - left - right;
   const x = (s) => left + (s - 1) / N * plotW;
-  const H = top + task.codes.length * laneH + 34;
+  const charW = 6.2; // approximate width of one 11px character
+  const rangeOf = (c) => `${c.step}${c.end_step !== c.step ? '–' + c.end_step : ''}`;
+
+  // One lane per code, in order of first use. Annotations of the same code share the lane unless their steps
+  // overlap; an overlapping one moves to the next lane (tier) of that code that is free at those steps.
+  const lanes = [];
+  task.codes.map((c, i) => ({ c, i })).sort((a, b) => a.c.step - b.c.step || a.i - b.i).forEach(({ c, i }) => {
+    const lane = lanes.find((l) => l.type === c.type && l.items.every(({ c: o }) => o.end_step < c.step || o.step > c.end_step));
+    if (lane) lane.items.push({ c, i });
+    else lanes.push({ type: c.type, items: [{ c, i }] });
+  });
+  // Keep the tiers of one code next to each other.
+  const order = [...new Set(lanes.map((l) => l.type))];
+  lanes.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
+
+  const H = top + lanes.length * laneH + 34;
   const tickEvery = N > 60 ? 10 : N > 25 ? 5 : N > 12 ? 2 : 1;
   const ticks = []; for (let s = 1; s <= N; s += tickEvery) ticks.push(s); if (ticks[ticks.length - 1] !== N) ticks.push(N);
   return (
     <div ref={ref}>
       <svg className="timeline" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: H }}>
-        {task.codes.map((c, i) => {
-          const rt = riskById[c.type];
-          const y = top + i * laneH;
-          const w = Math.max(x(c.end_step + 1) - x(c.step), 6);
-          const range = `${c.step}${c.end_step !== c.step ? '–' + c.end_step : ''}`;
-          const label = W < 500 ? range : `${rt.label} (${range})`;
-          const lw = label.length * 6.2;
-          const x0 = x(c.step), x1 = x0 + w;
-          // Label to the right of the band if it fits, else to the left; if neither fits, inside the band (wide
-          // bands) in a colour that contrasts with the band, or on a white chip so it never sits bare on the colour.
-          const inside = !(x1 + 6 + lw <= W) && !(x0 - 6 - lw >= 0) && w >= lw + 12;
-          const tx = x1 + 6 + lw <= W ? x1 + 6 : x0 - 6 - lw >= 0 ? x0 - 6 - lw : inside ? x0 + 6 : Math.max(2, W - lw - 4);
-          const chip = !inside && tx < x1 && tx + lw > x0;
+        {lanes.map((lane, li) => {
+          const rt = riskById[lane.type];
+          const y = top + li * laneH;
+          const bands = lane.items.map(({ c, i }) => {
+            const x0 = x(c.step);
+            return { c, i, x0, w: Math.max(x(c.end_step + 1) - x0, 6) };
+          });
+          // A lane with one band keeps "Code (steps)" as its label; with several, the label is the code name
+          // and each band shows its steps inside when they fit (always in the hover text).
+          const single = bands.length === 1;
+          const label = single ? (W < 500 ? rangeOf(bands[0].c) : `${rt.label} (${rangeOf(bands[0].c)})`) : rt.label;
+          const lw = label.length * charW;
+          const first = bands[0], last = bands[bands.length - 1];
+          const xStart = first.x0, xEnd = last.x0 + last.w;
+          // Label after the last band if it fits, else before the first band; otherwise inside a lone wide band,
+          // or on a white chip at the right edge so it never sits bare on a band.
+          const inside = single && !(xEnd + 6 + lw <= W) && !(xStart - 6 - lw >= 0) && first.w >= lw + 12;
+          const tx = xEnd + 6 + lw <= W ? xEnd + 6 : xStart - 6 - lw >= 0 ? xStart - 6 - lw : inside ? xStart + 6 : Math.max(2, W - lw - 4);
+          const chip = !inside && bands.some((b) => tx < b.x0 + b.w && tx + lw > b.x0);
           return (
-            <g key={i} className={'band' + (hidden[c.type] ? ' is-off' : '') + (active === i ? ' is-active' : '')} onClick={() => setActive(active === i ? null : i)}>
-              <rect x={x0} y={y} width={w} height={laneH - 6} fill={rt.color} />
-              {chip && <rect className="band-chip" x={tx - 4} y={y + 1} width={lw + 8} height={laneH - 8} />}
-              <text x={tx} y={y + 12} style={inside ? { fill: textOn(rt.color) } : undefined} className={inside ? 'is-inside' : undefined}>{label}</text>
-              <title>{`${rt.label}: steps ${c.step}–${c.end_step}${c.note ? ' · ' + c.note : ''}`}</title>
+            <g key={li}>
+              {bands.map(({ c, i, x0, w }) => {
+                const range = rangeOf(c);
+                const showRange = !single && w >= range.length * charW + 6;
+                return (
+                  <g key={i} className={'band' + (hidden[c.type] ? ' is-off' : '') + (active === i ? ' is-active' : '')} onClick={() => setActive(active === i ? null : i)}>
+                    <rect x={x0} y={y} width={w} height={laneH - 6} fill={rt.color} />
+                    {showRange && <text x={x0 + w / 2} y={y + 12} textAnchor="middle" className="is-inside" style={{ fill: textOn(rt.color) }}>{range}</text>}
+                    <title>{`${rt.label}: ${c.step === c.end_step ? `step ${c.step}` : `steps ${c.step}–${c.end_step}`}${c.note ? ' · ' + c.note : ''}`}</title>
+                  </g>
+                );
+              })}
+              <g className={'band band-label' + (hidden[lane.type] ? ' is-off' : '')}>
+                {chip && <rect className="band-chip" x={tx - 4} y={y + 1} width={lw + 8} height={laneH - 8} />}
+                <text x={tx} y={y + 12} style={inside ? { fill: textOn(rt.color) } : undefined} className={inside ? 'is-inside' : undefined}>{label}</text>
+              </g>
             </g>
           );
         })}

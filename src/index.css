@@ -111,6 +111,7 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 .timeline .axis { stroke: #b5b5b5; }
 .timeline .tick { font-size: 11px; fill: #7a7a7a; }
 .timeline .band { cursor: pointer; }
+.timeline .band-label { pointer-events: none; }
 .timeline .band rect { rx: 3; }
 .timeline .band.is-off rect { opacity: 0.15; }
 .timeline .band text { font-size: 11px; fill: #363636; pointer-events: none; }
@@ -359,3 +360,23 @@ mark.risk.is-off { background: transparent; border-bottom-color: transparent; }
 /* Bulma centres text inside .content figure; code must keep its left alignment and indentation. */
 .essays figure pre { text-align: left; }
 .essays figcaption { margin-top: .5rem; font-size: .9rem; color: #516478; text-align: center; }
+
+/* ---- Side navigation (SideNav.jsx): fixed in the left margin, desktop only ---- */
+/* Content is at most 1152px wide (Bulma .container.is-max-widescreen), so the margin fits the nav from 1600px. */
+.side-nav { display: none; }
+@media screen and (min-width: 1600px) {
+  .side-nav {
+    display: block; position: fixed; top: 12vh; left: 56px; z-index: 20;
+    width: min(215px, calc((100vw - 1152px) / 2 - 80px)); max-height: 80vh; overflow-y: auto;
+    transform: translateX(-8px); opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .side-nav.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+  .side-nav ul { list-style: none; margin: 0; padding: 0; }
+  .side-nav li + li { margin-top: 10px; }
+  .side-nav a { display: block; font-size: 15px; line-height: 1.17; color: #6b6b6b; }
+  .side-nav a:hover { color: #1f2d3a; }
+  .side-nav a[aria-current] { color: #1f2d3a; }
+}
+/* Headings reached from the nav stop a little below the top of the window. */
+section h2[id], #BibTeX h2 { scroll-margin-top: 1.5rem; }
